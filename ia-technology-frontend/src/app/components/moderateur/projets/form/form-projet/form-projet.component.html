@@ -1,0 +1,77 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ isEditMode ? 'Modifier le projet' : 'Créer un projet' }}</h1>
+      <p class="page-subtitle">{{ isEditMode ? 'Modifiez les informations du projet mis en avant.' : 'Ajoutez un projet à mettre en avant sur la page d\'accueil.' }}</p>
+    </div>
+    <a routerLink="/moderateur/projets" class="btn-secondary-modern">
+      <i class="fas fa-arrow-left"></i> Retour
+    </a>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="projetForm" (ngSubmit)="onSubmit()">
+
+      <!-- Titre -->
+      <div class="form-group-field">
+        <label class="form-label">Titre du projet <span class="required">*</span></label>
+        <input type="text" class="form-control" formControlName="titre"
+          placeholder="Ex: Système de vision par ordinateur embarqué">
+      </div>
+
+      <!-- Image -->
+      <div class="form-group-field">
+        <label class="form-label">Image de couverture</label>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <input type="file" class="form-control" (change)="onFileSelected($event)" accept="image/*">
+          <i class="fas fa-spinner fa-spin" *ngIf="isUploading" style="color:var(--color-primary)"></i>
+        </div>
+        <span class="form-hint" *ngIf="projetForm.get('imageUrl')?.value && !isUploading" style="color:#16A34A;">
+          <i class="fas fa-circle-check"></i> Image chargée avec succès !
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group-field">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" formControlName="description" rows="4"
+          placeholder="Décrivez brièvement le projet et ses objectifs..."></textarea>
+      </div>
+
+      <!-- Ordre + Lien + Actif -->
+      <div class="form-section-label">Paramètres d'affichage</div>
+      <div class="form-row-3">
+        <div class="form-group-field">
+          <label class="form-label">Lien Publication (ID)</label>
+          <input type="number" class="form-control" formControlName="lienPublication" placeholder="Optionnel">
+        </div>
+        <div class="form-group-field">
+          <label class="form-label">Ordre d'affichage <span class="required">*</span></label>
+          <input type="number" class="form-control" formControlName="ordre" min="0" placeholder="Ex: 1">
+        </div>
+        <div class="form-group-field">
+          <label class="form-label">Statut</label>
+          <label class="toggle-item" style="margin-top:4px">
+            <div class="toggle-info">
+              <i class="fas fa-toggle-on" style="color:#16A34A"></i>
+              <div>
+                <div class="toggle-label">Actif</div>
+                <div class="toggle-desc">Visible sur l'accueil</div>
+              </div>
+            </div>
+            <input type="checkbox" class="toggle-switch" formControlName="actif">
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/moderateur/projets" class="btn-secondary-modern">Annuler</a>
+        <button type="submit" class="btn-primary-modern" [disabled]="projetForm.invalid">
+          <i class="fas fa-floppy-disk"></i>
+          {{ isEditMode ? 'Enregistrer les modifications' : 'Créer le projet' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

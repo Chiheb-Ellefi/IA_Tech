@@ -1,0 +1,66 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Projets mis en avant</h1>
+      <p class="page-subtitle">Projets affichés sur la page d'accueil</p>
+    </div>
+    <a routerLink="/moderateur/projets/creer" class="btn-primary-modern">
+      <i class="fas fa-plus"></i> Ajouter un projet
+    </a>
+  </div>
+
+  <!-- Empty -->
+  <div *ngIf="projets.length === 0" class="projets-empty">
+    <i class="fas fa-folder-open"></i>
+    <h3>Aucun projet mis en avant</h3>
+    <p>Ajoutez votre premier projet pour qu'il apparaisse sur la page d'accueil.</p>
+    <a routerLink="/moderateur/projets/creer" class="btn-primary-modern">
+      <i class="fas fa-plus"></i> Créer un projet
+    </a>
+  </div>
+
+  <!-- Grid -->
+  <div class="projets-grid" *ngIf="projets.length > 0">
+    <div *ngFor="let p of projets; let i = index" class="projet-card" [class.inactive]="!p.actif">
+
+      <div class="projet-image">
+        <img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.titre" loading="lazy" (error)="onImgError($event)">
+        <div class="projet-placeholder" *ngIf="!p.imageUrl"><i class="fas fa-star"></i></div>
+
+        <span class="projet-status-badge" [class.actif]="p.actif" [class.inactif]="!p.actif">
+          {{ p.actif ? 'Actif' : 'Inactif' }}
+        </span>
+        <span class="projet-ordre-badge">Ordre: {{ p.ordre }}</span>
+      </div>
+
+      <div class="projet-body">
+        <h4 class="projet-title">{{ p.titre }}</h4>
+        <p class="projet-by">Créé par {{ p.ajoutePar || 'Admin' }}</p>
+      </div>
+
+      <div class="projet-actions">
+        <div class="ordre-btns">
+          <button class="btn-icon" (click)="monterOrdre($event, p, i)"   [disabled]="i === 0"                  title="Monter">
+            <i class="fas fa-chevron-up"></i>
+          </button>
+          <button class="btn-icon" (click)="descendreOrdre($event, p, i)" [disabled]="i === (projets.length - 1)" title="Descendre">
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+        <div class="right-btns">
+          <button class="btn-icon" (click)="toggleActif(p)" [title]="p.actif ? 'Désactiver' : 'Activer'"
+            [style.color]="p.actif ? '#16A34A' : 'var(--color-text-hint)'">
+            <i class="fas" [class.fa-toggle-on]="p.actif" [class.fa-toggle-off]="!p.actif"></i>
+          </button>
+          <a [routerLink]="['/moderateur/projets/modifier', p.id]" class="btn-icon btn-edit" title="Modifier">
+            <i class="fas fa-pen"></i>
+          </a>
+          <button class="btn-icon btn-delete" (click)="deleteProjet(p.id)" title="Supprimer">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

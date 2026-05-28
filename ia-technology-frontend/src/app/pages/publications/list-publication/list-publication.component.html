@@ -1,0 +1,137 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon">
+        <i class="fas fa-book-open"></i>
+      </div>
+      <div>
+        <h1 class="page-title">Publications Scientifiques</h1>
+        <p class="page-subtitle">Consultez et recherchez nos articles, thèses et rapports techniques.</p>
+      </div>
+    </div>
+    <a *ngIf="isAdmin" routerLink="/admin/publications/nouveau" class="btn-primary-modern">
+      <i class="fas fa-plus"></i> Ajouter une publication
+    </a>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-item search-col">
+      <div class="flex-row space-between mb-2">
+        <label class="form-label mb-0">Recherche intelligente IA (titre, sujet, question...)</label>
+      </div>
+      <div class="search-input-wrapper smart-search" style="position: relative;">
+        <i class="fas fa-stars search-icon"></i>
+        <input type="text" class="input-modern search-input" 
+               placeholder="Ex: Deep Learning pour la détection d'objets..." 
+               [formControl]="searchControl"
+               (keyup.enter)="triggerSearch()"
+               (focus)="showAutocomplete = true"
+               (blur)="hideAutocompleteDelay()">
+        
+        <!-- Autocomplete Dropdown -->
+        <div class="autocomplete-dropdown" *ngIf="showAutocomplete && suggestions.length > 0">
+          <div class="autocomplete-item" *ngFor="let suggestion of suggestions" (mousedown)="selectSuggestion(suggestion)">
+            <i class="fas fa-search" style="font-size: 12px; margin-right: 8px; color: var(--color-text-hint)"></i>
+            {{ suggestion }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="filter-item">
+      <label class="form-label">Type</label>
+      <select class="form-select" [formControl]="typeControl">
+        <option value="">Tous les types</option>
+        <option value="ARTICLE">Article</option>
+        <option value="THESE">Thèse</option>
+        <option value="RAPPORT">Rapport technique</option>
+        <option value="CONFERENCE">Conférence</option>
+      </select>
+    </div>
+    <div class="filter-item">
+      <label class="form-label">Domaine</label>
+      <select class="form-select" [formControl]="domaineControl">
+        <option value="">Tous les domaines</option>
+        <option *ngFor="let dom of domaines" [value]="dom.id">{{ dom.nom }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading">
+    <div class="skeleton" style="height: 80px; width: 100%; margin-bottom: 12px;" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+
+  <div class="publication-list" *ngIf="!isLoading">
+    <div class="pub-row" *ngFor="let pub of filteredPublications" [routerLink]="['/publications', pub.id]" 
+         [ngClass]="{
+           'border-indigo': pub.domaine?.nom?.includes('Artificielle'),
+           'border-violet': pub.domaine?.nom?.includes('Machine'),
+           'border-blue': pub.domaine?.nom?.includes('Vision'),
+           'border-teal': pub.domaine?.nom?.includes('Language') || pub.domaine?.nom?.includes('NLP'),
+           'border-red': pub.domaine?.nom?.includes('Cyber'),
+           'border-gray': !pub.domaine?.nom?.includes('Artificielle') && !pub.domaine?.nom?.includes('Machine') && !pub.domaine?.nom?.includes('Vision') && !pub.domaine?.nom?.includes('Language') && !pub.domaine?.nom?.includes('NLP') && !pub.domaine?.nom?.includes('Cyber')
+         }">
+      <div class="pub-content">
+        <div class="pub-title">{{ pub.titre }}</div>
+        <div class="pub-authors">
+          <i class="fas fa-users"></i> {{ pub.chercheurs?.length || 0 }} auteur(s)
+        </div>
+        <div class="pub-meta">
+          <span class="pub-date"><i class="fas fa-calendar"></i> {{ pub.datePublication | date:'dd/MM/yyyy' }}</span>
+          <span class="badge-modern badge-article" *ngIf="pub.type === 'ARTICLE'">{{ pub.type }}</span>
+          <span class="badge-modern badge-these" *ngIf="pub.type === 'THESE'">{{ pub.type }}</span>
+          <span class="badge-modern badge-rapport" *ngIf="pub.type === 'RAPPORT'">{{ pub.type }}</span>
+          <span class="badge-modern badge-conf" *ngIf="pub.type === 'CONFERENCE'">{{ pub.type }}</span>
+          <span class="badge-modern" *ngIf="!['ARTICLE','THESE','RAPPORT','CONFERENCE'].includes(pub.type)">{{ pub.type }}</span>
+          <span class="badge-modern badge-nlp" *ngIf="pub.domaine">{{ pub.domaine.nom }}</span>
+        </div>
+      </div>
+      
+      <div class="pub-actions">
+        <!-- Download PDF -->
+        <a *ngIf="pub.fichierUrl" [href]="pub.fichierUrl" target="_blank" class="btn-icon pub-btn-download" (click)="$event.stopPropagation()" title="Télécharger le PDF">
+          <i class="fas fa-download"></i>
+        </a>
+        
+        <!-- View details (implicit by clicking row, but we add icon for clarity) -->
+        <div class="btn-icon pub-btn-view" title="Consulter">
+          <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <!-- Admin actions -->
+        <div class="admin-actions-inline" *ngIf="isAdmin">
+          <button class="btn-icon btn-edit" [routerLink]="['/admin/publications/editer', pub.id]" (click)="$event.stopPropagation()" title="Modifier">
+            <i class="fas fa-pen"></i>
+          </button>
+          <button class="btn-icon btn-delete" (click)="openDeleteModal(pub); $event.stopPropagation()" title="Supprimer">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredPublications.length === 0">
+      <div class="empty-icon"><i class="fas fa-file-slash"></i></div>
+      <h3>Aucune publication trouvée</h3>
+      <p>Aucune publication ne correspond à vos critères de recherche.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Confirmation Suppression -->
+<div *ngIf="deleteModalOpen" class="modal-overlay" (click)="closeDeleteModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-box-icon"><i class="fas fa-triangle-exclamation"></i></div>
+    <h3 class="modal-box-title">Confirmer la suppression</h3>
+    <p class="modal-box-text">
+      Êtes-vous sûr de vouloir supprimer <strong>{{ publicationToDelete?.titre }}</strong> ?
+      Cette action est irréversible.
+    </p>
+    <div class="modal-box-actions">
+      <button class="btn-cancel" (click)="closeDeleteModal()">Annuler</button>
+      <button class="btn-confirm" (click)="confirmDelete()" [disabled]="isDeleting">
+        <span *ngIf="isDeleting"><i class="fas fa-spinner fa-spin"></i> Suppression...</span>
+        <span *ngIf="!isDeleting"><i class="fas fa-trash"></i> Supprimer</span>
+      </button>
+    </div>
+  </div>
+</div>

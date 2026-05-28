@@ -1,0 +1,99 @@
+<div class="container">
+  <!-- Loading -->
+  <div *ngIf="isLoading" style="padding: 48px 0;">
+    <div class="skeleton" style="height: 200px; border-radius: 16px; margin-bottom: 24px;"></div>
+    <div class="skeleton" style="height: 400px; border-radius: 16px;"></div>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!isLoading && chercheur" class="detail-layout">
+
+    <!-- ── Sidebar ─────────────────────────────── -->
+    <aside class="detail-sidebar">
+      <div class="profile-card">
+        <div class="profile-avatar-lg">
+          <img *ngIf="chercheur.photo" [src]="chercheur.photo" [alt]="chercheur.nom" />
+          <span *ngIf="!chercheur.photo">{{ chercheur.prenom.charAt(0) }}{{ chercheur.nom.charAt(0) }}</span>
+        </div>
+        <h2 class="profile-name">{{ chercheur.prenom }} {{ chercheur.nom }}</h2>
+        <p class="profile-specialite">{{ chercheur.specialite }}</p>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-info-list">
+          <div class="profile-info-item" *ngIf="chercheur.email">
+            <i class="fas fa-envelope"></i>
+            <span>{{ chercheur.email }}</span>
+          </div>
+          <div class="profile-info-item" *ngIf="chercheur.telephone">
+            <i class="fas fa-phone"></i>
+            <span>{{ chercheur.telephone }}</span>
+          </div>
+        </div>
+
+        <div class="profile-domaines" *ngIf="chercheur.domaines && chercheur.domaines.length > 0">
+          <div class="profile-divider"></div>
+          <p class="profile-section-label">Domaines</p>
+          <div class="domaines-tags">
+            <span class="badge-modern badge-nlp" *ngFor="let dom of chercheur.domaines">{{ dom.nom }}</span>
+          </div>
+        </div>
+      </div>
+
+      <a routerLink="/chercheurs" class="btn-secondary-modern back-btn">
+        <i class="fas fa-arrow-left"></i> Retour à la liste
+      </a>
+    </aside>
+
+    <!-- ── Main Content ────────────────────────── -->
+    <main class="detail-main">
+      <!-- Biographie -->
+      <div class="detail-card">
+        <h3 class="detail-card-title">
+          <i class="fas fa-user-pen"></i> Biographie
+        </h3>
+        <p class="detail-bio">
+          {{ chercheur.biographie || 'Aucune biographie renseignée pour ce chercheur.' }}
+        </p>
+      </div>
+
+      <!-- Publications -->
+      <div class="detail-card">
+        <h3 class="detail-card-title">
+          <i class="fas fa-book-open"></i> Publications associées
+          <span class="count-badge">{{ publications.length }}</span>
+        </h3>
+
+        <div class="pub-items" *ngIf="publications.length > 0">
+          <a *ngFor="let pub of publications" [routerLink]="['/publications', pub.id]" class="pub-item">
+            <div class="pub-item-content">
+              <div class="pub-item-header">
+                <span class="badge-modern badge-article" *ngIf="pub.type === 'ARTICLE'">{{ pub.type }}</span>
+                <span class="badge-modern badge-these"   *ngIf="pub.type === 'THESE'">{{ pub.type }}</span>
+                <span class="badge-modern badge-rapport" *ngIf="pub.type === 'RAPPORT'">{{ pub.type }}</span>
+                <span class="badge-modern badge-conf"    *ngIf="pub.type === 'CONFERENCE'">{{ pub.type }}</span>
+                <span class="badge-modern"               *ngIf="!['ARTICLE','THESE','RAPPORT','CONFERENCE'].includes(pub.type)">{{ pub.type }}</span>
+                <span class="pub-year">{{ pub.datePublication | date:'yyyy' }}</span>
+              </div>
+              <div class="pub-item-title">{{ pub.titre }}</div>
+              <div class="pub-item-resume">{{ pub.resume | slice:0:120 }}...</div>
+            </div>
+            <i class="fas fa-chevron-right pub-item-arrow"></i>
+          </a>
+        </div>
+
+        <div class="empty-inline" *ngIf="publications.length === 0">
+          <i class="fas fa-file-slash"></i>
+          <span>Ce chercheur n'a aucune publication enregistrée.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Not found -->
+  <div *ngIf="!isLoading && !chercheur" class="not-found">
+    <i class="fas fa-user-slash"></i>
+    <h3>Chercheur introuvable</h3>
+    <a routerLink="/chercheurs" class="btn-primary-modern">Retour à la liste</a>
+  </div>
+</div>

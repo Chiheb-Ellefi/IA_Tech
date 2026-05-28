@@ -1,0 +1,103 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <div>
+        <h1 class="page-title">Annuaire des Chercheurs</h1>
+        <p class="page-subtitle">Découvrez les profils et les travaux de nos experts.</p>
+      </div>
+    </div>
+    <a *ngIf="isAdmin" routerLink="/admin/chercheurs/nouveau" class="btn-primary-modern">
+      <i class="fas fa-plus"></i> Ajouter un chercheur
+    </a>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-item">
+      <label class="form-label">Recherche par nom</label>
+      <div class="search-input-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="input-modern search-input" placeholder="Rechercher..." [formControl]="searchControl">
+      </div>
+    </div>
+    <div class="filter-item">
+      <label class="form-label">Filtrer par domaine</label>
+      <select class="form-select" [formControl]="domaineFilterControl">
+        <option value="">Tous les domaines</option>
+        <option *ngFor="let dom of domaines" [value]="dom.id">{{ dom.nom }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="skeleton" style="height: 400px; width: 100%;"></div>
+
+  <div class="chercheur-grid" *ngIf="!isLoading">
+    <div class="chercheur-card" *ngFor="let chercheur of filteredChercheurs" [routerLink]="['/chercheurs', chercheur.id]">
+      <div class="chercheur-card-content">
+        <div class="chercheur-avatar">
+          <img *ngIf="chercheur.photo; else fallbackAvatar" [src]="chercheur.photo" alt="Photo" />
+          <ng-template #fallbackAvatar>
+            <span>{{ chercheur.prenom.charAt(0) }}{{ chercheur.nom.charAt(0) }}</span>
+          </ng-template>
+        </div>
+        <h3 class="chercheur-name">{{ chercheur.nom }} {{ chercheur.prenom }}</h3>
+        
+        <div class="chercheur-domaines">
+          <span class="badge-modern badge-nlp" *ngIf="chercheur.domaines && chercheur.domaines.length > 0">
+            {{ chercheur.domaines[0].nom }}
+          </span>
+          <span class="small-text" *ngIf="chercheur.domaines && chercheur.domaines.length > 1">
+            +{{ chercheur.domaines.length - 1 }}
+          </span>
+        </div>
+        
+        <p class="chercheur-bio">{{ chercheur.biographie || 'Aucune biographie disponible pour ce chercheur.' }}</p>
+      </div>
+      
+      <div class="chercheur-card-footer">
+        <span class="small-text">
+          <i class="fas fa-book-open"></i> {{ chercheur.publications?.length || 0 }} publications
+        </span>
+        <div class="profile-link">
+          Voir le profil <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+
+      <div class="admin-actions" *ngIf="isAdmin">
+        <button class="btn-icon btn-edit" [routerLink]="['/admin/chercheurs/editer', chercheur.id]" (click)="$event.stopPropagation()">
+          <i class="fas fa-pen"></i>
+        </button>
+        <button class="btn-icon btn-delete" (click)="openDeleteModal(chercheur); $event.stopPropagation()">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredChercheurs.length === 0">
+      <div class="empty-icon"><i class="fas fa-users-slash"></i></div>
+      <h3>Aucun chercheur trouvé</h3>
+      <p>Aucun chercheur ne correspond à vos critères de recherche.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmation de Suppression -->
+<div *ngIf="deleteModalOpen" class="modal-overlay" (click)="closeDeleteModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-box-icon"><i class="fas fa-triangle-exclamation"></i></div>
+    <h3 class="modal-box-title">Confirmer la suppression</h3>
+    <p class="modal-box-text">
+      Êtes-vous sûr de vouloir supprimer <strong>{{ chercheurToDelete?.prenom }} {{ chercheurToDelete?.nom }}</strong> ?
+      Cette action est irréversible.
+    </p>
+    <div class="modal-box-actions">
+      <button class="btn-cancel" (click)="closeDeleteModal()">Annuler</button>
+      <button class="btn-confirm" (click)="confirmDelete()" [disabled]="isDeleting">
+        <span *ngIf="isDeleting"><i class="fas fa-spinner fa-spin"></i> Suppression...</span>
+        <span *ngIf="!isDeleting"><i class="fas fa-trash"></i> Supprimer</span>
+      </button>
+    </div>
+  </div>
+</div>

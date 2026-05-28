@@ -1,0 +1,111 @@
+<div class="container">
+  <div *ngIf="isLoading" style="padding: 48px 0;">
+    <div class="skeleton" style="height: 300px; border-radius: 16px; margin-bottom: 24px;"></div>
+    <div class="skeleton" style="height: 200px; border-radius: 16px;"></div>
+  </div>
+
+  <div *ngIf="!isLoading && publication" class="pub-detail-wrapper">
+
+    <!-- Back + Actions -->
+    <div class="pub-detail-topbar">
+      <a routerLink="/publications" class="btn-secondary-modern">
+        <i class="fas fa-arrow-left"></i> Retour aux publications
+      </a>
+      <button *ngIf="publication.fichierUrl" (click)="downloadPdf(publication)" class="btn-primary-modern">
+        <i class="fas fa-cloud-arrow-down"></i> Télécharger le PDF
+      </button>
+    </div>
+
+    <!-- Main Card -->
+    <div class="pub-detail-card">
+      <!-- Type & Domain badges -->
+      <div class="pub-detail-badges">
+        <span class="badge-modern badge-article" *ngIf="publication.type === 'ARTICLE'">{{ publication.type }}</span>
+        <span class="badge-modern badge-these"   *ngIf="publication.type === 'THESE'">{{ publication.type }}</span>
+        <span class="badge-modern badge-rapport" *ngIf="publication.type === 'RAPPORT'">{{ publication.type }}</span>
+        <span class="badge-modern badge-conf"    *ngIf="publication.type === 'CONFERENCE'">{{ publication.type }}</span>
+        <span class="badge-modern"               *ngIf="!['ARTICLE','THESE','RAPPORT','CONFERENCE'].includes(publication.type)">{{ publication.type }}</span>
+        <span class="badge-modern badge-nlp" *ngIf="publication.domaine">{{ publication.domaine.nom }}</span>
+      </div>
+
+      <!-- Title -->
+      <h1 class="pub-detail-title">{{ publication.titre }}</h1>
+
+      <!-- Meta -->
+      <div class="pub-detail-meta">
+        <span><i class="fas fa-calendar"></i> {{ publication.datePublication | date:'dd MMMM yyyy' }}</span>
+        <span *ngIf="publication.doi">
+          <i class="fas fa-link"></i> DOI: <a [href]="'https://doi.org/' + publication.doi" target="_blank">{{ publication.doi }}</a>
+        </span>
+        <span><i class="fas fa-hashtag"></i> Réf. #{{ publication.id }}</span>
+      </div>
+
+      <div class="pub-detail-divider"></div>
+
+      <!-- Résumé -->
+      <h3 class="pub-detail-section">Résumé</h3>
+      <p class="pub-detail-resume">{{ publication.resume }}</p>
+
+      <!-- Mots clés -->
+      <div *ngIf="publication.motsCles" class="pub-detail-keywords">
+        <h3 class="pub-detail-section">Mots-clés</h3>
+        <div class="keywords-list">
+          <span *ngFor="let mot of publication.motsCles.split(',')" class="keyword-tag">
+            #{{ mot.trim() }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authors -->
+    <div class="pub-section-block" *ngIf="publication.chercheurs && publication.chercheurs.length > 0">
+      <h3 class="pub-section-heading">
+        <i class="fas fa-users"></i> Auteurs ({{ publication.chercheurs.length }})
+      </h3>
+      <div class="author-grid">
+        <a *ngFor="let chercheur of publication.chercheurs"
+           [routerLink]="['/chercheurs', chercheur.id]" class="author-card">
+          <div class="author-avatar">
+            <img *ngIf="chercheur.photo" [src]="chercheur.photo" [alt]="chercheur.nom" />
+            <span *ngIf="!chercheur.photo">{{ chercheur.prenom.charAt(0) }}{{ chercheur.nom.charAt(0) }}</span>
+          </div>
+          <div class="author-info">
+            <div class="author-name">{{ chercheur.prenom }} {{ chercheur.nom }}</div>
+            <div class="author-specialite">{{ chercheur.specialite }}</div>
+          </div>
+          <i class="fas fa-chevron-right author-arrow"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Recommended -->
+    <div class="pub-section-block" *ngIf="recommendedPublications.length > 0">
+      <h3 class="pub-section-heading">
+        <i class="fas fa-wand-magic-sparkles"></i> Publications recommandées
+      </h3>
+      <div class="rec-grid">
+        <a *ngFor="let recPub of recommendedPublications"
+           [routerLink]="['/publications', recPub.id]" class="rec-card">
+          <div class="rec-badges">
+            <span class="badge-modern badge-article" *ngIf="recPub.type === 'ARTICLE'">{{ recPub.type }}</span>
+            <span class="badge-modern badge-these"   *ngIf="recPub.type === 'THESE'">{{ recPub.type }}</span>
+            <span class="badge-modern badge-rapport" *ngIf="recPub.type === 'RAPPORT'">{{ recPub.type }}</span>
+            <span class="badge-modern badge-conf"    *ngIf="recPub.type === 'CONFERENCE'">{{ recPub.type }}</span>
+          </div>
+          <div class="rec-title">{{ recPub.titre }}</div>
+          <div class="rec-meta">
+            <i class="fas fa-users"></i> {{ recPub.chercheurs?.length || 0 }} auteur(s)
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Not found -->
+  <div *ngIf="!isLoading && !publication" class="not-found-block">
+    <i class="fas fa-file-circle-xmark"></i>
+    <h3>Publication introuvable</h3>
+    <a routerLink="/publications" class="btn-primary-modern">Retour aux publications</a>
+  </div>
+</div>

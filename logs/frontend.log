@@ -1,0 +1,39 @@
+
+> ia-technology-frontend@0.0.0 start
+> ng serve
+
+- Building...
+
+Initial chunk files | Names                          |  Raw size
+styles.css          | styles                         | 283.77 kB | 
+scripts.js          | scripts                        | 106.42 kB | 
+polyfills.js        | polyfills                      |  88.09 kB | 
+main.js             | main                           |  37.25 kB | 
+chunk-GWVQTETL.js   | -                              |   4.29 kB | 
+chunk-XT2YQQFZ.js   | -                              |   1.06 kB | 
+chunk-SHAOKUVO.js   | -                              | 938 bytes | 
+
+                    | Initial total                  | 521.79 kB
+
+Lazy chunk files    | Names                          |  Raw size
+chunk-N5H7HRUR.js   | home-component                 |  64.53 kB | 
+chunk-BVCCHKZG.js   | list-publication-component     |  34.56 kB | 
+chunk-YBF2TPM3.js   | form-publication-component     |  27.36 kB | 
+chunk-DB4JUE2G.js   | detail-publication-component   |  27.34 kB | 
+chunk-IQYSP247.js   | register-component             |  26.29 kB | 
+chunk-4KGUCBZY.js   | list-chercheur-component       |  23.14 kB | 
+chunk-DMVWLAQV.js   | detail-chercheur-component     |  21.63 kB | 
+chunk-N2ADBOFH.js   | admin-dashboard-component      |  21.58 kB | 
+chunk-QJLMYLNA.js   | login-component                |  19.42 kB | 
+chunk-XEY3XENW.js   | form-chercheur-component       |  18.97 kB | 
+chunk-YVO5FDVE.js   | moderateur-dashboard-component |  18.74 kB | 
+chunk-YXDWBT44.js   | form-actualite-component       |  16.14 kB | 
+chunk-OMRKJFAD.js   | manage-users-component         |  15.93 kB | 
+chunk-HOEJOLFD.js   | profile-component              |  15.88 kB | 
+chunk-CESVKRTR.js   | gestion-projets-component      |  14.82 kB | 
+...and 13 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [3.734 seconds]
+
+Watch mode enabled. Watching for file changes...
+  ➜  Local:   http://localhost:4200/

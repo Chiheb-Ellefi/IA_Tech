@@ -1,0 +1,70 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon">
+        <i class="fas fa-tag"></i>
+      </div>
+      <div>
+        <h1 class="page-title">Domaines de Recherche</h1>
+        <p class="page-subtitle">Découvrez nos domaines d'expertise et de recherche scientifique.</p>
+      </div>
+    </div>
+    <a *ngIf="isAdmin" routerLink="/admin/domaines/nouveau" class="btn-primary-modern">
+      <i class="fas fa-plus"></i> Ajouter un domaine
+    </a>
+  </div>
+
+  <div *ngIf="isLoading" class="skeleton" style="height: 400px; width: 100%;"></div>
+
+  <div class="domain-grid" *ngIf="!isLoading">
+    <div class="domain-card" *ngFor="let domaine of domaines" [routerLink]="['/chercheurs']" [queryParams]="{domaine: domaine.id}">
+      <div class="domain-card-content">
+        <div class="domain-icon-wrapper" [ngClass]="{
+          'bg-indigo': domaine.nom.includes('Artificielle'),
+          'bg-violet': domaine.nom.includes('Machine'),
+          'bg-blue': domaine.nom.includes('Vision'),
+          'bg-teal': domaine.nom.includes('Language') || domaine.nom.includes('NLP'),
+          'bg-red': domaine.nom.includes('Cyber'),
+          'bg-gray': !domaine.nom.includes('Artificielle') && !domaine.nom.includes('Machine') && !domaine.nom.includes('Vision') && !domaine.nom.includes('Language') && !domaine.nom.includes('NLP') && !domaine.nom.includes('Cyber')
+        }">
+          <i class="fas" [ngClass]="{
+            'fa-brain text-indigo-icon': domaine.nom.includes('Artificielle'),
+            'fa-chart-scatter text-violet-icon': domaine.nom.includes('Machine'),
+            'fa-eye text-blue-icon': domaine.nom.includes('Vision'),
+            'fa-message text-teal-icon': domaine.nom.includes('Language') || domaine.nom.includes('NLP'),
+            'fa-shield-halved text-red-icon': domaine.nom.includes('Cyber'),
+            'fa-star text-gray-icon': !domaine.nom.includes('Artificielle') && !domaine.nom.includes('Machine') && !domaine.nom.includes('Vision') && !domaine.nom.includes('Language') && !domaine.nom.includes('NLP') && !domaine.nom.includes('Cyber')
+          }"></i>
+        </div>
+        <h3 class="domain-name">{{ domaine.nom }}</h3>
+        <p class="domain-desc">{{ domaine.description || 'Description non disponible.' }}</p>
+      </div>
+      
+      <div class="domain-card-footer">
+        <div class="domain-badge">
+          {{ domaine.chercheurs?.length || 0 }} chercheur(s)
+        </div>
+        <div class="domain-arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+      
+      <!-- Admin actions overlay (if needed, but usually clicking the card goes to details. If admin, we can stop propagation) -->
+      <div class="admin-actions" *ngIf="isAdmin">
+        <button class="btn-icon btn-edit" [routerLink]="['/admin/domaines/editer', domaine.id]" (click)="$event.stopPropagation()">
+          <i class="fas fa-pen"></i>
+        </button>
+        <button class="btn-icon btn-delete" (click)="deleteDomaine(domaine.id!); $event.stopPropagation()">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="domaines.length === 0">
+      <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+      <h3>Aucun domaine</h3>
+      <p>Il n'y a actuellement aucun domaine de recherche configuré sur la plateforme.</p>
+    </div>
+  </div>
+</div>

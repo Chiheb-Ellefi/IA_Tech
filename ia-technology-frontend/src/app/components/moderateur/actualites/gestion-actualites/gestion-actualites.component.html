@@ -1,0 +1,82 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Actualités & Annonces</h1>
+      <p class="page-subtitle">Gestion du contenu de la page d'accueil</p>
+    </div>
+    <a routerLink="/moderateur/actualites/creer" class="btn-primary-modern">
+      <i class="fas fa-plus"></i> Créer une actualité
+    </a>
+  </div>
+
+  <!-- Filter -->
+  <div class="filter-block">
+    <label class="form-label">Filtrer par catégorie</label>
+    <select class="form-select" [(ngModel)]="filtreCategorie" style="max-width: 260px;">
+      <option value="">Toutes les catégories</option>
+      <option value="ACTUALITE">Actualité</option>
+      <option value="ANNONCE">Annonce</option>
+      <option value="PROJET_RECENT">Projet Récent</option>
+    </select>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <table class="table-modern">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Catégorie</th>
+          <th>Date</th>
+          <th>Auteur</th>
+          <th style="text-align:center">Épinglé</th>
+          <th style="text-align:center">Visible</th>
+          <th style="text-align:right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of filteredActualites" [style.opacity]="a.visible ? 1 : 0.6">
+          <td style="max-width:260px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:500">
+            {{ a.titre }}
+          </td>
+          <td>
+            <span class="badge-modern badge-nlp"    *ngIf="a.categorie === 'ACTUALITE'">Actualité</span>
+            <span class="badge-modern badge-rapport" *ngIf="a.categorie === 'ANNONCE'">Annonce</span>
+            <span class="badge-modern badge-these"   *ngIf="a.categorie === 'PROJET_RECENT'">Projet Récent</span>
+          </td>
+          <td style="font-size:13px; color:var(--color-text-secondary)">
+            {{ a.datePublication | date:'dd/MM/yyyy' }}
+          </td>
+          <td style="font-size:13px">{{ a.auteur }}</td>
+          <td style="text-align:center">
+            <button class="btn-icon" (click)="toggleEpingle(a.id)" [title]="a.estEpingle ? 'Désépingler' : 'Épingler'">
+              <i class="fas fa-thumbtack" [style.color]="a.estEpingle ? 'var(--color-primary)' : 'var(--color-text-hint)'"></i>
+            </button>
+          </td>
+          <td style="text-align:center">
+            <button class="btn-icon" (click)="toggleVisible(a.id)" [title]="a.visible ? 'Masquer' : 'Rendre visible'">
+              <i class="fas" [class.fa-eye]="a.visible" [class.fa-eye-slash]="!a.visible"
+                 [style.color]="a.visible ? '#16A34A' : '#EF4444'"></i>
+            </button>
+          </td>
+          <td style="text-align:right">
+            <div class="flex-row" style="justify-content:flex-end; gap:6px">
+              <a [routerLink]="['/moderateur/actualites/modifier', a.id]" class="btn-icon btn-edit" title="Modifier">
+                <i class="fas fa-pen"></i>
+              </a>
+              <button class="btn-icon btn-delete" (click)="deleteActualite(a.id)" title="Supprimer">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredActualites.length === 0">
+          <td colspan="7" style="text-align:center; padding:40px; color:var(--color-text-hint)">
+            <i class="fas fa-newspaper" style="font-size:24px; display:block; margin-bottom:8px"></i>
+            Aucune actualité à afficher.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

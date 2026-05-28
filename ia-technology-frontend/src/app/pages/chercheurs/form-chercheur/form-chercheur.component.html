@@ -1,0 +1,84 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ isEditMode ? 'Modifier le chercheur' : 'Nouveau chercheur' }}</h1>
+      <p class="page-subtitle">{{ isEditMode ? 'Modifiez les informations du chercheur.' : 'Remplissez le formulaire pour créer un nouveau chercheur.' }}</p>
+    </div>
+    <a routerLink="/admin/chercheurs" class="btn-secondary-modern">
+      <i class="fas fa-arrow-left"></i> Retour
+    </a>
+  </div>
+
+  <div class="form-card">
+    <div *ngIf="isLoading" class="skeleton" style="height: 400px; border-radius: 12px;"></div>
+
+    <form [formGroup]="chercheurForm" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+
+      <div *ngIf="errorMessage" class="alert-form error">
+        <i class="fas fa-circle-xmark"></i> {{ errorMessage }}
+      </div>
+
+      <div class="form-section-label">Identité</div>
+      <div class="form-row-2">
+        <div class="form-group-field">
+          <label class="form-label">Nom <span class="required">*</span></label>
+          <input type="text" class="form-control" formControlName="nom" placeholder="ex: Dupont">
+        </div>
+        <div class="form-group-field">
+          <label class="form-label">Prénom <span class="required">*</span></label>
+          <input type="text" class="form-control" formControlName="prenom" placeholder="ex: Jean">
+        </div>
+      </div>
+
+      <div class="form-section-label">Contact</div>
+      <div class="form-row-2">
+        <div class="form-group-field">
+          <label class="form-label">Email <span class="required">*</span></label>
+          <input type="email" class="form-control" formControlName="email" placeholder="ex: j.dupont@labo.fr">
+        </div>
+        <div class="form-group-field">
+          <label class="form-label">Téléphone</label>
+          <input type="text" class="form-control" formControlName="telephone" placeholder="ex: +213 555 00 00">
+        </div>
+      </div>
+
+      <div class="form-section-label">Profil académique</div>
+      <div class="form-row-2">
+        <div class="form-group-field">
+          <label class="form-label">Spécialité <span class="required">*</span></label>
+          <input type="text" class="form-control" formControlName="specialite" placeholder="ex: Vision par Ordinateur">
+        </div>
+        <div class="form-group-field">
+          <label class="form-label">Photo de profil</label>
+          <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+          <span class="form-hint" *ngIf="chercheurForm.value.photo">Fichier : {{ chercheurForm.value.photo }}</span>
+        </div>
+      </div>
+
+      <div class="form-group-field">
+        <label class="form-label">Biographie</label>
+        <textarea rows="4" class="form-control" formControlName="biographie" placeholder="Décrivez les travaux et l'expertise du chercheur..."></textarea>
+      </div>
+
+      <div class="form-section-label">Domaines d'expertise</div>
+      <div class="domaines-checkboxes">
+        <label *ngFor="let dom of domainesDisponibles" class="domaine-checkbox-item">
+          <input type="checkbox" [value]="dom.id"
+                 (change)="onCheckboxChange($event)"
+                 [checked]="isDomaineSelected(dom.id!)">
+          <span>{{ dom.nom }}</span>
+        </label>
+        <p class="form-hint" *ngIf="domainesDisponibles.length === 0">Aucun domaine disponible.</p>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/admin/chercheurs" class="btn-secondary-modern">Annuler</a>
+        <button type="submit" class="btn-primary-modern" [disabled]="chercheurForm.invalid || isSaving">
+          <i class="fas fa-spinner fa-spin" *ngIf="isSaving"></i>
+          <i class="fas fa-floppy-disk" *ngIf="!isSaving"></i>
+          {{ isSaving ? 'Enregistrement...' : (isEditMode ? 'Enregistrer les modifications' : 'Créer le chercheur') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

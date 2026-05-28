@@ -1,0 +1,1021 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.iatechnology:core-service >--------------------
+[INFO] Building core-service 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.3.0:run (default-cli) > test-compile @ core-service >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ core-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ core-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ core-service ---
+[INFO] skip non existing resourceDirectory /home/chihebellefi/Desktop/projects/project_web/IA_Technology/backend/infra/core-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ core-service ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< spring-boot:3.3.0:run (default-cli) < test-compile @ core-service <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.3.0:run (default-cli) @ core-service ---
+[INFO] Attaching agents: []
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-05-28T19:04:29.188+01:00  INFO 70175 --- [core-service] [           main] c.i.platform.CoreServiceApplication      : Starting CoreServiceApplication using Java 21.0.11 with PID 70175 (/home/chihebellefi/Desktop/projects/project_web/IA_Technology/backend/infra/core-service/target/classes started by chihebellefi in /home/chihebellefi/Desktop/projects/project_web/IA_Technology/backend/infra/core-service)
+2026-05-28T19:04:29.189+01:00  INFO 70175 --- [core-service] [           main] c.i.platform.CoreServiceApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-05-28T19:04:29.857+01:00  INFO 70175 --- [core-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-28T19:04:29.905+01:00  INFO 70175 --- [core-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 42 ms. Found 7 JPA repository interfaces.
+2026-05-28T19:04:30.449+01:00  INFO 70175 --- [core-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2026-05-28T19:04:30.458+01:00  INFO 70175 --- [core-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-28T19:04:30.458+01:00  INFO 70175 --- [core-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-05-28T19:04:30.495+01:00  INFO 70175 --- [core-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-28T19:04:30.496+01:00  INFO 70175 --- [core-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1274 ms
+2026-05-28T19:04:30.625+01:00  INFO 70175 --- [core-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-28T19:04:30.682+01:00  INFO 70175 --- [core-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-05-28T19:04:30.708+01:00  INFO 70175 --- [core-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-28T19:04:30.922+01:00  INFO 70175 --- [core-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-28T19:04:30.940+01:00  INFO 70175 --- [core-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-28T19:04:31.053+01:00  INFO 70175 --- [core-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@13ee97af
+2026-05-28T19:04:31.054+01:00  INFO 70175 --- [core-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-28T19:04:31.080+01:00  WARN 70175 --- [core-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-05-28T19:04:31.889+01:00  INFO 70175 --- [core-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: alter table if exists actualites alter column contenu set data type TEXT
+Hibernate: alter table if exists chercheurs alter column biographie set data type TEXT
+Hibernate: alter table if exists domaines alter column description set data type TEXT
+Hibernate: alter table if exists projets_mis_en_avant alter column description set data type TEXT
+Hibernate: alter table if exists publications alter column resume set data type TEXT
+2026-05-28T19:04:32.022+01:00  INFO 70175 --- [core-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-28T19:04:32.440+01:00  INFO 70175 --- [core-service] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-05-28T19:04:32.441+01:00  WARN 70175 --- [core-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-05-28T19:04:32.690+01:00  WARN 70175 --- [core-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-28T19:04:33.005+01:00  INFO 70175 --- [core-service] [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4a723adf, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7f289126, org.springframework.security.web.context.SecurityContextHolderFilter@3723de42, org.springframework.security.web.header.HeaderWriterFilter@52c919f3, org.springframework.web.filter.CorsFilter@22cbbe87, org.springframework.security.web.authentication.logout.LogoutFilter@313c3cb, com.iatechnology.platform.security.JwtAuthFilter@4ebd0b52, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@47b72d3b, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@225d93aa, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@46e32574, org.springframework.security.web.session.SessionManagementFilter@3725242e, org.springframework.security.web.access.ExceptionTranslationFilter@505f6511, org.springframework.security.web.access.intercept.AuthorizationFilter@3b4cce5a]
+2026-05-28T19:04:33.285+01:00  INFO 70175 --- [core-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+2026-05-28T19:04:33.291+01:00  INFO 70175 --- [core-service] [           main] c.i.platform.CoreServiceApplication      : Started CoreServiceApplication in 4.487 seconds (process running for 4.787)
+Hibernate: select count(*) from actualites a1_0
+Hibernate: select count(*) from projets_mis_en_avant pmea1_0
+2026-05-28T19:05:13.031+01:00  INFO 70175 --- [core-service] [nio-8082-exec-5] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-28T19:05:13.031+01:00  INFO 70175 --- [core-service] [nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-28T19:05:13.033+01:00  INFO 70175 --- [core-service] [nio-8082-exec-5] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:05.332+01:00  INFO 70175 --- [core-service] [nio-8082-exec-5] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:06.301+01:00  INFO 70175 --- [core-service] [nio-8082-exec-1] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:07.288+01:00  INFO 70175 --- [core-service] [nio-8082-exec-3] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:08.162+01:00  INFO 70175 --- [core-service] [nio-8082-exec-2] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:09.917+01:00  INFO 70175 --- [core-service] [nio-8082-exec-8] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:11.153+01:00  INFO 70175 --- [core-service] [nio-8082-exec-1] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:11.722+01:00  INFO 70175 --- [core-service] [nio-8082-exec-5] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:13.238+01:00  INFO 70175 --- [core-service] [io-8082-exec-10] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:15.287+01:00  INFO 70175 --- [core-service] [nio-8082-exec-8] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:17.579+01:00  INFO 70175 --- [core-service] [nio-8082-exec-1] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.id=?
+Hibernate: update projets_mis_en_avant set actif=?,ajoute_par=?,description=?,image_url=?,lien_publication=?,ordre=?,titre=? where id=?
+2026-05-28T19:10:19.303+01:00  INFO 70175 --- [core-service] [nio-8082-exec-2] c.i.platform.aspect.LoggingAspect        : Action [UPDATE] exécutée dans ProjetMisEnAvantService par User 'moderateur' - Succès
+Hibernate: insert into audit_logs (action,entity_name,timestamp,username) values (?,?,?,?) returning id
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select pmea1_0.id,pmea1_0.actif,pmea1_0.ajoute_par,pmea1_0.date_ajout,pmea1_0.description,pmea1_0.image_url,pmea1_0.lien_publication,pmea1_0.ordre,pmea1_0.titre from projets_mis_en_avant pmea1_0 where pmea1_0.actif order by pmea1_0.ordre
+Hibernate: select a1_0.id,a1_0.auteur,a1_0.categorie,a1_0.contenu,a1_0.date_modification,a1_0.date_publication,a1_0.est_epingle,a1_0.image_url,a1_0.titre,a1_0.visible from actualites a1_0 where a1_0.visible order by a1_0.date_publication desc
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.domaine_id,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0 where d1_0.id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select c1_0.publication_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from publication_chercheur c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.publication_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.email,u1_0.nom,u1_0.password,u1_0.prenom,u1_0.role,u1_0.username from users u1_0 where u1_0.email=?
+Hibernate: select d1_0.id,d1_0.date_creation,d1_0.description,d1_0.nom from domaines d1_0
+Hibernate: select c1_0.id,c1_0.biographie,c1_0.date_naissance,c1_0.email,c1_0.nom,c1_0.photo,c1_0.prenom,c1_0.specialite,c1_0.telephone from chercheurs c1_0
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select d1_0.chercheur_id,d1_1.id,d1_1.date_creation,d1_1.description,d1_1.nom from chercheur_domaine d1_0 join domaines d1_1 on d1_1.id=d1_0.domaine_id where d1_0.chercheur_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.chercheur_id,p1_1.id,p1_1.date_publication,p1_1.doi,p1_1.domaine_id,p1_1.fichier_url,p1_1.mots_cles,p1_1.resume,p1_1.titre,p1_1.type from publication_chercheur p1_0 join publications p1_1 on p1_1.id=p1_0.publication_id where p1_0.chercheur_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?
+Hibernate: select c1_0.domaine_id,c1_1.id,c1_1.biographie,c1_1.date_naissance,c1_1.email,c1_1.nom,c1_1.photo,c1_1.prenom,c1_1.specialite,c1_1.telephone from chercheur_domaine c1_0 join chercheurs c1_1 on c1_1.id=c1_0.chercheur_id where c1_0.domaine_id=?
+Hibernate: select p1_0.domaine_id,p1_0.id,p1_0.date_publication,p1_0.doi,p1_0.fichier_url,p1_0.mots_cles,p1_0.resume,p1_0.titre,p1_0.type from publications p1_0 where p1_0.domaine_id=?

@@ -1,0 +1,93 @@
+<div class="container">
+  <div class="profile-page">
+
+    <div class="profile-page-header">
+      <div class="page-header-icon"><i class="fas fa-user"></i></div>
+      <div>
+        <h1 class="page-title">Mon Profil</h1>
+        <p class="page-subtitle">Gérez vos informations personnelles et vos préférences.</p>
+      </div>
+    </div>
+
+    <div *ngIf="isLoading" class="skeleton" style="height: 400px; border-radius: 16px;"></div>
+
+    <div *ngIf="!isLoading" class="profile-form-card">
+
+      <div *ngIf="errorMessage" class="alert-modern alert-error">
+        <i class="fas fa-circle-xmark"></i> {{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage" class="alert-modern alert-success">
+        <i class="fas fa-circle-check"></i> {{ successMessage }}
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+        <!-- Avatar -->
+        <div class="avatar-row">
+          <div class="form-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div>
+            <div class="avatar-name" *ngIf="profileForm.get('nom')?.value || profileForm.get('prenom')?.value">
+              {{ profileForm.get('prenom')?.value }} {{ profileForm.get('nom')?.value }}
+            </div>
+            <div class="avatar-username">{{ profileForm.get('username')?.value }}</div>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-section-title">Identifiants</div>
+
+        <div class="form-group-modern">
+          <label class="form-label">Nom d'utilisateur</label>
+          <input type="text" class="form-control" formControlName="username" readonly
+            style="background: var(--color-surface-alt); cursor: not-allowed;">
+          <span class="form-hint">Le nom d'utilisateur ne peut pas être modifié.</span>
+        </div>
+
+        <div class="form-section-title" style="margin-top: 24px;">Informations personnelles</div>
+
+        <div class="form-row-2">
+          <div class="form-group-modern">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control" formControlName="nom"
+              [class.form-error]="profileForm.get('nom')?.invalid && profileForm.get('nom')?.touched">
+            <span class="form-error-text" *ngIf="profileForm.get('nom')?.invalid && profileForm.get('nom')?.touched">
+              Le nom est requis.
+            </span>
+          </div>
+          <div class="form-group-modern">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-control" formControlName="prenom"
+              [class.form-error]="profileForm.get('prenom')?.invalid && profileForm.get('prenom')?.touched">
+            <span class="form-error-text" *ngIf="profileForm.get('prenom')?.invalid && profileForm.get('prenom')?.touched">
+              Le prénom est requis.
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group-modern">
+          <label class="form-label">Adresse email</label>
+          <input type="email" class="form-control" formControlName="email"
+            [class.form-error]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
+          <span class="form-error-text" *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
+            Une adresse email valide est requise.
+          </span>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary-modern" [disabled]="profileForm.invalid || isSaving">
+            <i class="fas fa-spinner fa-spin" *ngIf="isSaving"></i>
+            <i class="fas fa-floppy-disk" *ngIf="!isSaving"></i>
+            {{ isSaving ? 'Enregistrement...' : 'Sauvegarder les modifications' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
