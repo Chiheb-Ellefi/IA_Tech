@@ -1,5 +1,7 @@
 package com.iatechnology.platform.service;
 
+import com.iatechnology.platform.exception.ResourceNotFoundException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
@@ -20,8 +22,8 @@ public class FileStorageService {
 
     private final Path fileStorageLocation;
 
-    public FileStorageService() {
-        this.fileStorageLocation = Paths.get("uploads").toAbsolutePath().normalize();
+    public FileStorageService(@Value("${file.upload-dir:uploads/}") String uploadDir) {
+        this.fileStorageLocation = Paths.get(uploadDir).toAbsolutePath().normalize();
     }
 
     @PostConstruct
@@ -35,13 +37,14 @@ public class FileStorageService {
 
     public String storeFile(MultipartFile file) {
         String originalFileName = StringUtils.cleanPath(file.getOriginalFilename() != null ? file.getOriginalFilename() : "doc.pdf");
-        
+
         try {
             if (originalFileName.contains("..")) {
                 throw new RuntimeException("Sorry! Filename contains invalid path sequence " + originalFileName);
             }
 
-            String extension = originalFileName.substring(originalFileName.lastIndexOf("."));
+            int dot = originalFileName.lastIndexOf(".");
+            String extension = dot >= 0 ? originalFileName.substring(dot) : "";
             String fileName = UUID.randomUUID().toString() + extension;
 
             Path targetLocation = this.fileStorageLocation.resolve(fileName);
@@ -56,14 +59,18 @@ public class FileStorageService {
     public Resource loadFileAsResource(String fileName) {
         try {
             Path filePath = this.fileStorageLocation.resolve(fileName).normalize();
+            // Never serve anything outside the upload directory.
+            if (!filePath.startsWith(this.fileStorageLocation)) {
+                throw new ResourceNotFoundException("File not found " + fileName);
+            }
             Resource resource = new UrlResource(filePath.toUri());
             if (resource.exists()) {
                 return resource;
             } else {
-                throw new RuntimeException("File not found " + fileName);
+                throw new ResourceNotFoundException("File not found " + fileName);
             }
         } catch (MalformedURLException ex) {
-            throw new RuntimeException("File not found " + fileName, ex);
+            throw new ResourceNotFoundException("File not found " + fileName);
         }
     }
 }

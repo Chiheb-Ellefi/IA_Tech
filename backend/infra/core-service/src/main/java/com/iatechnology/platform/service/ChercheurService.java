@@ -89,7 +89,7 @@ public class ChercheurService {
         chercheur.setBiographie(dto.getBiographie());
 
         // Résolution des domaines par IDs
-        if (dto.getDomaineIds() != null && !dto.getDomaineIds().isEmpty()) {
+        if (dto.getDomaineIds() != null) { // an empty list means "remove all domains"
             Set<Domaine> domaines = new HashSet<>(domaineRepository.findAllById(dto.getDomaineIds()));
             chercheur.setDomaines(domaines);
         }

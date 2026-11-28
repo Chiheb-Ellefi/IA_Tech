@@ -1,4 +1,7 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.ia-technology.com/api'
+  // Adjust to your deployment
+  apiUrl: 'https://api.ia-technology.com/api',
+  authUrl: 'https://api.ia-technology.com/api/v1/auth',
+  aiUrl: 'https://ai.ia-technology.com/ai'
 };

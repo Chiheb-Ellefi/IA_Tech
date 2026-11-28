@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
-const AI_BASE = 'http://localhost:8085/ai';
+const AI_BASE = environment.aiUrl;
 
 export interface AiSearchResult {
   publicationId: string;
@@ -59,6 +60,10 @@ export class AiService {
     const formData = new FormData();
     formData.append('file', file);
     return this.http.post<AiSummarizeResponse>(`${AI_BASE}/summarize`, formData);
+  }
+
+  removeFromIndex(id: number): Observable<any> {
+    return this.http.delete(`${AI_BASE}/index/${id}`);
   }
 
   getAutocompleteSuggestions(query: string): Observable<AiAutocompleteResponse> {

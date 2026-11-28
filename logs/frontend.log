@@ -8,32 +8,34 @@ Initial chunk files | Names                          |  Raw size
 styles.css          | styles                         | 283.77 kB | 
 scripts.js          | scripts                        | 106.42 kB | 
 polyfills.js        | polyfills                      |  88.09 kB | 
-main.js             | main                           |  37.25 kB | 
-chunk-GWVQTETL.js   | -                              |   4.29 kB | 
+main.js             | main                           |  37.03 kB | 
+chunk-RGVJGRJB.js   | -                              |   3.42 kB | 
 chunk-XT2YQQFZ.js   | -                              |   1.06 kB | 
 chunk-SHAOKUVO.js   | -                              | 938 bytes | 
+chunk-DE6K6QVM.js   | -                              | 416 bytes | 
 
-                    | Initial total                  | 521.79 kB
+                    | Initial total                  | 521.10 kB
 
 Lazy chunk files    | Names                          |  Raw size
-chunk-N5H7HRUR.js   | home-component                 |  64.53 kB | 
-chunk-BVCCHKZG.js   | list-publication-component     |  34.56 kB | 
-chunk-YBF2TPM3.js   | form-publication-component     |  27.36 kB | 
-chunk-DB4JUE2G.js   | detail-publication-component   |  27.34 kB | 
-chunk-IQYSP247.js   | register-component             |  26.29 kB | 
-chunk-4KGUCBZY.js   | list-chercheur-component       |  23.14 kB | 
-chunk-DMVWLAQV.js   | detail-chercheur-component     |  21.63 kB | 
-chunk-N2ADBOFH.js   | admin-dashboard-component      |  21.58 kB | 
-chunk-QJLMYLNA.js   | login-component                |  19.42 kB | 
-chunk-XEY3XENW.js   | form-chercheur-component       |  18.97 kB | 
-chunk-YVO5FDVE.js   | moderateur-dashboard-component |  18.74 kB | 
-chunk-YXDWBT44.js   | form-actualite-component       |  16.14 kB | 
-chunk-OMRKJFAD.js   | manage-users-component         |  15.93 kB | 
-chunk-HOEJOLFD.js   | profile-component              |  15.88 kB | 
-chunk-CESVKRTR.js   | gestion-projets-component      |  14.82 kB | 
+chunk-BDLFM7W4.js   | home-component                 |  64.56 kB | 
+chunk-WJZMDVOP.js   | list-publication-component     |  34.71 kB | 
+chunk-XCQA3UME.js   | detail-publication-component   |  27.48 kB | 
+chunk-SSRGL3WK.js   | form-publication-component     |  27.39 kB | 
+chunk-NTZ7NPLB.js   | register-component             |  26.32 kB | 
+chunk-NBRMHNTK.js   | list-chercheur-component       |  23.17 kB | 
+chunk-BIYLGAMA.js   | detail-chercheur-component     |  21.66 kB | 
+chunk-WJPAHTLS.js   | admin-dashboard-component      |  21.61 kB | 
+chunk-NO3NQPXG.js   | login-component                |  19.45 kB | 
+chunk-IAZTWPMM.js   | form-chercheur-component       |  19.00 kB | 
+chunk-D7NKQ3WY.js   | moderateur-dashboard-component |  18.77 kB | 
+chunk-EVQISEP2.js   | form-actualite-component       |  16.19 kB | 
+chunk-AN5GSYYB.js   | manage-users-component         |  15.96 kB | 
+chunk-XGU6YRDO.js   | profile-component              |  15.91 kB | 
+chunk-O6ALNIPN.js   | gestion-projets-component      |  14.85 kB | 
 ...and 13 more lazy chunks files. Use "--verbose" to show all the files.
 
-Application bundle generation complete. [3.734 seconds]
+Application bundle generation complete. [3.002 seconds]
 
 Watch mode enabled. Watching for file changes...
+Re-optimizing dependencies because vite config has changed
   ➜  Local:   http://localhost:4200/

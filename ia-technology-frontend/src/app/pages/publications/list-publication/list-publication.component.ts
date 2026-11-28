@@ -165,8 +165,11 @@ export class ListPublicationComponent implements OnInit, OnDestroy {
   confirmDelete(): void {
     if (!this.publicationToDelete?.id) return;
     this.isDeleting = true;
-    this.publicationService.delete(this.publicationToDelete.id).subscribe({
+    const deletedId = this.publicationToDelete.id;
+    this.publicationService.delete(deletedId).subscribe({
       next: () => {
+        // Keep the AI index consistent (best effort: the next AI-service sync also prunes it)
+        this.aiService.removeFromIndex(deletedId).subscribe({ error: () => {} });
         this.publications = this.publications.filter(p => p.id !== this.publicationToDelete!.id);
         this.applyFilters();
         this.toast.showSuccess('Publication supprimée avec succès');

@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { ProjetMisEnAvantService } from '../../../../../services/projet-mis-en-avant.service';
+import { environment } from '../../../../../../environments/environment';
 
 @Component({
   selector: 'app-form-projet',
@@ -70,7 +71,7 @@ export class FormProjetComponent implements OnInit {
       const token = localStorage.getItem('token');
       const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-      this.http.post<{fileDownloadUri: string}>('http://localhost:8082/api/files/upload', formData, { headers }).subscribe({
+      this.http.post<{fileDownloadUri: string}>(`${environment.apiUrl}/files/upload`, formData, { headers }).subscribe({
         next: (response) => {
           this.projetForm.patchValue({ imageUrl: response.fileDownloadUri });
           this.isUploading = false;

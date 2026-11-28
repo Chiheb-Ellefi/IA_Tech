@@ -1,7 +1,7 @@
 import { Chercheur } from './chercheur.model';
 import { Domaine } from './domaine.model';
 
-export type TypePublication = 'ARTICLE' | 'CONFERENCE' | 'THESE' | 'RAPPORT' | 'LIVRE';
+export type TypePublication = 'ARTICLE' | 'CONFERENCE' | 'THESE' | 'RAPPORT';
 
 export interface Publication {
   id?: number;

@@ -4,6 +4,7 @@ import com.iatechnology.platform.dto.AuthResponse;
 import com.iatechnology.platform.dto.LoginRequest;
 import com.iatechnology.platform.dto.RegisterRequest;
 import com.iatechnology.platform.entity.Role;
+import com.iatechnology.platform.exception.ConflictException;
 import com.iatechnology.platform.entity.User;
 import com.iatechnology.platform.repository.UserRepository;
 import com.iatechnology.platform.security.JwtUtil;
@@ -47,15 +48,17 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@RequestBody RegisterRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email is already taken!");
+            throw new ConflictException("Cet email est déjà utilisé.");
         }
         if (userRepository.existsByUsername(request.getUsername())) {
-            throw new RuntimeException("Username is already taken!");
+            throw new ConflictException("Ce nom d'utilisateur est déjà pris.");
         }
 
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
+                .nom(request.getNom())
+                .prenom(request.getPrenom())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .role(Role.UTILISATEUR) // default role
                 .build();

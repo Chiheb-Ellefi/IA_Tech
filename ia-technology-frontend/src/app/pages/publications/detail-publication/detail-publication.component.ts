@@ -51,8 +51,9 @@ export class DetailPublicationComponent implements OnInit {
   fetchRecommendedPublications(ids: string[]): void {
     this.recommendedPublications = [];
     ids.forEach(recId => {
-      this.publicationService.getById(+recId).subscribe(pub => {
-        if (pub) this.recommendedPublications.push(pub);
+      this.publicationService.getById(+recId).subscribe({
+        next: pub => { if (pub) this.recommendedPublications.push(pub); },
+        error: () => {} // stale id in the AI index: just skip it
       });
     });
   }

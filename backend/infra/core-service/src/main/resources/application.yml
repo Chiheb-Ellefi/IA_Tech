@@ -8,35 +8,42 @@ spring:
   main:
     allow-bean-definition-overriding: true
   datasource:
-    url: jdbc:postgresql://localhost:5432/iatech_core
-    username: postgres
-    password: password
+    # Override with env vars if your database differs (see docker-compose.yml)
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/iatech_core}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: true   # entities are serialised lazily by the controllers
+    show-sql: false      # set to true to debug SQL
   servlet:
     multipart:
       max-file-size: 10MB
       max-request-size: 10MB
-  cloud:
-    config:
-      enabled: false
 
-# Configuration du stockage (utilisée par FileStorageService)
+# Storage used by FileStorageService (relative to where the app is started)
 file:
   upload-dir: uploads/
 
-eureka:
-  client:
-    enabled: false
-
-
+app:
+  jwt:
+    # MUST be >= 32 characters. Keep it stable: a new secret invalidates every issued token.
+    # In production always provide JWT_SECRET from the environment.
+    secret: ${JWT_SECRET:iatech-dev-only-secret-change-me-in-production-0123456789}
+    expiration-ms: 36000000   # 10 hours
+  seed:
+    # Created on first start if they do not exist yet. CHANGE THESE outside of local dev.
+    admin-email: ${ADMIN_EMAIL:admin@iatech.com}
+    admin-username: ${ADMIN_USERNAME:admin}
+    admin-password: ${ADMIN_PASSWORD:Admin123!}
+    moderator-email: ${MODERATOR_EMAIL:moderateur@iatech.com}
+    moderator-username: ${MODERATOR_USERNAME:moderateur}
+    moderator-password: ${MODERATOR_PASSWORD:Moderateur123!}
+    # Demo domains / researchers / publications (only inserted into EMPTY tables)
+    sample-data: ${SEED_SAMPLE_DATA:true}
 
 springdoc:
   api-docs:
-    path: /v3/api-docs   # was /api/v3/api-docs
+    path: /v3/api-docs

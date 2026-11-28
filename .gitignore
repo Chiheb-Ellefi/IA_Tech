@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.angular/
+target/
+venv/
+__pycache__/
+chroma_db/
+logs/
+.env
+.idea/
+backend/infra/core-service/uploads/*

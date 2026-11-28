@@ -3,15 +3,15 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { JwtResponse, RegisterRequest } from '../models/auth.model';
+import { environment } from '../../environments/environment';
 
-// All calls go exclusively through the Gateway (port 8082)
-const GATEWAY   = 'http://localhost:8082';
+// Auth endpoints live in the Spring Boot monolith (port 8082)
+const AUTH_URL  = environment.authUrl;
 const TOKEN_KEY = 'ia_token';
-const REFRESH_KEY = 'ia_refresh_token';
 const USER_KEY  = 'ia_user';
 
 export interface LoginRequest {
-  username: string;
+  email: string;
   password: string;
 }
 
@@ -22,10 +22,10 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  // ─── LOGIN  (username + password → OAuth2 tokens, hidden from user) ──────
+  // ─── LOGIN  (email + password → JWT) ──────
   login(credentials: LoginRequest): Observable<any> {
     return this.http
-      .post<any>(`${GATEWAY}/api/v1/auth/login`, credentials)
+      .post<any>(`${AUTH_URL}/login`, credentials)
       .pipe(
         tap(res => {
           this.saveToken(res.token);
@@ -46,37 +46,12 @@ export class AuthService {
 
   // ─── REGISTER ────────────────────────────────────────────────────────────
   register(data: RegisterRequest): Observable<any> {
-    return this.http.post(`${GATEWAY}/api/v1/auth/register`, data);
-  }
-
-  // ─── REFRESH TOKEN ────────────────────────────────────────────────────────
-  refreshToken(): Observable<any> {
-    const refreshToken = localStorage.getItem(REFRESH_KEY);
-    if (!refreshToken) {
-      return throwError(() => new Error('No refresh token'));
-    }
-    return this.http
-      .post<any>(`${GATEWAY}/api/v1/auth/refresh`, { refresh_token: refreshToken })
-      .pipe(
-        tap(res => {
-          this.saveToken(res.access_token);
-          if (res.refresh_token) {
-            localStorage.setItem(REFRESH_KEY, res.refresh_token);
-          }
-          const user = this.getCurrentUser();
-          if (user) {
-            user.token = res.access_token;
-            this.saveUser(user);
-            this.currentUser$.next(user);
-          }
-        })
-      );
+    return this.http.post(`${AUTH_URL}/register`, data);
   }
 
   // ─── LOGOUT ──────────────────────────────────────────────────────────────
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(REFRESH_KEY);
     localStorage.removeItem(USER_KEY);
     this.currentUser$.next(null);
   }

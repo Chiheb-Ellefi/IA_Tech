@@ -67,8 +67,10 @@ def chunk_text(text: str) -> list[str]:
 def retrieve_top_chunks(chunks: list[str], query: str, top_k: int = TOP_K) -> list[str]:
     """Use sentence-transformers if available, else fall back to keyword scoring."""
     try:
-        from sentence_transformers import SentenceTransformer, util as st_util
-        model = SentenceTransformer("all-MiniLM-L6-v2")
+        from sentence_transformers import util as st_util
+        # Re-use the already-loaded model (loading a new one per request is slow).
+        from services.embedding_service import embedding_service
+        model = embedding_service.model
         chunk_embeddings = model.encode(chunks, convert_to_tensor=True, show_progress_bar=False)
         query_embedding  = model.encode(query, convert_to_tensor=True)
         scores = st_util.cos_sim(query_embedding, chunk_embeddings)[0]
