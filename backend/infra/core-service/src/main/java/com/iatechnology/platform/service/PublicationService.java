@@ -3,6 +3,7 @@ package com.iatechnology.platform.service;
 import com.iatechnology.platform.dto.PublicationDTO;
 import com.iatechnology.platform.entity.Chercheur;
 import com.iatechnology.platform.entity.Domaine;
+import com.iatechnology.platform.entity.IndexationPublication;
 import com.iatechnology.platform.entity.Publication;
 import com.iatechnology.platform.entity.Publication.TypePublication;
 import com.iatechnology.platform.repository.ChercheurRepository;
@@ -101,6 +102,19 @@ public class PublicationService {
         publication.setDoi(dto.getDoi());
         publication.setFichierUrl(dto.getFichierUrl());
         publication.setMotsCles(dto.getMotsCles());
+        publication.setVenue(dto.getVenue());
+        publication.setAnnee(dto.getAnnee());
+        publication.setIndexation(dto.getIndexation() == null || dto.getIndexation().isBlank()
+                ? null : IndexationPublication.valueOf(dto.getIndexation()));
+        publication.setEstImpactee(Boolean.TRUE.equals(dto.getEstImpactee()));
+        publication.setClassement(dto.getClassement());
+        publication.setSourceClassement(dto.getSourceClassement());
+        publication.setEditeur(dto.getEditeur());
+        publication.setAuteursTexte(dto.getAuteursTexte());
+        // Keep the year in step with the full date when only the date is provided
+        if (publication.getAnnee() == null && dto.getDatePublication() != null) {
+            publication.setAnnee(dto.getDatePublication().getYear());
+        }
 
         // Résolution du domaine
         if (dto.getDomaineId() != null) {

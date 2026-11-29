@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon"><i class="fas fa-calendar-days"></i></div>
+      <div>
+        <h1 class="page-title">Événements</h1>
+        <p class="page-subtitle">Journées de recherche, séminaires, conférences et ateliers du laboratoire.</p>
+      </div>
+    </div>
+    <a *ngIf="canEdit" [routerLink]="base + '/evenements/nouveau'" class="btn-primary-modern"><i class="fas fa-plus"></i> Ajouter</a>
+  </div>
+
+  <div *ngIf="isLoading" class="skeleton" style="height: 240px; width: 100%;"></div>
+
+  <ng-container *ngIf="!isLoading">
+    <ng-template #carte let-e>
+      <div class="ev-card" [routerLink]="['/evenements', e.id]">
+        <div class="ev-date">
+          <ng-container *ngIf="e.dateDebut; else anneeSeule">
+            <span class="d">{{ e.dateDebut | date:'dd' }}</span><span class="m">{{ e.dateDebut | date:'MMM yyyy' }}</span>
+          </ng-container>
+          <ng-template #anneeSeule><span class="d">{{ e.annee || '—' }}</span></ng-template>
+        </div>
+        <div class="ev-body">
+          <div class="ev-tags">
+            <span class="pill">{{ types[e.type] }}</span>
+            <span class="pill green" *ngIf="e.statut === 'EN_COURS'">En cours</span>
+            <span class="pill amber" *ngIf="e.organiseParLabo">Organisé par LIMTIC</span>
+          </div>
+          <h3 class="ev-title">{{ e.titre }}</h3>
+          <p class="ev-meta"><i class="fas fa-location-dot"></i> {{ e.lieu || 'Lieu à préciser' }}
+            <span *ngIf="e.photos?.length"> · <i class="fas fa-images"></i> {{ e.photos.length }} photo(s)</span></p>
+        </div>
+        <div class="row-actions" *ngIf="canEdit">
+          <a [routerLink]="[base, 'evenements', 'editer', e.id]" class="btn-icon" title="Modifier" (click)="$event.stopPropagation()"><i class="fas fa-pen"></i></a>
+          <button type="button" class="btn-icon" title="Supprimer" (click)="supprimer(e, $event)"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+    </ng-template>
+
+    <h2 class="section-title">À venir</h2>
+    <div class="ev-list">
+      <ng-container *ngFor="let e of aVenir"><ng-container *ngTemplateOutlet="carte; context: { $implicit: e }"></ng-container></ng-container>
+      <div class="empty-state" *ngIf="aVenir.length === 0"><i class="fas fa-calendar-xmark"></i> Aucun événement à venir pour le moment.</div>
+    </div>
+
+    <h2 class="section-title">Archives</h2>
+    <div class="ev-list">
+      <ng-container *ngFor="let e of passes"><ng-container *ngTemplateOutlet="carte; context: { $implicit: e }"></ng-container></ng-container>
+      <div class="empty-state" *ngIf="passes.length === 0"><i class="fas fa-box-archive"></i> Aucun événement passé.</div>
+    </div>
+  </ng-container>
+</div>

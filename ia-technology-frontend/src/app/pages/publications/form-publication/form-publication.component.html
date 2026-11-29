@@ -34,19 +34,63 @@
         <div class="form-group-field">
           <label class="form-label">Type <span class="required">*</span></label>
           <select class="form-select" formControlName="type">
-            <option value="ARTICLE">Article</option>
+            <option value="ARTICLE">Article de journal</option>
+            <option value="CONFERENCE">Conférence internationale</option>
+            <option value="CONFERENCE_NATIONALE">Conférence nationale</option>
+            <option value="CHAPITRE">Chapitre d'ouvrage</option>
+            <option value="OUVRAGE">Ouvrage</option>
             <option value="THESE">Thèse</option>
             <option value="RAPPORT">Rapport Technique</option>
-            <option value="CONFERENCE">Conférence</option>
           </select>
         </div>
         <div class="form-group-field" formGroupName="domaine">
-          <label class="form-label">Domaine <span class="required">*</span></label>
+          <label class="form-label">Domaine / axe</label>
           <select class="form-select" formControlName="id">
-            <option [ngValue]="null" disabled>Sélectionnez un domaine</option>
+            <option [ngValue]="null">— Aucun —</option>
             <option *ngFor="let dom of domainesDisponibles" [ngValue]="dom.id">{{ dom.nom }}</option>
           </select>
         </div>
+      </div>
+
+      <div class="form-section-label">Venue, indexation et classement</div>
+      <div class="form-group-field">
+        <label class="form-label">Titre du journal ou de la conférence</label>
+        <input type="text" class="form-control" formControlName="venue">
+      </div>
+      <div class="form-row-2">
+        <div class="form-group-field">
+          <label class="form-label">Indexation</label>
+          <select class="form-select" formControlName="indexation">
+            <option value="">—</option>
+            <option value="WOS">WOS / JCR</option>
+            <option value="SCOPUS">Scopus</option>
+            <option value="AUTRES">Autres</option>
+            <option value="AUCUNE">Aucune</option>
+          </select>
+        </div>
+        <div class="form-group-field">
+          <label class="form-label">Classement de la venue</label>
+          <input type="text" class="form-control" formControlName="classement" placeholder="Q1, Q2… ou CORE A*, A, B, C">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group-field">
+          <label class="form-label">Source du classement</label>
+          <input type="text" class="form-control" formControlName="sourceClassement" placeholder="Scimago, CORE, JCR…">
+        </div>
+        <div class="form-group-field">
+          <label class="form-label">Éditeur</label>
+          <input type="text" class="form-control" formControlName="editeur" placeholder="Springer, Elsevier…">
+        </div>
+      </div>
+      <label class="form-check-line" style="display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:20px">
+        <input type="checkbox" formControlName="estImpactee" style="width:16px;height:16px">
+        Comptée comme « publication impactée (JCR) » dans le rapport d'activité
+      </label>
+      <div class="form-group-field" *ngIf="pubForm.value.auteursTexte">
+        <label class="form-label">Auteurs tels que saisis (internes + externes)</label>
+        <textarea rows="2" class="form-control" formControlName="auteursTexte"></textarea>
+        <span class="form-hint">Conservé pour mémoire ; rattachez les auteurs internes ci-dessous.</span>
       </div>
 
       <div class="form-section-label">Informations bibliographiques</div>
@@ -63,7 +107,7 @@
 
       <div class="form-group-field">
         <div class="flex-row space-between" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <label class="form-label" style="margin-bottom: 0;">Résumé <span class="required">*</span></label>
+          <label class="form-label" style="margin-bottom: 0;">Résumé</label>
           <button type="button" class="btn-secondary-modern" style="padding: 4px 10px; font-size: 12px;" (click)="generateResume()" [disabled]="!selectedFile || isGeneratingResume">
             <i class="fas fa-wand-magic-sparkles" [class.fa-spin]="isGeneratingResume"></i> 
             {{ isGeneratingResume ? 'Analyse...' : 'Générer via PDF' }}

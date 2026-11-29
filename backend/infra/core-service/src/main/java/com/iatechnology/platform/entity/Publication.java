@@ -26,7 +26,7 @@ public class Publication {
     private Long id;
 
     @NotBlank
-    @Column(nullable = false, length = 300)
+    @Column(nullable = false, length = 500)
     private String titre;
 
     @Column(columnDefinition = "TEXT")
@@ -36,8 +36,39 @@ public class Publication {
     private LocalDate datePublication;
 
     @Enumerated(EnumType.STRING)
-    @Column(length = 20, nullable = false)
+    @Column(length = 30, nullable = false)
     private TypePublication type;
+
+    // ─── Champs du cahier des charges (§3.7, F7) ────────────────────────────
+    /** Titre du journal ou de la conférence. */
+    @Column(length = 500)
+    private String venue;
+
+    /** Année de publication (la date complète n'est pas toujours connue). */
+    private Integer annee;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private IndexationPublication indexation;
+
+    /** Comptée comme « publication impactée (JCR) » dans le rapport d'activité. */
+    @Column(name = "est_impactee", nullable = false)
+    @Builder.Default
+    private boolean estImpactee = false;
+
+    /** Classement de la venue : Q1 a Q4 (Scimago) ou CORE (A etoile, A, B, C). */
+    @Column(length = 30)
+    private String classement;
+
+    @Column(name = "source_classement", length = 50)
+    private String sourceClassement;
+
+    @Column(length = 200)
+    private String editeur;
+
+    /** Liste d'auteurs telle que saisie (internes et externes), avant rattachement aux fiches membres. */
+    @Column(name = "auteurs_texte", columnDefinition = "TEXT")
+    private String auteursTexte;
 
     @Column(length = 200)
     private String doi;
@@ -75,6 +106,6 @@ public class Publication {
      * Enum interne pour le type de publication.
      */
     public enum TypePublication {
-        ARTICLE, THESE, RAPPORT, CONFERENCE
+        ARTICLE, THESE, RAPPORT, CONFERENCE, CONFERENCE_NATIONALE, CHAPITRE, OUVRAGE
     }
 }

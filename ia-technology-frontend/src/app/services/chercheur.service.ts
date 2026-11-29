@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Chercheur } from '../models/chercheur.model';
+import { Chercheur, ChercheurAdmin } from '../models/chercheur.model';
 import { environment } from '../../environments/environment';
 
 const BASE = environment.apiUrl;
@@ -30,7 +30,16 @@ export class ChercheurService {
     return this.http.get<Chercheur[]>(`${BASE}/public/chercheurs/domaine/${domaineId}`);
   }
 
+  /** Page personnelle du directeur (204 = aucun directeur défini). */
+  getDirecteur(): Observable<Chercheur | null> {
+    return this.http.get<Chercheur | null>(`${BASE}/public/directeur`);
+  }
+
   // ─── Admin ──────────────────────────────────────────────────────────────
+  getAdmin(id: number): Observable<ChercheurAdmin> {
+    return this.http.get<ChercheurAdmin>(`${BASE}/admin/chercheurs/${id}`);
+  }
+
 
   uploadPhoto(file: File): Observable<{fileName: string, fileDownloadUri: string}> {
     const formData = new FormData();
@@ -38,11 +47,11 @@ export class ChercheurService {
     return this.http.post<{fileName: string, fileDownloadUri: string}>(`${BASE}/files/upload`, formData);
   }
 
-  create(data: Chercheur): Observable<Chercheur> {
+  create(data: any): Observable<Chercheur> {
     return this.http.post<Chercheur>(`${BASE}/admin/chercheurs`, data);
   }
 
-  update(id: number, data: Chercheur): Observable<Chercheur> {
+  update(id: number, data: any): Observable<Chercheur> {
     return this.http.put<Chercheur>(`${BASE}/admin/chercheurs/${id}`, data);
   }
 

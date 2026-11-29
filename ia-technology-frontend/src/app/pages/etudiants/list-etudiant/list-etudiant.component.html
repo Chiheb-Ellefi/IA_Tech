@@ -1,0 +1,73 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon"><i class="fas" [ngClass]="isDoctorant ? 'fa-user-graduate' : 'fa-graduation-cap'"></i></div>
+      <div>
+        <h1 class="page-title">{{ titre }}</h1>
+        <p class="page-subtitle">{{ items.length }} {{ isDoctorant ? 'doctorants' : 'étudiants' }} au laboratoire LIMTIC.</p>
+      </div>
+    </div>
+    <a *ngIf="isAdmin" [routerLink]="nouveauLien" class="btn-primary-modern"><i class="fas fa-plus"></i> Ajouter</a>
+  </div>
+
+  <div class="filter-bar">
+    <div><label class="form-label">Recherche</label>
+      <input class="input-modern" [(ngModel)]="recherche" placeholder="Nom ou sujet…"></div>
+    <div><label class="form-label">{{ isDoctorant ? 'Directeur de thèse' : 'Encadrant' }}</label>
+      <select class="form-select" [(ngModel)]="filtreEncadrant">
+        <option value="">Tous</option>
+        <option *ngFor="let c of listeEncadrants" [value]="c.id">{{ c.nom }} {{ c.prenom }}</option>
+      </select></div>
+    <div><label class="form-label">Statut</label>
+      <select class="form-select" [(ngModel)]="filtreStatut">
+        <option value="">Tous</option>
+        <option *ngFor="let s of statutsDisponibles" [value]="s">{{ statuts[s] }}</option>
+      </select></div>
+    <div><label class="form-label">Année d'inscription</label>
+      <select class="form-select" [(ngModel)]="filtreAnnee">
+        <option value="">Toutes</option>
+        <option *ngFor="let a of annees" [value]="a">{{ a }}</option>
+      </select></div>
+  </div>
+
+  <div *ngIf="isLoading" class="skeleton" style="height: 320px; width: 100%;"></div>
+
+  <div class="table-container" *ngIf="!isLoading">
+    <table class="table-modern">
+      <thead>
+        <tr>
+          <th>Nom</th><th>{{ isDoctorant ? 'Sujet de thèse' : 'Sujet de mémoire' }}</th>
+          <th>{{ isDoctorant ? 'Directeur(s)' : 'Encadrant(s)' }}</th>
+          <th>{{ isDoctorant ? 'Inscrit en' : 'Promotion' }}</th><th>Statut</th><th *ngIf="isAdmin"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of filtres">
+          <td>
+            <div class="name-cell">
+              <span class="avatar-sm"><img *ngIf="e.photo" [src]="e.photo" alt=""><ng-container *ngIf="!e.photo">{{ e.prenom.charAt(0) }}{{ e.nom.charAt(0) }}</ng-container></span>
+              <div><strong>{{ e.nom }}</strong> {{ e.prenom }}<span class="cell-sub" *ngIf="e.etablissement">{{ e.etablissement.nom }}</span></div>
+            </div>
+          </td>
+          <td style="max-width: 360px">{{ sujet(e) || '—' }}</td>
+          <td>
+            <span *ngFor="let c of encadrants(e); let last = last">
+              <a [routerLink]="['/chercheurs', c.id]">{{ c.nom }} {{ c.prenom }}</a><span *ngIf="!last">, </span>
+            </span>
+            <span *ngIf="encadrants(e).length === 0">—</span>
+          </td>
+          <td>{{ isDoctorant ? (e.anneePremiereInscription || '—') : (e.promotion || e.anneePremiereInscription || '—') }}</td>
+          <td>
+            <span class="pill" [ngClass]="badge(e)">{{ statuts[e.statut] }}</span>
+            <span class="cell-sub" *ngIf="e.dateSoutenance">le {{ e.dateSoutenance | date:'dd/MM/yyyy' }}{{ e.mention ? ' · ' + e.mention : '' }}</span>
+          </td>
+          <td *ngIf="isAdmin"><div class="row-actions">
+            <a [routerLink]="['/admin', kind, 'editer', e.id]" class="btn-icon" title="Modifier"><i class="fas fa-pen"></i></a>
+            <button type="button" class="btn-icon" title="Supprimer" (click)="supprimer(e)"><i class="fas fa-trash"></i></button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="filtres.length === 0"><i class="fas fa-users-slash"></i> Aucun résultat.</div>
+  </div>
+</div>

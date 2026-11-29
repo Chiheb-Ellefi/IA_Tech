@@ -76,7 +76,7 @@
           <i class="fas fa-users"></i> {{ pub.chercheurs?.length || 0 }} auteur(s)
         </div>
         <div class="pub-meta">
-          <span class="pub-date"><i class="fas fa-calendar"></i> {{ pub.datePublication | date:'dd/MM/yyyy' }}</span>
+          <span class="pub-date"><i class="fas fa-calendar"></i> {{ (pub.datePublication | date:'MM-dd') === '01-01' && pub.annee ? pub.annee : (pub.datePublication | date:'dd/MM/yyyy') }}</span>
           <span class="badge-modern badge-article" *ngIf="pub.type === 'ARTICLE'">{{ pub.type }}</span>
           <span class="badge-modern badge-these" *ngIf="pub.type === 'THESE'">{{ pub.type }}</span>
           <span class="badge-modern badge-rapport" *ngIf="pub.type === 'RAPPORT'">{{ pub.type }}</span>

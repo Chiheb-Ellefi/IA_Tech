@@ -21,6 +21,16 @@ public class PublicationDTO {
     private String doi;
     private String fichierUrl;
     private String motsCles;
+
+    // ─── cahier des charges §3.7 / F7 ───
+    private String venue;
+    private Integer annee;
+    private String indexation;       // WOS | SCOPUS | AUTRES | AUCUNE
+    private Boolean estImpactee;
+    private String classement;
+    private String sourceClassement;
+    private String editeur;
+    private String auteursTexte;
     private Long domaineId;
     private String domaineNom;
     private Set<Long> chercheurIds;

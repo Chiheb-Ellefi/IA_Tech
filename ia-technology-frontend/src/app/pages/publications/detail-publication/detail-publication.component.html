@@ -33,18 +33,27 @@
 
       <!-- Meta -->
       <div class="pub-detail-meta">
-        <span><i class="fas fa-calendar"></i> {{ publication.datePublication | date:'dd MMMM yyyy' }}</span>
+        <span><i class="fas fa-calendar"></i>
+          <!-- imported publications only know the year (stored as 1 January) -->
+          {{ (publication.datePublication | date:'MM-dd') === '01-01' && publication.annee ? publication.annee : (publication.datePublication | date:'dd MMMM yyyy') }}
+        </span>
+        <span *ngIf="publication.venue"><i class="fas fa-book"></i> {{ publication.venue }}</span>
+        <span *ngIf="publication.indexation && publication.indexation !== 'AUCUNE'"><i class="fas fa-database"></i> {{ publication.indexation }}</span>
+        <span *ngIf="publication.estImpactee"><i class="fas fa-star"></i> Publication impactée (JCR)</span>
+        <span *ngIf="publication.classement"><i class="fas fa-ranking-star"></i> {{ publication.classement }}<ng-container *ngIf="publication.sourceClassement"> ({{ publication.sourceClassement }})</ng-container></span>
         <span *ngIf="publication.doi">
           <i class="fas fa-link"></i> DOI: <a [href]="'https://doi.org/' + publication.doi" target="_blank">{{ publication.doi }}</a>
         </span>
         <span><i class="fas fa-hashtag"></i> Réf. #{{ publication.id }}</span>
       </div>
 
+      <p *ngIf="publication.auteursTexte" class="small-text" style="margin-top: 8px"><strong>Auteurs :</strong> {{ publication.auteursTexte }}</p>
+
       <div class="pub-detail-divider"></div>
 
       <!-- Résumé -->
       <h3 class="pub-detail-section">Résumé</h3>
-      <p class="pub-detail-resume">{{ publication.resume }}</p>
+      <p class="pub-detail-resume">{{ publication.resume || 'Aucun résumé renseigné pour cette publication.' }}</p>
 
       <!-- Mots clés -->
       <div *ngIf="publication.motsCles" class="pub-detail-keywords">

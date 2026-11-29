@@ -1,0 +1,50 @@
+<div class="container" style="padding-bottom: 48px">
+  <div *ngIf="isLoading" class="skeleton" style="height: 300px; border-radius: 16px; margin-top: 24px"></div>
+
+  <div *ngIf="!isLoading && !evenement" class="empty-state"><i class="fas fa-calendar-xmark"></i> Événement introuvable.</div>
+
+  <div *ngIf="evenement as e">
+    <div class="page-header">
+      <div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom: 8px">
+          <span class="pill">{{ types[e.type] }}</span>
+          <span class="pill amber" *ngIf="e.organiseParLabo">Organisé par LIMTIC</span>
+          <span class="pill gray" *ngIf="e.statut === 'TERMINE'">Terminé</span>
+          <span class="pill green" *ngIf="e.statut === 'EN_COURS'">En cours</span>
+        </div>
+        <h1 class="page-title">{{ e.titre }}</h1>
+        <p class="page-subtitle">
+          <i class="fas fa-calendar"></i>
+          <ng-container *ngIf="e.dateDebut; else annee">
+            {{ e.dateDebut | date:'dd MMMM yyyy' }}<ng-container *ngIf="e.dateFin && e.dateFin !== e.dateDebut"> → {{ e.dateFin | date:'dd MMMM yyyy' }}</ng-container>
+          </ng-container>
+          <ng-template #annee>{{ e.annee || 'Date à préciser' }}</ng-template>
+          · <i class="fas fa-location-dot"></i> {{ e.lieu || 'Lieu à préciser' }}
+        </p>
+      </div>
+      <a routerLink="/evenements" class="btn-secondary-modern"><i class="fas fa-arrow-left"></i> Tous les événements</a>
+    </div>
+
+    <div class="form-card" style="max-width: none; margin-bottom: 20px">
+      <div class="form-section-label" style="margin-top:0">Description</div>
+      <p class="prewrap">{{ e.description || 'Aucune description.' }}</p>
+      <ng-container *ngIf="e.organisateurs"><div class="form-section-label">Organisateurs</div><p>{{ e.organisateurs }}</p></ng-container>
+      <ng-container *ngIf="e.programme || e.programmeUrl">
+        <div class="form-section-label">Programme scientifique</div>
+        <p class="prewrap" *ngIf="e.programme">{{ e.programme }}</p>
+        <a *ngIf="e.programmeUrl" [href]="e.programmeUrl" target="_blank" rel="noopener" class="btn-secondary-modern"><i class="fas fa-file-pdf"></i> Télécharger le programme</a>
+      </ng-container>
+      <ng-container *ngIf="e.intervenants"><div class="form-section-label">Intervenants invités</div><p class="prewrap">{{ e.intervenants }}</p></ng-container>
+    </div>
+
+    <div class="form-card" style="max-width: none" *ngIf="e.photos?.length">
+      <div class="form-section-label" style="margin-top:0">Galerie ({{ e.photos.length }})</div>
+      <div class="gallery-grid">
+        <a class="gallery-item" *ngFor="let p of e.photos" [href]="p.url" target="_blank" rel="noopener">
+          <img [src]="p.url" [alt]="p.legende || e.titre">
+          <div class="cap" *ngIf="p.legende">{{ p.legende }}</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

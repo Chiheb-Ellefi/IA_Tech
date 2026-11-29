@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon"><i class="fas fa-file-import"></i></div>
+      <div>
+        <h1 class="page-title">Import des données</h1>
+        <p class="page-subtitle">Chargez les fichiers CSV extraits du rapport d'activité 2025. Réimporter un fichier met à jour sans créer de doublons.</p>
+      </div>
+    </div>
+    <a routerLink="/admin/membres" class="btn-secondary-modern"><i class="fas fa-address-book"></i> Voir les membres</a>
+  </div>
+
+  <div class="alert-form warn" style="max-width: 920px">
+    <i class="fas fa-triangle-exclamation"></i>
+    <span>Générez les CSV avec <code>tools/import_rapport/extract_rapport_2025.py</code> (voir le README du dossier).
+      Ils contiennent des numéros de CIN : ne les placez jamais dans le dépôt Git public.</span>
+  </div>
+
+  <div class="form-card" style="margin-bottom: 20px" *ngFor="let e of etapes">
+    <div class="form-section-label" style="margin-top:0">{{ e.titre }} <span class="pill gray" style="margin-left:8px">{{ e.fichier }}</span></div>
+    <p class="form-hint" style="margin-bottom: 12px">{{ e.description }}</p>
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+      <input type="file" class="form-control" style="max-width: 360px" accept=".csv,text/csv" (change)="onFile(e, $event)">
+      <button type="button" class="btn-primary-modern" [disabled]="!e.file || e.loading" (click)="importer(e)">
+        <i class="fas fa-spinner fa-spin" *ngIf="e.loading"></i>
+        <i class="fas fa-upload" *ngIf="!e.loading"></i>
+        {{ e.loading ? 'Import en cours…' : 'Importer' }}
+      </button>
+    </div>
+
+    <div *ngIf="e.result as r" style="margin-top: 16px">
+      <div class="d-flex gap-2 flex-wrap">
+        <span class="pill">{{ r.lignes }} lignes lues</span>
+        <span class="pill green">{{ r.crees }} créés</span>
+        <span class="pill violet">{{ r.misAJour }} mis à jour</span>
+        <span class="pill red" *ngIf="r.ignores">{{ r.ignores }} ignorés</span>
+        <span class="pill amber" *ngIf="r.avertissements.length">{{ r.avertissements.length }} avertissement(s)</span>
+      </div>
+      <details *ngIf="r.erreurs.length" open style="margin-top: 10px">
+        <summary class="text-danger">Erreurs ({{ r.erreurs.length }})</summary>
+        <ul class="small-text"><li *ngFor="let m of r.erreurs">{{ m }}</li></ul>
+      </details>
+      <details *ngIf="r.avertissements.length" style="margin-top: 10px">
+        <summary>Avertissements à vérifier ({{ r.avertissements.length }})</summary>
+        <ul class="small-text"><li *ngFor="let m of r.avertissements">{{ m }}</li></ul>
+      </details>
+    </div>
+  </div>
+</div>

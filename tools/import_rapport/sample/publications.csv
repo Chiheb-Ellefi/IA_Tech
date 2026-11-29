@@ -1,0 +1,4 @@
+﻿titre;type;venue;annee;indexation;auteurs_texte;auteurs_internes;est_impactee;editeur
+Deep learning for synthetic image segmentation;JOURNAL_OU_CONFERENCE;Journal of Sample Research;2025;WOS;Exemple Alice Modele Bruno Dupont External;"EXEMPLE Alice;MODELE Bruno";oui;
+A fictional framework for testing imports;JOURNAL_OU_CONFERENCE;International Conference on Sample Data;2025;SCOPUS;Test Carine Ben Demo Dalia;"TEST Carine;BEN DEMO Dalia";oui;
+Mock chapter on test-driven research;CHAPITRE;Springer Sample Series;2024;;Fictif Emir;FICTIF Emir;;Springer

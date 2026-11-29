@@ -45,14 +45,24 @@ export class FormPublicationComponent implements OnInit {
   ) {
     this.pubForm = this.fb.group({
       titre: ['', Validators.required],
-      resume: ['', Validators.required],
+      // Facultatifs : les publications importées du rapport d'activité n'ont ni résumé ni axe
+      resume: [''],
       datePublication: ['', Validators.required],
       type: ['ARTICLE', Validators.required],
       doi: [''],
       fichierUrl: [''],
       motsCles: [''],
+      // ─── cahier des charges §3.7 / F7 ───
+      venue: [''],
+      annee: [null],
+      indexation: [''],
+      estImpactee: [false],
+      classement: [''],
+      sourceClassement: [''],
+      editeur: [''],
+      auteursTexte: [''],
       domaine: this.fb.group({
-        id: [null, Validators.required]
+        id: [null]
       }),
       chercheursIds: this.fb.array([], Validators.required)
     });
@@ -123,6 +133,14 @@ export class FormPublicationComponent implements OnInit {
           doi: pub.doi,
           fichierUrl: pub.fichierUrl,
           motsCles: pub.motsCles,
+          venue: pub.venue,
+          annee: pub.annee,
+          indexation: pub.indexation || '',
+          estImpactee: !!pub.estImpactee,
+          classement: pub.classement,
+          sourceClassement: pub.sourceClassement,
+          editeur: pub.editeur,
+          auteursTexte: pub.auteursTexte,
           domaine: { id: pub.domaine?.id }
         });
         

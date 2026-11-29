@@ -40,6 +40,27 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/domaines/list-domaine/list-domaine.component').then(m => m.ListDomaineComponent)
   },
 
+  {
+    path: 'doctorants', data: { kind: 'doctorants' },
+    loadComponent: () => import('./pages/etudiants/list-etudiant/list-etudiant.component').then(m => m.ListEtudiantComponent)
+  },
+  {
+    path: 'masteriens', data: { kind: 'masteriens' },
+    loadComponent: () => import('./pages/etudiants/list-etudiant/list-etudiant.component').then(m => m.ListEtudiantComponent)
+  },
+  {
+    path: 'evenements',
+    loadComponent: () => import('./pages/evenements/list-evenement/list-evenement.component').then(m => m.ListEvenementComponent)
+  },
+  {
+    path: 'evenements/:id',
+    loadComponent: () => import('./pages/evenements/detail-evenement/detail-evenement.component').then(m => m.DetailEvenementComponent)
+  },
+  {
+    path: 'directeur',
+    loadComponent: () => import('./pages/directeur/directeur.component').then(m => m.DirecteurComponent)
+  },
+
   // ─── Connecté ───────────────────────────────────────────────────────────
   {
     path: 'profile',
@@ -69,6 +90,15 @@ export const routes: Routes = [
         path: 'actualites/modifier/:id', 
         loadComponent: () => import('./components/moderateur/actualites/form/form-actualite/form-actualite.component').then(m => m.FormActualiteComponent)
       },
+        {
+          path: 'evenements/nouveau',
+          loadComponent: () => import('./pages/evenements/form-evenement/form-evenement.component').then(m => m.FormEvenementComponent)
+        },
+        {
+          path: 'evenements/editer/:id',
+          loadComponent: () => import('./pages/evenements/form-evenement/form-evenement.component').then(m => m.FormEvenementComponent)
+        },
+
       { 
         path: 'projets', 
         loadComponent: () => import('./components/moderateur/projets/gestion-projets/gestion-projets.component').then(m => m.GestionProjetsComponent)
@@ -134,6 +164,55 @@ export const routes: Routes = [
         path: 'domaines/editer/:id',
         loadComponent: () => import('./pages/domaines/form-domaine/form-domaine.component').then(m => m.FormDomaineComponent)
       },
+      {
+        path: 'doctorants', data: { kind: 'doctorants' },
+        loadComponent: () => import('./pages/etudiants/list-etudiant/list-etudiant.component').then(m => m.ListEtudiantComponent)
+      },
+      {
+        path: 'doctorants/nouveau', data: { kind: 'doctorants' },
+        loadComponent: () => import('./pages/etudiants/form-etudiant/form-etudiant.component').then(m => m.FormEtudiantComponent)
+      },
+      {
+        path: 'doctorants/editer/:id', data: { kind: 'doctorants' },
+        loadComponent: () => import('./pages/etudiants/form-etudiant/form-etudiant.component').then(m => m.FormEtudiantComponent)
+      },
+      {
+        path: 'masteriens', data: { kind: 'masteriens' },
+        loadComponent: () => import('./pages/etudiants/list-etudiant/list-etudiant.component').then(m => m.ListEtudiantComponent)
+      },
+      {
+        path: 'masteriens/nouveau', data: { kind: 'masteriens' },
+        loadComponent: () => import('./pages/etudiants/form-etudiant/form-etudiant.component').then(m => m.FormEtudiantComponent)
+      },
+      {
+        path: 'masteriens/editer/:id', data: { kind: 'masteriens' },
+        loadComponent: () => import('./pages/etudiants/form-etudiant/form-etudiant.component').then(m => m.FormEtudiantComponent)
+      },
+      {
+        path: 'membres',
+        loadComponent: () => import('./pages/admin/membres/membres-admin.component').then(m => m.MembresAdminComponent)
+      },
+      {
+        path: 'etablissements',
+        loadComponent: () => import('./pages/admin/etablissements/gestion-etablissements.component').then(m => m.GestionEtablissementsComponent)
+      },
+      {
+        path: 'import',
+        loadComponent: () => import('./pages/admin/import/import-donnees.component').then(m => m.ImportDonneesComponent)
+      },
+      {
+        path: 'evenements',
+        loadComponent: () => import('./pages/evenements/list-evenement/list-evenement.component').then(m => m.ListEvenementComponent)
+      },
+      {
+        path: 'evenements/nouveau',
+        loadComponent: () => import('./pages/evenements/form-evenement/form-evenement.component').then(m => m.FormEvenementComponent)
+      },
+      {
+        path: 'evenements/editer/:id',
+        loadComponent: () => import('./pages/evenements/form-evenement/form-evenement.component').then(m => m.FormEvenementComponent)
+      },
+
       {
         path: 'users',
         loadComponent: () => import('./pages/admin/manage-users/manage-users.component').then(m => m.ManageUsersComponent)

@@ -69,14 +69,36 @@ public class DataInitializer implements CommandLineRunner {
             projetRepository.save(ProjetMisEnAvant.builder().titre("Analyse de sentiment NLP").ordre(2).actif(true).description("Test").ajoutePar("admin").build());
         }
 
-        if (seedSampleData
-                && domaineRepository.count() == 0
+        boolean researchTablesEmpty = domaineRepository.count() == 0
                 && chercheurRepository.count() == 0
-                && publicationRepository.count() == 0) {
+                && publicationRepository.count() == 0;
+
+        if (seedSampleData && researchTablesEmpty) {
             // One transaction so the entities stay managed while their many-to-many links are created
             // (saving them one by one would hit "detached entity passed to persist").
             new TransactionTemplate(transactionManager).executeWithoutResult(status -> seedResearchData());
+        } else if (domaineRepository.count() == 0) {
+            seedOfficialAxes();
         }
+    }
+
+    /** Les 4 axes officiels du laboratoire, tels qu'ils figurent dans le rapport d'activité 2025. */
+    private void seedOfficialAxes() {
+        LocalDate today = LocalDate.now();
+        String[][] axes = {
+                {"Modélisation et optimisation des problèmes informatiques",
+                        "Modélisation, optimisation et résolution de problèmes informatiques complexes."},
+                {"Reconnaissance de la parole, imagerie et extraction des connaissances",
+                        "Reconnaissance de la parole, analyse d'images (vision par ordinateur, imagerie médicale et satellitaire) et extraction de connaissances."},
+                {"Indexation d'information multi-source",
+                        "Structuration, description et recherche d'information visuelle et textuelle (images, vidéos, documents)."},
+                {"Intelligence artificielle",
+                        "Apprentissage automatique et profond, représentation des connaissances, aide à la décision."}
+        };
+        for (String[] a : axes) {
+            domaineRepository.save(Domaine.builder().nom(a[0]).description(a[1]).dateCreation(today).build());
+        }
+        log.info("Axes de recherche officiels créés ({}).", axes.length);
     }
 
     private void createUserIfMissing(String username, String email, String rawPassword,

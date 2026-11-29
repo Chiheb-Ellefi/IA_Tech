@@ -4,8 +4,11 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray, For
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ChercheurService } from '../../../services/chercheur.service';
 import { DomaineService } from '../../../services/domaine.service';
+import { EtablissementService } from '../../../services/etablissement.service';
 import { ToastService } from '../../../services/toast.service';
 import { Domaine } from '../../../models/domaine.model';
+import { Etablissement } from '../../../models/etablissement.model';
+import { CATEGORIES_MEMBRE, GRADES, corpsOf } from '../../../models/referentiels';
 
 @Component({
   selector: 'app-form-chercheur',
@@ -18,10 +21,13 @@ export class FormChercheurComponent implements OnInit {
   chercheurForm: FormGroup;
   isEditMode = false;
   chercheurId?: number;
-  
+
   domainesDisponibles: Domaine[] = [];
+  etablissements: Etablissement[] = [];
   selectedFile: File | null = null;
-  
+  readonly grades = GRADES;
+  readonly categories = CATEGORIES_MEMBRE;
+
   isLoading = false;
   isSaving = false;
   errorMessage = '';
@@ -30,6 +36,7 @@ export class FormChercheurComponent implements OnInit {
     private fb: FormBuilder,
     private chercheurService: ChercheurService,
     private domaineService: DomaineService,
+    private etablissementService: EtablissementService,
     private route: ActivatedRoute,
     private router: Router,
     private toast: ToastService
@@ -37,22 +44,47 @@ export class FormChercheurComponent implements OnInit {
     this.chercheurForm = this.fb.group({
       nom: ['', Validators.required],
       prenom: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
+      // Facultatifs : les membres importés du rapport d'activité n'ont ni e-mail ni spécialité
+      email: ['', Validators.email],
       telephone: [''],
-      specialite: ['', Validators.required],
+      specialite: [''],
       biographie: [''],
       photo: [''],
-      domainesIds: this.fb.array([])
+      domainesIds: this.fb.array([]),
+
+      // ─── cahier des charges F3 / F5 ───
+      categorie: ['ENSEIGNANT_CHERCHEUR', Validators.required],
+      grade: [''],
+      statut: ['ACTIF'],
+      etablissementId: [null],
+      cin: ['', Validators.pattern(/^\s*(\d{8})?\s*$/)],
+      bureau: [''],
+      dateEntree: [null],
+      dateSortie: [null],
+
+      // ─── profil académique en ligne ───
+      orcid: [''],
+      googleScholarUrl: [''],
+      researchGateUrl: [''],
+      linkedinUrl: [''],
+
+      // ─── page du directeur ───
+      directeur: [false],
+      motDirecteur: ['']
     });
+  }
+
+  /** Corps A/B recalculé en direct (même règle que le serveur). */
+  get corps(): string | null {
+    return this.chercheurForm.value.categorie === 'ENSEIGNANT_CHERCHEUR' ? corpsOf(this.chercheurForm.value.grade) : null;
   }
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
-    
-    // Charger tous les domaines pour les checkboxes
+    this.etablissementService.getAll().subscribe(e => this.etablissements = e);
+
     this.domaineService.getAll().subscribe(doms => {
       this.domainesDisponibles = doms;
-      
       if (idParam) {
         this.isEditMode = true;
         this.chercheurId = +idParam;
@@ -69,9 +101,7 @@ export class FormChercheurComponent implements OnInit {
     const file = event.target.files[0];
     if (file) {
       this.selectedFile = file;
-      this.chercheurForm.patchValue({
-        photo: file.name
-      });
+      this.chercheurForm.patchValue({ photo: file.name });
     }
   }
 
@@ -97,25 +127,12 @@ export class FormChercheurComponent implements OnInit {
 
   loadChercheur(): void {
     this.isLoading = true;
-    this.chercheurService.getById(this.chercheurId!).subscribe({
+    // Lecture ADMIN : inclut le CIN et les ids (la lecture publique ne les renvoie pas)
+    this.chercheurService.getAdmin(this.chercheurId!).subscribe({
       next: (ch) => {
-        this.chercheurForm.patchValue({
-          nom: ch.nom,
-          prenom: ch.prenom,
-          email: ch.email,
-          telephone: ch.telephone,
-          specialite: ch.specialite,
-          biographie: ch.biographie,
-          photo: ch.photo
-        });
-        
-        // Cocher les checkboxes correctes
-        if (ch.domaines) {
-          ch.domaines.forEach(d => {
-            if (d.id) this.domainesFormArray.push(new FormControl(d.id));
-          });
-        }
-        
+        const { domaineIds, ...rest } = ch as any;
+        this.chercheurForm.patchValue(rest);
+        (domaineIds || []).forEach((id: number) => this.domainesFormArray.push(new FormControl(id)));
         this.isLoading = false;
       },
       error: () => {
@@ -130,16 +147,20 @@ export class FormChercheurComponent implements OnInit {
 
     this.isSaving = true;
     this.errorMessage = '';
-    
+
     const formValue = this.chercheurForm.value;
     const payload = {
       ...formValue,
-      domaineIds: formValue.domainesIds
+      domaineIds: formValue.domainesIds,
+      etablissementId: formValue.etablissementId || null,
+      dateEntree: formValue.dateEntree || null,
+      dateSortie: formValue.dateSortie || null,
+      // en modification : "" efface le CIN, sinon on le renvoie tel quel
+      cin: this.isEditMode ? (formValue.cin ?? '') : (formValue.cin || null)
     };
-    delete payload.domainesIds; // on nettoie le payload form control
+    delete payload.domainesIds;
 
     if (this.selectedFile) {
-      // 1. Uploader la photo de profil physical sur le backend Spring
       this.chercheurService.uploadPhoto(this.selectedFile).subscribe({
         next: (res) => {
           payload.photo = res.fileDownloadUri;
@@ -151,7 +172,6 @@ export class FormChercheurComponent implements OnInit {
         }
       });
     } else {
-      // Pas de nouveau fichier, on continue directement
       this.executeSave(payload);
     }
   }
@@ -163,10 +183,8 @@ export class FormChercheurComponent implements OnInit {
 
     request$.subscribe({
       next: () => {
-        this.toast.showSuccess(
-          this.isEditMode ? 'Chercheur modifié avec succès' : 'Chercheur ajouté avec succès'
-        );
-        this.router.navigate(['/chercheurs']);
+        this.toast.showSuccess(this.isEditMode ? 'Chercheur modifié avec succès' : 'Chercheur ajouté avec succès');
+        this.router.navigate(['/admin/membres']);
       },
       error: err => {
         this.isSaving = false;

@@ -1,0 +1,13 @@
+@use "../../shared/admin-ui";
+.dir-layout { display: grid; grid-template-columns: 320px 1fr; gap: 24px; margin-top: 24px; align-items: start; }
+.dir-card { text-align: center; max-width: none; }
+.dir-avatar { width: 128px; height: 128px; margin: 0 auto 16px; border-radius: 50%; overflow: hidden; background: var(--color-primary-light); color: var(--color-primary);
+  display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; img { width: 100%; height: 100%; object-fit: cover; } }
+.dir-name { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
+.dir-role { color: var(--color-primary); font-weight: 600; margin: 0 0 4px; }
+.dir-grade { color: var(--color-text-secondary); font-size: 14px; margin: 0 0 4px; }
+.dir-info { text-align: left; margin: 16px 0; font-size: 14px; display: flex; flex-direction: column; gap: 8px; i { width: 18px; color: var(--color-text-hint); } }
+.dir-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; a { text-decoration: none; } }
+.dir-mot { white-space: pre-line; line-height: 1.7; }
+.dir-pub { display: block; padding: 10px 0; border-bottom: 1px solid var(--color-border); text-decoration: none; color: inherit; &:hover strong { color: var(--color-primary); } }
+@media (max-width: 860px) { .dir-layout { grid-template-columns: 1fr; } }

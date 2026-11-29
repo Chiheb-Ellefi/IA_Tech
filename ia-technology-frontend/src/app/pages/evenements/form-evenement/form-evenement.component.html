@@ -1,0 +1,64 @@
+<div class="admin-page container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">{{ isEditMode ? 'Modifier l\'événement' : 'Nouvel événement' }}</h1>
+      <p class="page-subtitle">Description, programme et galerie de photos.</p>
+    </div>
+    <a [routerLink]="retour" class="btn-secondary-modern"><i class="fas fa-arrow-left"></i> Retour</a>
+  </div>
+
+  <div class="form-card">
+    <div *ngIf="isLoading" class="skeleton" style="height: 400px; border-radius: 12px;"></div>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="!isLoading">
+      <div *ngIf="errorMessage" class="alert-form error"><i class="fas fa-circle-xmark"></i> {{ errorMessage }}</div>
+
+      <div class="form-section-label" style="margin-top:0">Informations générales</div>
+      <div class="form-group-field"><label class="form-label">Titre <span class="required">*</span></label>
+        <input class="form-control" formControlName="titre"></div>
+      <div class="form-row-2">
+        <div class="form-group-field"><label class="form-label">Type <span class="required">*</span></label>
+          <select class="form-select" formControlName="type"><option *ngFor="let t of types" [value]="t">{{ labels[t] }}</option></select></div>
+        <div class="form-group-field"><label class="form-label">Lieu</label><input class="form-control" formControlName="lieu"></div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group-field"><label class="form-label">Date de début</label><input type="date" class="form-control" formControlName="dateDebut"></div>
+        <div class="form-group-field"><label class="form-label">Date de fin</label><input type="date" class="form-control" formControlName="dateFin"></div>
+        <div class="form-group-field"><label class="form-label">Année (si date inconnue)</label><input type="number" class="form-control" formControlName="annee"></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group-field"><label class="form-label">Organisateurs</label><input class="form-control" formControlName="organisateurs"></div>
+        <label class="form-check-line" style="align-self:end"><input type="checkbox" formControlName="organiseParLabo"> Organisé par le laboratoire (compte dans le rapport)</label>
+      </div>
+      <div class="form-group-field"><label class="form-label">Description</label><textarea rows="5" class="form-control" formControlName="description"></textarea></div>
+
+      <div class="form-section-label">Programme et intervenants</div>
+      <div class="form-group-field"><label class="form-label">Programme scientifique</label><textarea rows="4" class="form-control" formControlName="programme"></textarea></div>
+      <div class="form-group-field"><label class="form-label">Programme en PDF</label>
+        <input type="file" class="form-control" accept="application/pdf" (change)="onProgramme($event)">
+        <span class="form-hint" *ngIf="form.value.programmeUrl">Fichier : {{ form.value.programmeUrl }}</span></div>
+      <div class="form-group-field"><label class="form-label">Intervenants invités</label>
+        <textarea rows="3" class="form-control" formControlName="intervenants" placeholder="Nom, affiliation : titre de l'intervention (une ligne par intervenant)"></textarea></div>
+
+      <div class="form-section-label">Galerie de photos ({{ photos.length }})</div>
+      <div class="form-group-field">
+        <input type="file" class="form-control" accept="image/*" multiple (change)="onPhotos($event)" [disabled]="isUploading">
+        <span class="form-hint"><i class="fas fa-spinner fa-spin" *ngIf="isUploading"></i> Plusieurs images à la fois. Utilisez les flèches pour changer l'ordre d'affichage.</span>
+      </div>
+      <div class="gallery-edit" *ngFor="let p of photos; let i = index">
+        <img [src]="p.url" alt="">
+        <input class="form-control" [(ngModel)]="p.legende" [ngModelOptions]="{ standalone: true }" placeholder="Légende de la photo">
+        <button type="button" class="btn-icon" title="Monter" (click)="monter(i)" [disabled]="i === 0"><i class="fas fa-arrow-up"></i></button>
+        <button type="button" class="btn-icon" title="Descendre" (click)="descendre(i)" [disabled]="i === photos.length - 1"><i class="fas fa-arrow-down"></i></button>
+        <button type="button" class="btn-icon" title="Retirer" (click)="retirer(i)"><i class="fas fa-trash"></i></button>
+      </div>
+
+      <div class="form-actions">
+        <a [routerLink]="retour" class="btn-secondary-modern">Annuler</a>
+        <button type="submit" class="btn-primary-modern" [disabled]="form.invalid || isSaving || isUploading">
+          <i class="fas fa-spinner fa-spin" *ngIf="isSaving"></i><i class="fas fa-floppy-disk" *ngIf="!isSaving"></i>
+          {{ isSaving ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+@use "../../../shared/admin-ui";
+.section-title { font-size: 18px; font-weight: 700; margin: 28px 0 14px; }
+.ev-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.ev-card {
+  display: flex; align-items: center; gap: 18px; padding: 16px 20px; cursor: pointer;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card); transition: var(--transition-smooth);
+  &:hover { transform: translateY(-2px); border-color: var(--color-primary); }
+}
+.ev-date { min-width: 72px; text-align: center; background: var(--color-primary-light); color: var(--color-primary); border-radius: 12px; padding: 10px 6px;
+  .d { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; } .m { font-size: 11px; text-transform: uppercase; } }
+.ev-body { flex: 1; min-width: 0; }
+.ev-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.ev-title { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.ev-meta { font-size: 13px; color: var(--color-text-secondary); margin: 0; }

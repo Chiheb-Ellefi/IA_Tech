@@ -1,0 +1,51 @@
+<div class="container" style="padding-bottom: 48px">
+  <div *ngIf="isLoading" class="skeleton" style="height: 320px; border-radius: 16px; margin-top: 24px"></div>
+
+  <div *ngIf="!isLoading && !directeur" class="empty-state">
+    <i class="fas fa-user-tie"></i>
+    Aucun directeur n'est défini pour le moment.
+    <div *ngIf="isAdmin" style="margin-top: 12px">Ouvrez la fiche d'un chercheur et cochez « Directeur du laboratoire ».
+      <br><a routerLink="/admin/membres" class="btn-primary-modern" style="margin-top: 12px">Voir les membres</a></div>
+  </div>
+
+  <div *ngIf="directeur as d" class="dir-layout">
+    <aside class="form-card dir-card">
+      <div class="dir-avatar"><img *ngIf="d.photo" [src]="d.photo" [alt]="d.nom"><span *ngIf="!d.photo">{{ d.prenom.charAt(0) }}{{ d.nom.charAt(0) }}</span></div>
+      <h1 class="dir-name">{{ d.prenom }} {{ d.nom }}</h1>
+      <p class="dir-role">Directeur du laboratoire LIMTIC</p>
+      <p class="dir-grade" *ngIf="d.grade">{{ d.grade }}</p>
+      <p class="dir-grade" *ngIf="d.etablissement">{{ d.etablissement.nom }}</p>
+      <div class="dir-info">
+        <div *ngIf="d.email"><i class="fas fa-envelope"></i> <a [href]="'mailto:' + d.email">{{ d.email }}</a></div>
+        <div *ngIf="d.telephone"><i class="fas fa-phone"></i> {{ d.telephone }}</div>
+        <div *ngIf="d.bureau"><i class="fas fa-door-open"></i> Bureau {{ d.bureau }}</div>
+      </div>
+      <div class="dir-links">
+        <a *ngIf="d.googleScholarUrl" [href]="d.googleScholarUrl" target="_blank" rel="noopener" class="pill"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+        <a *ngIf="d.researchGateUrl" [href]="d.researchGateUrl" target="_blank" rel="noopener" class="pill green"><i class="fab fa-researchgate"></i> ResearchGate</a>
+        <a *ngIf="orcidUrl" [href]="orcidUrl" target="_blank" rel="noopener" class="pill amber"><i class="fab fa-orcid"></i> ORCID</a>
+        <a *ngIf="d.linkedinUrl" [href]="d.linkedinUrl" target="_blank" rel="noopener" class="pill violet"><i class="fab fa-linkedin"></i> LinkedIn</a>
+      </div>
+      <a *ngIf="isAdmin" [routerLink]="['/admin/chercheurs/editer', d.id]" class="btn-secondary-modern" style="margin-top: 16px"><i class="fas fa-pen"></i> Modifier ma page</a>
+    </aside>
+
+    <main>
+      <div class="form-card" style="max-width:none; margin-bottom: 20px">
+        <div class="form-section-label" style="margin-top:0">Mot du directeur</div>
+        <div class="dir-mot" [innerHTML]="d.motDirecteur || 'Bienvenue sur le site du laboratoire LIMTIC.'"></div>
+      </div>
+      <div class="form-card" style="max-width:none; margin-bottom: 20px" *ngIf="d.domaines?.length">
+        <div class="form-section-label" style="margin-top:0">Axes de recherche prioritaires</div>
+        <span class="pill violet" style="margin: 0 6px 6px 0" *ngFor="let a of d.domaines">{{ a.nom }}</span>
+      </div>
+      <div class="form-card" style="max-width:none" *ngIf="recentes.length">
+        <div class="form-section-label" style="margin-top:0">Publications récentes</div>
+        <a *ngFor="let p of recentes" [routerLink]="['/publications', p.id]" class="dir-pub">
+          <strong>{{ p.titre }}</strong>
+          <span class="cell-sub">{{ p.venue || '' }}{{ p.venue && p.annee ? ' · ' : '' }}{{ p.annee || '' }}</span>
+        </a>
+        <a [routerLink]="['/chercheurs', d.id]" class="btn-secondary-modern" style="margin-top: 12px">Voir toutes mes publications</a>
+      </div>
+    </main>
+  </div>
+</div>

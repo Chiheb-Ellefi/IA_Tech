@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon"><i class="fas fa-address-book"></i></div>
+      <div>
+        <h1 class="page-title">Membres du laboratoire</h1>
+        <p class="page-subtitle">Enseignants-chercheurs, cadres, doctorants et mastériens : vue d'administration.</p>
+      </div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a routerLink="/admin/import" class="btn-secondary-modern"><i class="fas fa-file-import"></i> Importer</a>
+      <button type="button" class="btn-secondary-modern" (click)="exporter()"><i class="fas fa-file-csv"></i> Exporter CSV</button>
+      <a routerLink="/admin/chercheurs/nouveau" class="btn-primary-modern"><i class="fas fa-plus"></i> Chercheur</a>
+      <a routerLink="/admin/doctorants/nouveau" class="btn-primary-modern"><i class="fas fa-plus"></i> Doctorant</a>
+      <a routerLink="/admin/masteriens/nouveau" class="btn-primary-modern"><i class="fas fa-plus"></i> Mastérien</a>
+    </div>
+  </div>
+
+  <div class="chip-tabs">
+    <button *ngFor="let o of onglets" type="button" class="chip" [class.active]="filtre === o.value" (click)="filtre = o.value">
+      {{ o.label }}<span class="n">{{ count(o.value) }}</span>
+    </button>
+  </div>
+
+  <div class="filter-bar">
+    <div>
+      <label class="form-label">Recherche</label>
+      <input type="text" class="input-modern" placeholder="Nom, établissement, grade…" [(ngModel)]="recherche">
+    </div>
+    <div class="form-check-line" style="align-self:end">
+      <input id="showcin" type="checkbox" [(ngModel)]="afficherCin">
+      <label for="showcin">Afficher les numéros de CIN <span class="form-hint">donnée sensible : ne pas partager d'écran</span></label>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="skeleton" style="height: 320px; width: 100%;"></div>
+
+  <div class="table-container" *ngIf="!isLoading">
+    <table class="table-modern">
+      <thead>
+        <tr><th>Nom</th><th>Catégorie</th><th>Grade / corps</th><th>Établissement</th><th>CIN</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of filtres">
+          <td>
+            <div class="name-cell">
+              <span class="avatar-sm">{{ m.prenom.charAt(0) }}{{ m.nom.charAt(0) }}</span>
+              <div><strong>{{ m.nom }}</strong> {{ m.prenom }}<span class="cell-sub" *ngIf="m.email">{{ m.email }}</span></div>
+            </div>
+          </td>
+          <td><span class="pill" [class.green]="m.type === 'DOCTORANT'" [class.violet]="m.type === 'MASTERIEN'" [class.amber]="m.type === 'CADRE_ASSISTANT'">{{ labels[m.type] }}</span></td>
+          <td>
+            {{ m.grade || '—' }}
+            <span class="pill gray" *ngIf="m.corps" style="margin-left:6px">Corps {{ m.corps }}</span>
+          </td>
+          <td>{{ m.etablissement || '—' }}<span class="cell-sub" *ngIf="m.universite">{{ m.universite }}</span></td>
+          <td class="cin-mask">{{ cin(m) }}</td>
+          <td>
+            <div class="row-actions">
+              <a [routerLink]="editLink(m)" class="btn-icon" title="Modifier"><i class="fas fa-pen"></i></a>
+              <button type="button" class="btn-icon" title="Supprimer" (click)="supprimer(m)"><i class="fas fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="filtres.length === 0">
+      <i class="fas fa-user-slash"></i>
+      Aucun membre. Importez le rapport d'activité (menu « Importer ») ou ajoutez-les un par un.
+    </div>
+  </div>
+</div>

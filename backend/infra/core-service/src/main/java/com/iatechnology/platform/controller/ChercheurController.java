@@ -32,6 +32,15 @@ public class ChercheurController {
         return ResponseEntity.ok(chercheurService.getAllChercheurs());
     }
 
+    // Page personnelle du directeur du laboratoire (cahier des charges §3.2)
+    @GetMapping("/public/directeur")
+    public ResponseEntity<Chercheur> getDirecteur() {
+        // 204 (not 404) when no director is set yet: this is a normal state of a fresh installation
+        return chercheurService.getDirecteur()
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
     @GetMapping("/public/chercheurs/{id}")
     public ResponseEntity<Chercheur> getById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(chercheurService.getChercheurById(id));
@@ -53,6 +62,13 @@ public class ChercheurController {
     }
 
     // ─── ADMIN ──────────────────────────────────────────────────────────────
+
+    /** Lecture complète pour le formulaire d'administration (inclut le CIN). */
+    @GetMapping("/admin/chercheurs/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<com.iatechnology.platform.dto.ChercheurDTO> getAdmin(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(chercheurService.getChercheurAdmin(id));
+    }
 
     @PostMapping("/admin/chercheurs")
     @PreAuthorize("hasRole('ADMIN')")

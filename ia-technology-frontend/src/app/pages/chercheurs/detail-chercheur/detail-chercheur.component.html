@@ -17,6 +17,9 @@
         </div>
         <h2 class="profile-name">{{ chercheur.prenom }} {{ chercheur.nom }}</h2>
         <p class="profile-specialite">{{ chercheur.specialite }}</p>
+        <p class="profile-specialite" *ngIf="chercheur.grade">{{ chercheur.grade }}
+          <span class="badge-modern badge-nlp" *ngIf="chercheur.corps" style="margin-left:6px">Corps {{ chercheur.corps }}</span></p>
+        <p class="profile-specialite" *ngIf="chercheur.etablissement">{{ chercheur.etablissement.nom }}</p>
 
         <div class="profile-divider"></div>
 
@@ -28,6 +31,26 @@
           <div class="profile-info-item" *ngIf="chercheur.telephone">
             <i class="fas fa-phone"></i>
             <span>{{ chercheur.telephone }}</span>
+          </div>
+          <div class="profile-info-item" *ngIf="chercheur.bureau">
+            <i class="fas fa-door-open"></i>
+            <span>Bureau {{ chercheur.bureau }}</span>
+          </div>
+          <div class="profile-info-item" *ngIf="chercheur.googleScholarUrl">
+            <i class="fas fa-graduation-cap"></i>
+            <a [href]="chercheur.googleScholarUrl" target="_blank" rel="noopener">Google Scholar</a>
+          </div>
+          <div class="profile-info-item" *ngIf="chercheur.researchGateUrl">
+            <i class="fab fa-researchgate"></i>
+            <a [href]="chercheur.researchGateUrl" target="_blank" rel="noopener">ResearchGate</a>
+          </div>
+          <div class="profile-info-item" *ngIf="chercheur.orcid">
+            <i class="fab fa-orcid"></i>
+            <a [href]="chercheur.orcid.startsWith('http') ? chercheur.orcid : 'https://orcid.org/' + chercheur.orcid" target="_blank" rel="noopener">ORCID</a>
+          </div>
+          <div class="profile-info-item" *ngIf="chercheur.linkedinUrl">
+            <i class="fab fa-linkedin"></i>
+            <a [href]="chercheur.linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
 

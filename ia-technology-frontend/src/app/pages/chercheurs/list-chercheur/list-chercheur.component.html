@@ -43,6 +43,7 @@
           </ng-template>
         </div>
         <h3 class="chercheur-name">{{ chercheur.nom }} {{ chercheur.prenom }}</h3>
+        <p class="small-text" *ngIf="chercheur.grade" style="margin: -4px 0 8px">{{ chercheur.grade }}<span *ngIf="chercheur.corps"> · Corps {{ chercheur.corps }}</span></p>
         
         <div class="chercheur-domaines">
           <span class="badge-modern badge-nlp" *ngIf="chercheur.domaines && chercheur.domaines.length > 0">
