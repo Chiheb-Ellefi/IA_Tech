@@ -1,0 +1,406 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Saisie du Rapport ({{ year }})</h1>
+      <p class="page-subtitle">Formulaires F1, F2, F13–F18. Les membres et publications se gèrent dans leurs écrans dédiés.</p>
+    </div>
+    <div class="header-actions rapport-actions">
+      <select class="year-select" [(ngModel)]="year" (ngModelChange)="onYearChange()">
+        <option *ngFor="let y of years" [ngValue]="y">Année {{ y }}</option>
+      </select>
+      <a routerLink="/admin/membres" class="btn-outline-sm"><i class="fas fa-users"></i> Membres (A)</a>
+      <a routerLink="/admin/publications" class="btn-outline-sm"><i class="fas fa-book"></i> Publications (A)</a>
+      <a [routerLink]="['/admin/rapport']" class="btn-outline-sm"><i class="fas fa-arrow-left"></i> Tableau de bord</a>
+    </div>
+  </div>
+
+  <div class="chip-tabs">
+    <button type="button" class="chip" [class.active]="activeTab === 'identite'" (click)="activeTab = 'identite'">F1 Identité</button>
+    <button type="button" class="chip" [class.active]="activeTab === 'resume'" (click)="activeTab = 'resume'">F2 Résumé</button>
+    <button type="button" class="chip" [class.active]="activeTab === 'theses'" (click)="activeTab = 'theses'">F13 Thèses ({{ theses.length }})</button>
+    <button type="button" class="chip" [class.active]="activeTab === 'masters'" (click)="activeTab = 'masters'">F14 Mastères ({{ masters.length }})</button>
+    <button type="button" class="chip" [class.active]="activeTab === 'conventions'" (click)="activeTab = 'conventions'">F15 Conventions ({{ conventions.length }})</button>
+    <button type="button" class="chip" [class.active]="activeTab === 'projets'" (click)="activeTab = 'projets'">F16 Projets ({{ projets.length }})</button>
+    <button type="button" class="chip" [class.active]="activeTab === 'pi'" (click)="activeTab = 'pi'">F17 Brevets / Obt. / Hab.</button>
+    <button type="button" class="chip" [class.active]="activeTab === 'budget'" (click)="activeTab = 'budget'">F18 Budget</button>
+  </div>
+
+  <!-- F1 IDENTITÉ -->
+  <div class="form-card" *ngIf="activeTab === 'identite'">
+    <div class="form-section-label">F1 — Identité du laboratoire / unité de recherche</div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>Université <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="identite.universite" />
+      </div>
+      <div class="form-group-field">
+        <label>Établissement <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="identite.etablissement" />
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>Dénomination LR/UR <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="identite.denominationLR" />
+      </div>
+      <div class="form-group-field">
+        <label>Code structure <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="identite.codeStructure" placeholder="LR16ES06" />
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group-field">
+        <label>Chef LR/UR (manuel)</label>
+        <input class="form-control" [(ngModel)]="identite.chefNomManuel" />
+      </div>
+      <div class="form-group-field">
+        <label>Grade</label>
+        <input class="form-control" [(ngModel)]="identite.grade" />
+      </div>
+      <div class="form-group-field">
+        <label>Fonction administrative</label>
+        <input class="form-control" [(ngModel)]="identite.fonctionAdministrative" />
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>Tél</label>
+        <input class="form-control" [(ngModel)]="identite.tel" />
+      </div>
+      <div class="form-group-field">
+        <label>Fax</label>
+        <input class="form-control" [(ngModel)]="identite.fax" />
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>E-mail <span class="required">*</span></label>
+        <input class="form-control" type="email" [(ngModel)]="identite.email" />
+      </div>
+      <div class="form-group-field">
+        <label>Site Web</label>
+        <input class="form-control" [(ngModel)]="identite.siteWeb" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-primary-modern" (click)="saveIdentite()" [disabled]="savingIdentite">
+        <i class="fas fa-save"></i> Enregistrer F1
+      </button>
+    </div>
+  </div>
+
+  <!-- F2 RÉSUMÉ -->
+  <div class="form-card" *ngIf="activeTab === 'resume'">
+    <div class="alert-form warn" *ngIf="!campagne">
+      <i class="fas fa-triangle-exclamation"></i>
+      Aucune campagne pour {{ year }}. Créez-la dans le tableau de bord pour enregistrer F2.
+    </div>
+    <div class="form-section-label">F2 — Résumé du rapport ({{ year }})</div>
+    <div class="form-group-field">
+      <label>Historique <span class="form-hint-inline">({{ (texte.historique || '').length }} / 500)</span></label>
+      <textarea class="form-control" rows="4" maxlength="500" [(ngModel)]="texte.historique"></textarea>
+    </div>
+    <div class="form-group-field">
+      <label>Thématiques essentielles</label>
+      <textarea class="form-control" rows="3" [(ngModel)]="texte.thematiques"></textarea>
+    </div>
+    <div class="form-group-field">
+      <div class="label-with-btn">
+        <label>Bilan global <span class="form-hint-inline">({{ (texte.bilanGlobal || '').length }} / 500)</span></label>
+        <button type="button" class="btn-outline-sm" (click)="proposeBilan()">
+          <i class="fas fa-wand-magic-sparkles"></i> Proposer le bilan
+        </button>
+      </div>
+      <textarea class="form-control" rows="4" maxlength="500" [(ngModel)]="texte.bilanGlobal"></textarea>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-primary-modern" (click)="saveTexte()" [disabled]="savingTexte || !campagne">
+        <i class="fas fa-save"></i> Enregistrer F2
+      </button>
+    </div>
+  </div>
+
+  <!-- F13 THÈSES SOUTENUES -->
+  <div class="form-card wide-card" *ngIf="activeTab === 'theses'">
+    <div class="form-section-label">{{ editingTheseId ? 'Modifier une thèse' : 'Ajouter une thèse soutenue (F13)' }}</div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>Titre <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="theseForm.titre" />
+      </div>
+      <div class="form-group-field">
+        <label>Sujet</label>
+        <input class="form-control" [(ngModel)]="theseForm.sujet" />
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group-field">
+        <label>Année soutenance <span class="required">*</span></label>
+        <input class="form-control" type="number" [(ngModel)]="theseForm.anneeSoutenance" />
+      </div>
+      <div class="form-group-field">
+        <label>1ère inscription</label>
+        <input class="form-control" type="number" [(ngModel)]="theseForm.anneePremiereInscription" />
+      </div>
+      <div class="form-group-field">
+        <label>Doctorant</label>
+        <select class="form-control" [(ngModel)]="theseForm.doctorantId">
+          <option [ngValue]="undefined">— Optionnel —</option>
+          <option *ngFor="let d of doctorants" [ngValue]="d.id">{{ d.nom }} {{ d.prenom }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group-field">
+      <label>Encadrants (Ctrl+clic pour sélection multiple)</label>
+      <select class="form-control multi-select" multiple [(ngModel)]="theseForm.encadrantIds">
+        <option *ngFor="let c of chercheurs" [ngValue]="c.id">{{ c.nom }} {{ c.prenom }}</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-outline-sm" *ngIf="editingTheseId" (click)="editingTheseId = null">Annuler</button>
+      <button type="button" class="btn-primary-modern" (click)="saveThese()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+
+    <table class="data-table mt-4">
+      <thead><tr><th>Titre</th><th>Année</th><th>1ère inscr.</th><th>Encadrants</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let t of theses">
+          <td>{{ t.titre }}</td>
+          <td>{{ t.anneeSoutenance }}</td>
+          <td>{{ t.anneePremiereInscription || '—' }}</td>
+          <td><span *ngFor="let e of t.encadrants; let last = last">{{ e.nom }} {{ e.prenom }}{{ last ? '' : ', ' }}</span></td>
+          <td class="row-actions">
+            <button type="button" class="btn-outline-sm" (click)="editThese(t)"><i class="fas fa-pen"></i></button>
+            <button type="button" class="btn-outline-sm" (click)="deleteThese(t.id!)"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- F14 MASTÈRES SOUTENUS -->
+  <div class="form-card wide-card" *ngIf="activeTab === 'masters'">
+    <div class="form-section-label">{{ editingMasterId ? 'Modifier un mastère' : 'Ajouter un mastère soutenu (F14)' }}</div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>Sujet <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="masterForm.sujet" />
+      </div>
+      <div class="form-group-field">
+        <label>Étudiant</label>
+        <select class="form-control" [(ngModel)]="masterForm.etudiantId">
+          <option [ngValue]="undefined">— Optionnel —</option>
+          <option *ngFor="let m of masteriens" [ngValue]="m.id">{{ m.nom }} {{ m.prenom }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>Année soutenance <span class="required">*</span></label>
+        <input class="form-control" type="number" [(ngModel)]="masterForm.anneeSoutenance" />
+      </div>
+      <div class="form-group-field">
+        <label>1ère inscription</label>
+        <input class="form-control" type="number" [(ngModel)]="masterForm.anneePremiereInscription" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-outline-sm" *ngIf="editingMasterId" (click)="editingMasterId = null">Annuler</button>
+      <button type="button" class="btn-primary-modern" (click)="saveMaster()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+
+    <table class="data-table mt-4">
+      <thead><tr><th>Sujet</th><th>Année</th><th>1ère inscr.</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let m of masters">
+          <td>{{ m.sujet }}</td>
+          <td>{{ m.anneeSoutenance }}</td>
+          <td>{{ m.anneePremiereInscription || '—' }}</td>
+          <td class="row-actions">
+            <button type="button" class="btn-outline-sm" (click)="editMaster(m)"><i class="fas fa-pen"></i></button>
+            <button type="button" class="btn-outline-sm" (click)="deleteMaster(m.id!)"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- F15 CONVENTIONS -->
+  <div class="form-card wide-card" *ngIf="activeTab === 'conventions'">
+    <div class="form-section-label">F15 — Conventions</div>
+    <div class="form-row-3">
+      <div class="form-group-field">
+        <label>Année <span class="required">*</span></label>
+        <input class="form-control" type="number" [(ngModel)]="convForm.annee" />
+      </div>
+      <div class="form-group-field">
+        <label>Type <span class="required">*</span></label>
+        <select class="form-control" [(ngModel)]="convForm.type">
+          <option value="SOCIO_ECONOMIQUE">Socio-économique</option>
+          <option value="COOPERATION_INTERNATIONALE">Coopération internationale</option>
+        </select>
+      </div>
+      <div class="form-group-field">
+        <label>Partenaire <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="convForm.partenaire" />
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group-field">
+        <label>Référence</label>
+        <input class="form-control" [(ngModel)]="convForm.reference" />
+      </div>
+      <div class="form-group-field">
+        <label>Objet</label>
+        <input class="form-control" [(ngModel)]="convForm.objet" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-primary-modern" (click)="saveConv()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+
+    <table class="data-table mt-4">
+      <thead><tr><th>Année</th><th>Référence</th><th>Partenaire</th><th>Type</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let c of conventions">
+          <td>{{ c.annee }}</td><td>{{ c.reference }}</td><td>{{ c.partenaire }}</td><td>{{ c.type }}</td>
+          <td class="row-actions">
+            <button type="button" class="btn-outline-sm" (click)="editConv(c)"><i class="fas fa-pen"></i></button>
+            <button type="button" class="btn-outline-sm" (click)="deleteConv(c.id!)"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- F16 PROJETS -->
+  <div class="form-card wide-card" *ngIf="activeTab === 'projets'">
+    <div class="form-section-label">F16 — Projets</div>
+    <div class="form-row-3">
+      <div class="form-group-field">
+        <label>Intitulé <span class="required">*</span></label>
+        <input class="form-control" [(ngModel)]="projetForm.intitule" />
+      </div>
+      <div class="form-group-field">
+        <label>Coordinateur</label>
+        <input class="form-control" [(ngModel)]="projetForm.coordinateur" />
+      </div>
+      <div class="form-group-field">
+        <label>Année</label>
+        <input class="form-control" type="number" [(ngModel)]="projetForm.annee" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-primary-modern" (click)="saveProjet()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+
+    <table class="data-table mt-4">
+      <thead><tr><th>Intitulé</th><th>Coordinateur</th><th>Année</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let p of projets">
+          <td>{{ p.intitule }}</td><td>{{ p.coordinateur }}</td><td>{{ p.annee || '—' }}</td>
+          <td class="row-actions">
+            <button type="button" class="btn-outline-sm" (click)="editProjet(p)"><i class="fas fa-pen"></i></button>
+            <button type="button" class="btn-outline-sm" (click)="deleteProjet(p.id!)"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- F17 BREVETS / OBTENTIONS / HABILITATIONS -->
+  <div class="form-card wide-card" *ngIf="activeTab === 'pi'">
+    <div class="form-section-label">Brevets</div>
+    <div class="form-row-3">
+      <div class="form-group-field"><label>Type *</label><input class="form-control" [(ngModel)]="brevetForm.type" /></div>
+      <div class="form-group-field"><label>Année *</label><input class="form-control" type="number" [(ngModel)]="brevetForm.annee" /></div>
+      <div class="form-group-field"><label>Référence</label><input class="form-control" [(ngModel)]="brevetForm.reference" /></div>
+    </div>
+    <div class="form-actions"><button type="button" class="btn-primary-modern" (click)="saveBrevet()">Ajouter brevet</button></div>
+    <table class="data-table mt-3">
+      <thead><tr><th>Type</th><th>Année</th><th>Référence</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let b of brevets">
+          <td>{{ b.type }}</td><td>{{ b.annee }}</td><td>{{ b.reference }}</td>
+          <td class="row-actions"><button type="button" class="btn-outline-sm" (click)="deleteBrevet(b.id!)"><i class="fas fa-trash"></i></button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="form-section-label">Obtentions végétales</div>
+    <div class="form-row-3">
+      <div class="form-group-field"><label>Titre *</label><input class="form-control" [(ngModel)]="obtForm.titre" /></div>
+      <div class="form-group-field"><label>Année *</label><input class="form-control" type="number" [(ngModel)]="obtForm.annee" /></div>
+      <div class="form-group-field"><label>Référence</label><input class="form-control" [(ngModel)]="obtForm.reference" /></div>
+    </div>
+    <div class="form-actions"><button type="button" class="btn-primary-modern" (click)="saveObtention()">Ajouter obtention</button></div>
+    <table class="data-table mt-3">
+      <thead><tr><th>Titre</th><th>Année</th><th>Référence</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let o of obtentions">
+          <td>{{ o.titre }}</td><td>{{ o.annee }}</td><td>{{ o.reference }}</td>
+          <td class="row-actions"><button type="button" class="btn-outline-sm" (click)="deleteObtention(o.id!)"><i class="fas fa-trash"></i></button></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="form-section-label">Habilitations</div>
+    <div class="form-row-3">
+      <div class="form-group-field"><label>Titre *</label><input class="form-control" [(ngModel)]="habForm.titre" /></div>
+      <div class="form-group-field"><label>Titulaire</label><input class="form-control" [(ngModel)]="habForm.titulaireNom" /></div>
+      <div class="form-group-field"><label>Année *</label><input class="form-control" type="number" [(ngModel)]="habForm.annee" /></div>
+    </div>
+    <div class="form-actions"><button type="button" class="btn-primary-modern" (click)="saveHabilitation()">Ajouter habilitation</button></div>
+    <table class="data-table mt-3">
+      <thead><tr><th>Titre</th><th>Titulaire</th><th>Année</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let h of habilitations">
+          <td>{{ h.titre }}</td><td>{{ h.titulaireNom }}</td><td>{{ h.annee }}</td>
+          <td class="row-actions"><button type="button" class="btn-outline-sm" (click)="deleteHabilitation(h.id!)"><i class="fas fa-trash"></i></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- F18 BUDGET (reliquat calculé en direct) -->
+  <div class="form-card wide-card" *ngIf="activeTab === 'budget'">
+    <div class="form-section-label">F18 — Budget arrêté au 31 octobre ({{ year }})</div>
+    <div class="alert-form warn" *ngIf="!campagne">
+      <i class="fas fa-triangle-exclamation"></i>
+      Créez d'abord la campagne {{ year }} dans le tableau de bord pour sauvegarder le budget.
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rubrique</th>
+          <th>Crédits disponibles</th>
+          <th>Crédits engagés</th>
+          <th>Reliquat (calculé)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rubriquesBudget">
+          <td>{{ r.label }}</td>
+          <td><input type="number" class="form-control" [(ngModel)]="budgetMap[r.code].creditsDisponibles" /></td>
+          <td><input type="number" class="form-control" [(ngModel)]="budgetMap[r.code].creditsEngages" /></td>
+          <td>
+            <strong [class.text-danger]="reliquatOf(r.code) < 0">{{ reliquatOf(r.code) | number:'1.2-2' }}</strong>
+          </td>
+          <td>
+            <button type="button" class="btn-outline-sm" [disabled]="!campagne || savingBudget" (click)="saveBudgetLigne(r.code)">
+              Enregistrer
+            </button>
+          </td>
+        </tr>
+        <tr class="total-row">
+          <td><strong>Total</strong></td>
+          <td><strong>{{ totalBudgetDispo | number:'1.2-2' }}</strong></td>
+          <td><strong>{{ totalBudgetEngages | number:'1.2-2' }}</strong></td>
+          <td><strong [class.text-danger]="totalBudgetReliquat < 0">{{ totalBudgetReliquat | number:'1.2-2' }}</strong></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

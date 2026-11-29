@@ -1,0 +1,61 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Contrôles avant génération ({{ year }})</h1>
+      <p class="page-subtitle">Les contrôles bloquants empêchent la version finale ; les avertissements figurent en annexe de la version provisoire.</p>
+    </div>
+    <div class="header-actions rapport-actions">
+      <select class="year-select" [(ngModel)]="year" (ngModelChange)="load()">
+        <option *ngFor="let y of years" [ngValue]="y">Année {{ y }}</option>
+      </select>
+      <button type="button" class="btn-outline-sm" (click)="load()"><i class="fas fa-rotate"></i> Actualiser</button>
+      <a [routerLink]="['/admin/rapport']" class="btn-outline-sm"><i class="fas fa-arrow-left"></i> Tableau de bord</a>
+    </div>
+  </div>
+
+  <div *ngIf="checks && !loading">
+    <div [class]="checks.canGenerateFinal ? 'alert-form success' : 'alert-form error'">
+      <i [class]="checks.canGenerateFinal ? 'fas fa-circle-check' : 'fas fa-circle-xmark'"></i>
+      <span *ngIf="checks.canGenerateFinal">Aucun contrôle bloquant : la version finale est autorisée (si la campagne est clôturée).</span>
+      <span *ngIf="!checks.canGenerateFinal">{{ checks.bloquantCount }} contrôle(s) bloquant(s) et {{ checks.avertissementCount }} avertissement(s) détectés.</span>
+    </div>
+
+    <div class="form-card wide-card mb-4">
+      <h3 class="chart-title">Bloquants ({{ checks.bloquantCount }})</h3>
+      <div class="empty-state" *ngIf="checks.bloquants.length === 0">
+        <i class="fas fa-check-circle"></i> Aucun contrôle bloquant.
+      </div>
+      <div class="check-list" *ngIf="checks.bloquants.length > 0">
+        <div class="check-item bloquant" *ngFor="let b of checks.bloquants">
+          <div>
+            <span class="pill red">{{ b.code }}</span>
+            <strong class="ms-2">{{ b.rubrique }}</strong>
+            <div class="check-msg">{{ b.message }}</div>
+          </div>
+          <a [routerLink]="linkFor(b).route" [queryParams]="linkFor(b).queryParams" class="btn-outline-sm">
+            Corriger <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card wide-card">
+      <h3 class="chart-title">Avertissements ({{ checks.avertissementCount }})</h3>
+      <div class="empty-state" *ngIf="checks.avertissements.length === 0">
+        <i class="fas fa-check-circle"></i> Aucun avertissement.
+      </div>
+      <div class="check-list" *ngIf="checks.avertissements.length > 0">
+        <div class="check-item avert" *ngFor="let a of checks.avertissements">
+          <div>
+            <span class="pill amber">{{ a.code }}</span>
+            <strong class="ms-2">{{ a.rubrique }}</strong>
+            <div class="check-msg">{{ a.message }}</div>
+          </div>
+          <a [routerLink]="linkFor(a).route" [queryParams]="linkFor(a).queryParams" class="btn-outline-sm">
+            Vérifier <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

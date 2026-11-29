@@ -1,0 +1,21 @@
+.rapport-actions { display: flex; align-items: center; gap: 10px; }
+.year-select {
+  padding: 8px 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border);
+  background: var(--color-surface); font-weight: 600;
+}
+.wide-card { max-width: 100%; margin-bottom: 24px; }
+.gen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end; margin-top: 14px; }
+.gen-btn-wrap { display: flex; justify-content: flex-end; padding-bottom: 20px; }
+.table-responsive { overflow-x: auto; margin-top: 12px; }
+.sha-code { font-size: 12px; background: var(--color-surface-alt); padding: 2px 6px; border-radius: 4px; }
+.ms-1 { margin-left: 4px; }
+.mt-2 { margin-top: 8px; }
+.csv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.history-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.history-list li { display: flex; align-items: center; gap: 10px; font-size: 13px; border-bottom: 1px solid var(--color-border); padding-bottom: 6px; }
+.btn-outline-sm {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  &:hover { background: var(--color-primary-light); color: var(--color-primary); }
+}

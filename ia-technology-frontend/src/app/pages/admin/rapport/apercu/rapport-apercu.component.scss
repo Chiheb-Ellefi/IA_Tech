@@ -1,0 +1,26 @@
+.rapport-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cin-toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.year-select {
+  padding: 8px 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border);
+  background: var(--color-surface); font-weight: 600;
+}
+.wide-card { max-width: 100%; margin-bottom: 24px; }
+.cover-box { text-align: center; }
+.cover-line { font-weight: 600; font-size: 13px; color: var(--color-text-secondary); }
+.cover-title { margin-top: 12px; font-size: 20px; font-weight: 800; }
+.kv-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+.kv-row { display: grid; grid-template-columns: 220px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+.kv-key { font-weight: 600; color: var(--color-text-secondary); }
+.subtable-block { margin-top: 22px; }
+.subtable-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.table-responsive { overflow-x: auto; }
+.yellow-cell { background: #FEFCE8; }
+.total-phrase { font-style: italic; font-weight: 600; margin-top: 6px; font-size: 13px; }
+.num-col { text-align: right; width: 120px; }
+.rub-header td { background: var(--color-surface-alt); }
+.btn-outline-sm {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  &:hover { background: var(--color-primary-light); color: var(--color-primary); }
+}

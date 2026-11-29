@@ -1,0 +1,118 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Rapports & Téléchargements ({{ year }})</h1>
+      <p class="page-subtitle">Génération Word / PDF / Excel, versions archivées et téléchargements authentifiés JWT</p>
+    </div>
+    <div class="header-actions rapport-actions">
+      <select class="year-select" [(ngModel)]="year" (ngModelChange)="loadVersions()">
+        <option *ngFor="let y of years" [ngValue]="y">Année {{ y }}</option>
+      </select>
+      <a [routerLink]="['/admin/rapport']" class="btn-outline-sm"><i class="fas fa-arrow-left"></i> Tableau de bord</a>
+    </div>
+  </div>
+
+  <!-- Options de génération -->
+  <div class="form-card wide-card mb-4">
+    <h3 class="chart-title">Générer une nouvelle version</h3>
+    <div class="gen-grid">
+      <div class="form-group-field">
+        <label>Format principal</label>
+        <select class="form-control" [(ngModel)]="format">
+          <option value="docx">Word (.docx)</option>
+          <option value="pdf">PDF (.pdf)</option>
+          <option value="xlsx">Excel (.xlsx)</option>
+        </select>
+      </div>
+      <div class="form-group-field">
+        <label>Nature</label>
+        <select class="form-control" [(ngModel)]="isFinal">
+          <option [ngValue]="false">Provisoire (filigrane + annexe)</option>
+          <option [ngValue]="true">Final (campagne clôturée & 0 bloquant)</option>
+        </select>
+      </div>
+      <div class="form-group-field">
+        <label>Confidentialité CIN</label>
+        <label class="form-check-line mt-2">
+          <input type="checkbox" [(ngModel)]="withCin" />
+          Inclure les N° CIN (withCin)
+        </label>
+      </div>
+      <div class="gen-btn-wrap">
+        <button type="button" class="btn-primary-modern" (click)="generate()" [disabled]="generating">
+          <i class="fas fa-gears"></i> {{ generating ? 'Génération...' : 'Générer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des versions générées -->
+  <div class="form-card wide-card mb-4">
+    <h3 class="chart-title">Versions générées ({{ versions.length }})</h3>
+    <div class="empty-state" *ngIf="versions.length === 0">
+      <i class="fas fa-folder-open"></i> Aucune version générée pour {{ year }}.
+    </div>
+    <div class="table-responsive" *ngIf="versions.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Année</th>
+            <th>Version</th>
+            <th>Nature</th>
+            <th>Format</th>
+            <th>Date</th>
+            <th>Auteur</th>
+            <th>Taille</th>
+            <th>SHA-256</th>
+            <th>Télécharger</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of versions">
+            <td>{{ v.annee }}</td>
+            <td><strong>v{{ v.version }}</strong></td>
+            <td>
+              <span [class]="v.nature === 'FINALE' ? 'pill green' : 'pill amber'">{{ v.nature }}</span>
+              <span class="pill gray ms-1" *ngIf="v.avecCin">CIN</span>
+            </td>
+            <td>{{ v.format }}</td>
+            <td>{{ v.genereLe | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ v.generePar }}</td>
+            <td>{{ formatSize(v.taille) }}</td>
+            <td><code class="sha-code" [title]="v.sha256">{{ v.sha256.slice(0, 12) }}…</code></td>
+            <td class="row-actions">
+              <button type="button" class="btn-outline-sm" (click)="download(v, 'docx')">DOCX</button>
+              <button type="button" class="btn-outline-sm" (click)="download(v, 'pdf')">PDF</button>
+              <button type="button" class="btn-outline-sm" (click)="download(v, 'zip')">ZIP</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Export CSV par tableau + Historique -->
+  <div class="grid-2">
+    <div class="form-card wide-card">
+      <h3 class="chart-title">Export CSV par tableau ({{ year }})</h3>
+      <div class="csv-chips">
+        <button *ngFor="let t of csvTables" type="button" class="btn-outline-sm" (click)="downloadCsv(t.code)">
+          <i class="fas fa-file-csv"></i> {{ t.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="form-card wide-card">
+      <h3 class="chart-title">Historique des téléchargements (session)</h3>
+      <p class="cell-sub">Chaque téléchargement est également journalisé côté serveur.</p>
+      <div class="empty-state" *ngIf="downloadHistory.length === 0">Aucun téléchargement effectué.</div>
+      <ul class="history-list" *ngIf="downloadHistory.length > 0">
+        <li *ngFor="let h of downloadHistory">
+          <span class="pill">{{ h.format }}</span>
+          <span>{{ h.fichier }}</span>
+          <span class="cell-sub">{{ h.date }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

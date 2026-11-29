@@ -201,6 +201,26 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/admin/import/import-donnees.component').then(m => m.ImportDonneesComponent)
       },
       {
+        path: 'rapport',
+        loadComponent: () => import('./pages/admin/rapport/dashboard/rapport-dashboard.component').then(m => m.RapportDashboardComponent)
+      },
+      {
+        path: 'rapport/saisie',
+        loadComponent: () => import('./pages/admin/rapport/saisie/rapport-saisie.component').then(m => m.RapportSaisieComponent)
+      },
+      {
+        path: 'rapport/controles',
+        loadComponent: () => import('./pages/admin/rapport/controles/rapport-controles.component').then(m => m.RapportControlesComponent)
+      },
+      {
+        path: 'rapport/apercu',
+        loadComponent: () => import('./pages/admin/rapport/apercu/rapport-apercu.component').then(m => m.RapportApercuComponent)
+      },
+      {
+        path: 'rapport/rapports',
+        loadComponent: () => import('./pages/admin/rapport/rapports/rapport-fichiers.component').then(m => m.RapportFichiersComponent)
+      },
+      {
         path: 'evenements',
         loadComponent: () => import('./pages/evenements/list-evenement/list-evenement.component').then(m => m.ListEvenementComponent)
       },

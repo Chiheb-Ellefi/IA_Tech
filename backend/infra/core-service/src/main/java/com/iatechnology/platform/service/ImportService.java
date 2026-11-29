@@ -49,6 +49,8 @@ public class ImportService {
     private final TheseRepository theseRepository;
     private final MasterSoutenuRepository masterSoutenuRepository;
     private final EvenementRepository evenementRepository;
+    private final ConventionRepository conventionRepository;
+    private final ProjetRepository projetRepository;
     private final AuditLogService auditLogService;
 
     // ═══════════════════════════ MEMBRES ═══════════════════════════
@@ -420,5 +422,78 @@ public class ImportService {
         if (f.contains("seminaire")) return TypeEvenement.SEMINAIRE;
         if (f.contains("atelier")) return TypeEvenement.ATELIER;
         return TypeEvenement.JOURNEE_RECHERCHE;
+    }
+
+    // ═══════════════════════════ CONVENTIONS (Binôme B) ════════════════════════
+    // Format CSV : annee;reference;type;partenaire;objet
+    public ImportResult importConventions(InputStream in) throws IOException {
+        ImportResult r = new ImportResult();
+        r.setType("conventions");
+        List<Map<String, String>> rows = CsvUtil.parse(in);
+        r.setLignes(rows.size());
+        int line = 1;
+        for (Map<String, String> row : rows) {
+            line++;
+            try {
+                String reference = TextUtil.blankToNull(row.get("reference"));
+                String partenaire = TextUtil.blankToNull(row.get("partenaire"));
+                if (partenaire == null) partenaire = reference;
+                if (partenaire == null) { r.error("Ligne " + line + " : partenaire et référence manquants"); continue; }
+                Integer annee = TextUtil.parseYear(row.get("annee"));
+                String truncPartenaire = TextUtil.truncate(partenaire, 300);
+                boolean exists = conventionRepository.findByAnnee(annee).stream()
+                        .anyMatch(existing -> truncPartenaire.equalsIgnoreCase(existing.getPartenaire()));
+                if (exists) {
+                    r.setIgnores(r.getIgnores() + 1);
+                    continue;
+                }
+                Convention c = new Convention();
+                c.setAnnee(annee);
+                c.setReference(TextUtil.truncate(reference, 150));
+                c.setPartenaire(truncPartenaire);
+                c.setObjet(TextUtil.blankToNull(row.get("objet")));
+                String typeStr = TextUtil.fold(row.get("type"));
+                c.setType(typeStr.contains("inter") || typeStr.contains("coop")
+                        ? TypeConvention.COOPERATION_INTERNATIONALE : TypeConvention.SOCIO_ECONOMIQUE);
+                conventionRepository.save(c);
+                r.setCrees(r.getCrees() + 1);
+            } catch (Exception e) {
+                r.error("Ligne " + line + " : " + e.getMessage());
+            }
+        }
+        return finish(r);
+    }
+
+    // ═══════════════════════════ PROJETS (Binôme B) ════════════════════════════
+    // Format CSV : intitule;coordinateur;annee;partenaire
+    public ImportResult importProjets(InputStream in) throws IOException {
+        ImportResult r = new ImportResult();
+        r.setType("projets");
+        List<Map<String, String>> rows = CsvUtil.parse(in);
+        r.setLignes(rows.size());
+        int line = 1;
+        for (Map<String, String> row : rows) {
+            line++;
+            try {
+                String intitule = TextUtil.blankToNull(row.get("intitule"));
+                if (intitule == null) { r.error("Ligne " + line + " : intitule manquant"); continue; }
+                boolean exists = projetRepository.findAll().stream()
+                        .anyMatch(existing -> intitule.equalsIgnoreCase(existing.getIntitule()));
+                if (exists) {
+                    r.setIgnores(r.getIgnores() + 1);
+                    continue;
+                }
+                Projet p = new Projet();
+                p.setIntitule(intitule);
+                p.setCoordinateur(TextUtil.truncate(TextUtil.blankToNull(row.get("coordinateur")), 200));
+                p.setAnnee(TextUtil.parseYear(row.get("annee")));
+                p.setPartenaire(TextUtil.truncate(TextUtil.blankToNull(row.get("partenaire")), 300));
+                projetRepository.save(p);
+                r.setCrees(r.getCrees() + 1);
+            } catch (Exception e) {
+                r.error("Ligne " + line + " : " + e.getMessage());
+            }
+        }
+        return finish(r);
     }
 }

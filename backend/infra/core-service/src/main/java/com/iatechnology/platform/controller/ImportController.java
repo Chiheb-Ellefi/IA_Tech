@@ -44,9 +44,13 @@ public class ImportController {
                 return ResponseEntity.ok(importService.importMasters(file.getInputStream()));
             case "evenements":
                 return ResponseEntity.ok(importService.importEvenements(file.getInputStream()));
+            case "conventions":
+                return ResponseEntity.ok(importService.importConventions(file.getInputStream()));
+            case "projets":
+                return ResponseEntity.ok(importService.importProjets(file.getInputStream()));
             default:
                 throw new ValidationException("Type d'import inconnu : " + type
-                        + " (membres, publications, theses, masters, evenements)");
+                        + " (membres, publications, theses, masters, evenements, conventions, projets)");
         }
     }
 }
