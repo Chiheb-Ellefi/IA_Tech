@@ -1,0 +1,75 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Aperçu du Rapport ({{ year }})</h1>
+      <p class="page-subtitle">Sections et numérotation générées dynamiquement depuis le gabarit actif</p>
+    </div>
+    <div class="header-actions rapport-actions">
+      <label class="cin-toggle">
+        <input type="checkbox" [(ngModel)]="withCin" (ngModelChange)="load()" />
+        Afficher les N° CIN
+      </label>
+      <select class="year-select" [(ngModel)]="year" (ngModelChange)="load()">
+        <option *ngFor="let y of years" [ngValue]="y">Année {{ y }}</option>
+      </select>
+      <a [routerLink]="['/admin/rapport']" class="btn-outline-sm"><i class="fas fa-arrow-left"></i> Tableau de bord</a>
+    </div>
+  </div>
+
+  <div *ngIf="preview && !loading">
+    <div class="form-card wide-card mb-4 cover-box">
+      <div *ngFor="let l of preview.enTeteFixe" class="cover-line">{{ l }}</div>
+      <h2 class="cover-title">RAPPORT D'ACTIVITÉ ANNUEL — {{ preview.annee }}</h2>
+    </div>
+
+    <div class="form-card wide-card mb-4" *ngFor="let sec of preview.sections">
+      <h3 class="chart-title">{{ sec.numero }}. {{ sec.titre }}</h3>
+
+      <div *ngIf="sec.type === 'IDENTITE' || sec.type === 'RESUME'" class="kv-grid">
+        <div class="kv-row" *ngFor="let k of objectKeys(sec.contenu)">
+          <span class="kv-key">{{ k }}</span>
+          <span>{{ sec.contenu[k] || '—' }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="sec.type === 'RECAPITULATIF' && sec.contenu?.rubriques">
+        <table class="data-table mt-3">
+          <thead><tr><th>Rubrique</th><th class="num-col">Nombre</th></tr></thead>
+          <tbody>
+            <ng-container *ngFor="let rub of sec.contenu.rubriques">
+              <tr class="rub-header"><td colspan="2"><strong>{{ rub.numero }}. {{ rub.titre }}</strong></td></tr>
+              <tr *ngFor="let l of rub.lignes">
+                <td>{{ l.libelle }}</td>
+                <td class="num-col"><strong>{{ l.valeur }}</strong></td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="sec.type === 'TABLEAUX_DETAILLES'">
+        <div class="subtable-block" *ngFor="let t of sec.tableaux">
+          <div class="subtable-head">
+            <h4>{{ t.numero }} {{ t.titre }}</h4>
+            <button type="button" class="btn-outline-sm" (click)="downloadCsv(t.code)">
+              <i class="fas fa-file-csv"></i> CSV
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr><th *ngFor="let c of t.colonnes">{{ c }}</th></tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of t.lignes">
+                  <td *ngFor="let c of t.colonnes" [class.yellow-cell]="t.surligneJaune">{{ row[c] ?? '—' }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="total-phrase">{{ t.totalPhrase }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

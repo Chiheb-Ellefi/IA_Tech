@@ -9,3 +9,5 @@ logs/
 .env
 .idea/
 backend/infra/core-service/uploads/*
+tools/import_rapport/out/
+backend/infra/core-service/storage/

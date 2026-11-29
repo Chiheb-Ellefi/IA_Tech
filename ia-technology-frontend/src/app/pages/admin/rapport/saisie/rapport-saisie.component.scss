@@ -1,0 +1,18 @@
+.rapport-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.year-select {
+  padding: 8px 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border);
+  background: var(--color-surface); font-weight: 600;
+}
+.wide-card { max-width: 100%; }
+.form-hint-inline { font-size: 12px; color: var(--color-text-hint); font-weight: 400; margin-left: 6px; }
+.label-with-btn { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.btn-outline-sm {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text-primary);
+  font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+  &:hover { background: var(--color-primary-light); color: var(--color-primary); }
+}
+.total-row td { background: var(--color-surface-alt); border-top: 2px solid var(--color-border); }
+.text-danger { color: #DC2626; }
+.mt-3 { margin-top: 16px; }
+.mt-4 { margin-top: 24px; }

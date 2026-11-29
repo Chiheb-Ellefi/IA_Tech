@@ -101,6 +101,9 @@
             <a *ngIf="isAdmin" routerLink="/admin" class="dropdown-item" (click)="closeDropdown()">
               <i class="fas fa-gauge"></i> Dashboard Admin
             </a>
+            <a *ngIf="isAdmin" routerLink="/admin/rapport" class="dropdown-item" (click)="closeDropdown()">
+              <i class="fas fa-file-word"></i> Rapport d'activité
+            </a>
             <a *ngIf="isModerator" routerLink="/moderateur" class="dropdown-item" (click)="closeDropdown()">
               <i class="fas fa-star"></i> Espace Modérateur
             </a>

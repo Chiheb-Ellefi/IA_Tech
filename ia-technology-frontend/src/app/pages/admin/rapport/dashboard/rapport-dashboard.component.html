@@ -1,0 +1,123 @@
+<div class="admin-page">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Rapport d'Activité Annuel</h1>
+      <p class="page-subtitle">Modèle DGRS — Calcul automatique, contrôles et génération DOCX/PDF/Excel</p>
+    </div>
+    <div class="header-actions rapport-actions">
+      <select class="year-select" [(ngModel)]="year" (ngModelChange)="onYearChange()">
+        <option *ngFor="let y of years" [ngValue]="y">Année {{ y }}</option>
+      </select>
+      <a [routerLink]="['/admin/rapport/rapports']" [queryParams]="{ year: year }" class="btn-primary-modern">
+        <i class="fas fa-file-export"></i> Générer un rapport
+      </a>
+    </div>
+  </div>
+
+  <!-- Barre de navigation du module rapport -->
+  <div class="chip-tabs">
+    <a routerLink="/admin/rapport" class="chip active"><i class="fas fa-gauge"></i> Tableau de bord</a>
+    <a [routerLink]="['/admin/rapport/saisie']" [queryParams]="{ year: year }" class="chip"><i class="fas fa-pen-to-square"></i> Saisie (F1, F2, F13–F18)</a>
+    <a [routerLink]="['/admin/rapport/controles']" [queryParams]="{ year: year }" class="chip">
+      <i class="fas fa-clipboard-check"></i> Contrôles
+      <span class="n" *ngIf="checks">({{ checks.bloquantCount }} bloq. / {{ checks.avertissementCount }} avert.)</span>
+    </a>
+    <a [routerLink]="['/admin/rapport/apercu']" [queryParams]="{ year: year }" class="chip"><i class="fas fa-eye"></i> Aperçu</a>
+    <a [routerLink]="['/admin/rapport/rapports']" [queryParams]="{ year: year }" class="chip"><i class="fas fa-download"></i> Rapports & Téléchargements</a>
+  </div>
+
+  <!-- État de la campagne + Alerte contrôles -->
+  <div class="filter-bar">
+    <div>
+      <div class="cell-sub">Campagne {{ year }}</div>
+      <div class="campagne-row" *ngIf="campagne; else noCampagne">
+        <span [class]="statutBadgeClass(campagne.statut)">{{ campagne.statut }}</span>
+        <span class="cell-sub" *ngIf="campagne.dateArreteBudget">Arrêté budget : {{ campagne.dateArreteBudget }}</span>
+      </div>
+      <ng-template #noCampagne>
+        <div class="campagne-row">
+          <span class="pill gray">Non initialisée</span>
+          <button type="button" class="btn-outline-sm" (click)="createCampagne()" [disabled]="creatingCampagne">
+            <i class="fas fa-plus"></i> Créer la campagne {{ year }}
+          </button>
+        </div>
+      </ng-template>
+    </div>
+
+    <div *ngIf="campagne">
+      <div class="cell-sub">Workflow campagne</div>
+      <div class="status-buttons">
+        <button *ngFor="let st of statuts" type="button" class="chip"
+          [class.active]="campagne.statut === st"
+          [disabled]="updatingStatus || campagne.statut === st"
+          (click)="changeStatut(st)">
+          {{ st }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="checks">
+      <div class="cell-sub">Contrôles avant version finale</div>
+      <div class="campagne-row">
+        <span [class]="checks.canGenerateFinal ? 'pill green' : 'pill red'">
+          {{ checks.bloquantCount }} bloquant(s) · {{ checks.avertissementCount }} avertissement(s)
+        </span>
+        <a [routerLink]="['/admin/rapport/controles']" [queryParams]="{ year: year }" class="link-inline">
+          Voir les détails <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau récapitulatif calculé -->
+  <div class="form-card recap-card" *ngIf="summary && !loading">
+    <div class="card-top">
+      <div>
+        <h3 class="chart-title">Tableau récapitulatif calculé ({{ year }})</h3>
+        <p class="cell-sub">Tous les totaux sont calculés automatiquement depuis la base (aucune saisie manuelle).</p>
+      </div>
+      <div class="quick-links-inline">
+        <a routerLink="/admin/membres" class="btn-outline-sm"><i class="fas fa-users"></i> Gérer les membres (A)</a>
+        <a routerLink="/admin/publications" class="btn-outline-sm"><i class="fas fa-book"></i> Gérer les publications (A)</a>
+      </div>
+    </div>
+
+    <table class="data-table recap-table">
+      <thead>
+        <tr>
+          <th>Rubrique</th>
+          <th class="num-col">Nombre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let rub of summary.rubriques">
+          <tr class="rub-header">
+            <td colspan="2"><strong>{{ rub.numero }}. {{ rub.titre }}</strong></td>
+          </tr>
+          <tr *ngFor="let l of rub.lignes">
+            <td>{{ l.libelle }}</td>
+            <td class="num-col"><strong>{{ l.valeur }}</strong></td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4 règles paramétrables -->
+  <div class="form-card recap-card" *ngIf="regles.length > 0">
+    <h3 class="chart-title">Règles de calcul paramétrables</h3>
+    <p class="cell-sub mb-3">Ces 4 règles pilotent les cas ambigus du calcul récapitulatif.</p>
+    <div class="regles-list">
+      <div class="regle-item" *ngFor="let r of regles">
+        <div>
+          <strong>{{ r.cle }}</strong>
+          <div class="cell-sub">{{ r.description }} (défaut : {{ r.valeurDefaut }})</div>
+        </div>
+        <div class="regle-input">
+          <input type="text" [(ngModel)]="r.valeur" class="form-control-sm" />
+          <button type="button" class="btn-outline-sm" (click)="saveRegle(r)">Appliquer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

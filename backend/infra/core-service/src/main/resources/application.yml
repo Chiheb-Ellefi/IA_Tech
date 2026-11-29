@@ -27,6 +27,9 @@ spring:
 file:
   upload-dir: uploads/
 
+report:
+  storage-dir: ${REPORT_STORAGE_DIR:storage/reports/}
+
 app:
   jwt:
     # MUST be >= 32 characters. Keep it stable: a new secret invalidates every issued token.
