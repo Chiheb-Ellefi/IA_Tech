@@ -1,6 +1,7 @@
 """Configuration par variables d'environnement (aucun service externe)."""
 import os
 import secrets
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,14 @@ class Settings:
         self.internal_roles = set(env("INTERNAL_ROLES", "ADMIN,MODERATEUR").split(","))
         self.rate_per_minute = int(env("RATE_PER_MINUTE", "240"))
         self.link_secret = env("SEARCH_LINK_SECRET") or secrets.token_hex(32)
+        # DOCX : converti en PDF par LibreOffice ; vide = DOCX refuse.
+        self.office_cmd = env("OFFICE_CMD", shutil.which("soffice") or "")
+        # E-mail de fin de traitement ; desactive tant que SMTP_HOST est vide.
+        self.smtp_host = env("SMTP_HOST", "")
+        self.smtp_port = int(env("SMTP_PORT", "587"))
+        self.smtp_user = env("SMTP_USER", "")
+        self.smtp_password = env("SMTP_PASSWORD", "")
+        self.smtp_from = env("SMTP_FROM", "") or self.smtp_user
         self.antivirus_cmd = env("ANTIVIRUS_CMD", "")          # ex. "clamdscan --no-summary"
         self.semantic_model = env("SEMANTIC_MODEL", "")        # ex. "intfloat/multilingual-e5-small"
         self.semantic_threshold = float(env("SEMANTIC_THRESHOLD", "0.80"))

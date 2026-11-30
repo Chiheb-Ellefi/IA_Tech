@@ -1,3 +1,4 @@
+import { textToHtml } from '../../../shared/public.util';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -13,6 +14,7 @@ import { LABEL_TYPE_EVENEMENT } from '../../../models/referentiels';
   styleUrls: ['./detail-evenement.component.scss']
 })
 export class DetailEvenementComponent implements OnInit {
+  readonly textToHtml = textToHtml;
   evenement: Evenement | null = null;
   isLoading = true;
   readonly types = LABEL_TYPE_EVENEMENT;

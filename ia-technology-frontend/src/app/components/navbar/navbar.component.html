@@ -59,7 +59,7 @@
         <a *ngIf="isModerator && !isAdmin" routerLink="/moderateur" class="cta" (click)="close()">Modération</a>
 
         <div class="group">
-          <button type="button" class="avatar" (click)="toggle('user', $event)" [attr.aria-expanded]="opened === 'user'" aria-label="Mon compte">
+          <button type="button" class="avatar" (click)="toggle('user', $event)" [attr.aria-expanded]="opened === 'user'" [attr.aria-label]="getInitials(user.username) + ' – mon compte'">
             {{ getInitials(user.username) }}
           </button>
           <div class="panel right" *ngIf="opened === 'user'">

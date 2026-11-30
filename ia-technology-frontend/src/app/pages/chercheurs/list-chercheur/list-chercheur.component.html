@@ -23,8 +23,8 @@
       </div>
     </div>
     <div class="filter-item">
-      <label class="form-label">Filtrer par domaine</label>
-      <select class="form-select" [formControl]="domaineFilterControl">
+      <label class="form-label" for="list-chercheur-f1">Filtrer par domaine</label>
+      <select id="list-chercheur-f1" class="form-select" [formControl]="domaineFilterControl">
         <option value="">Tous les domaines</option>
         <option *ngFor="let dom of domaines" [value]="dom.id">{{ dom.nom }}</option>
       </select>

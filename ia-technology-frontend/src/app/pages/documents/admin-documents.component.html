@@ -8,7 +8,7 @@
   </div>
 
   <div class="card" (dragover)="$event.preventDefault()" (drop)="drop($event)">
-    <h2>Téléverser (glisser-déposer, 20 PDF au plus)</h2>
+    <h2>Téléverser (glisser-déposer, 20 fichiers PDF ou DOCX au plus)</h2>
     <div class="form-row-3">
       <div class="form-group-field">
         <label class="form-label" for="type">Type</label>
@@ -30,7 +30,7 @@
         </select>
       </div>
     </div>
-    <input type="file" accept="application/pdf" multiple aria-label="Fichiers PDF" (change)="select($any($event.target).files)">
+    <input type="file" accept=".pdf,.docx" multiple aria-label="Fichiers PDF ou DOCX" (change)="select($any($event.target).files)">
     <div class="meta" *ngFor="let f of fichiers">{{ f.name }}</div>
     <div class="actions">
       <button type="button" class="btn-primary-modern" [disabled]="!fichiers.length || envoi" (click)="upload()">

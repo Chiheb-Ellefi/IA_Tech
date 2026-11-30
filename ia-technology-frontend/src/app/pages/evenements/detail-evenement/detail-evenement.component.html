@@ -27,7 +27,7 @@
 
     <div class="form-card" style="max-width: none; margin-bottom: 20px">
       <div class="form-section-label" style="margin-top:0">Description</div>
-      <p class="prewrap">{{ e.description || 'Aucune description.' }}</p>
+      <div [innerHTML]="textToHtml(e.description) || 'Aucune description.'"></div>
       <ng-container *ngIf="e.organisateurs"><div class="form-section-label">Organisateurs</div><p>{{ e.organisateurs }}</p></ng-container>
       <ng-container *ngIf="e.programme || e.programmeUrl">
         <div class="form-section-label">Programme scientifique</div>

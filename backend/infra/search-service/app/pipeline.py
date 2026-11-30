@@ -10,7 +10,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from . import db, enrich, semantic
+from . import db, enrich, notify, semantic
 from .config import PIPELINE_VERSION, ROOT
 from .textutil import fold, stem, content_words
 
@@ -81,6 +81,7 @@ def process(database, settings, core, doc_id):
         result = run_extraction(settings.files_dir / file["chemin"], doc["type"], settings.extract_timeout)
         if not result["ok"]:
             fail(database, doc_id, result["message"], doc["tentatives"], result["permanent"], started)
+            notify.processing_finished(database, settings, doc_id)
             return
         store(database, settings, core, doc, result["data"])
         with database.connect() as con:
@@ -89,6 +90,7 @@ def process(database, settings, core, doc_id):
     except Exception as exc:                                    # erreur temporaire ou imprevue
         log.exception("Traitement du document %s", doc_id)
         fail(database, doc_id, f"{type(exc).__name__}: {exc}", doc["tentatives"], False, started)
+    notify.processing_finished(database, settings, doc_id)
 
 
 def fail(database, doc_id, message, attempts, permanent, started):

@@ -7,12 +7,13 @@ import { EvenementService } from '../../../services/evenement.service';
 import { AuthService } from '../../../services/auth.service';
 import { ToastService } from '../../../services/toast.service';
 import { PhotoEvenement } from '../../../models/evenement.model';
+import { RichEditorComponent } from '../../../components/shared/rich-editor/rich-editor.component';
 import { LABEL_TYPE_EVENEMENT } from '../../../models/referentiels';
 
 @Component({
   selector: 'app-form-evenement',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink, RichEditorComponent],
   templateUrl: './form-evenement.component.html',
   styleUrls: ['./form-evenement.component.scss']
 })

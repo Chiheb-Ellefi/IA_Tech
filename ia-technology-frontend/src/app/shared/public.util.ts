@@ -20,6 +20,13 @@ export function matches(query: string, ...fields: unknown[]): boolean {
   return normalize(query).split(/\s+/).every(word => text.includes(word));
 }
 
+/** HTML déjà saisi : inchangé. Ancien texte simple : échappé, retours à la ligne conservés. */
+export function textToHtml(value: string | null | undefined): string {
+  const text = value ?? '';
+  if (/<\/?(p|br|b|i|strong|em|u|ul|ol|li|h[1-6]|div|span|a)\b[^>]*>/i.test(text)) return text;
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>');
+}
+
 export const yearOf = (p: Publication): number =>
   p.annee || (p.datePublication ? new Date(p.datePublication).getFullYear() : 0);
 

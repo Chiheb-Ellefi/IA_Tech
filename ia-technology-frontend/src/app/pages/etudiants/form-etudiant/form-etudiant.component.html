@@ -15,26 +15,26 @@
       <div class="form-section-label" style="margin-top:0">Identité</div>
       <div class="form-row-2">
         <div class="form-group-field"><label class="form-label">Nom <span class="required">*</span></label>
-          <input class="form-control" formControlName="nom"></div>
+          <input aria-label="Nom" aria-required="true" class="form-control" formControlName="nom"></div>
         <div class="form-group-field"><label class="form-label">Prénom <span class="required">*</span></label>
-          <input class="form-control" formControlName="prenom"></div>
+          <input aria-label="Prénom" aria-required="true" class="form-control" formControlName="prenom"></div>
       </div>
       <div class="form-row-2">
-        <div class="form-group-field"><label class="form-label">N° CIN</label>
-          <input class="form-control" formControlName="cin" inputmode="numeric" maxlength="8" placeholder="8 chiffres">
+        <div class="form-group-field"><label class="form-label" for="form-etudiant-f1">N° CIN</label>
+          <input id="form-etudiant-f1" class="form-control" formControlName="cin" inputmode="numeric" maxlength="8" placeholder="8 chiffres">
           <span class="form-hint">Chiffré en base ; visible uniquement des administrateurs ; jamais affiché sur le site.</span>
           <span class="form-hint" style="color:#EF4444" *ngIf="form.get('cin')?.invalid">Le CIN comporte 8 chiffres.</span></div>
-        <div class="form-group-field"><label class="form-label">E-mail</label>
-          <input type="email" class="form-control" formControlName="email">
+        <div class="form-group-field"><label class="form-label" for="form-etudiant-f2">E-mail</label>
+          <input id="form-etudiant-f2" type="email" class="form-control" formControlName="email">
           <span class="form-hint">Non affiché publiquement.</span></div>
       </div>
-      <div class="form-group-field"><label class="form-label">Photo</label>
-        <input type="file" class="form-control" accept="image/*" (change)="onFile($event)">
+      <div class="form-group-field"><label class="form-label" for="form-etudiant-f3">Photo</label>
+        <input id="form-etudiant-f3" type="file" class="form-control" accept="image/*" (change)="onFile($event)">
         <span class="form-hint" *ngIf="form.value.photo">Photo actuelle : {{ form.value.photo }}</span></div>
 
       <div class="form-section-label">Établissement</div>
-      <div class="form-group-field"><label class="form-label">Établissement d'inscription</label>
-        <select class="form-select" formControlName="etablissementId">
+      <div class="form-group-field"><label class="form-label" for="form-etudiant-f4">Établissement d'inscription</label>
+        <select id="form-etudiant-f4" class="form-select" formControlName="etablissementId">
           <option [ngValue]="null">— Non renseigné —</option>
           <option *ngFor="let e of etablissements" [ngValue]="e.id">{{ e.nom }}{{ e.universite ? ' — ' + e.universite : '' }}</option>
         </select>
@@ -42,14 +42,14 @@
 
       <div class="form-section-label">{{ isDoctorant ? 'Thèse' : 'Mémoire' }}</div>
       <div class="form-group-field"><label class="form-label">{{ isDoctorant ? 'Sujet de thèse' : 'Sujet de mémoire' }}</label>
-        <textarea rows="3" class="form-control" formControlName="sujet"></textarea></div>
+        <textarea [attr.aria-label]="isDoctorant ? 'Sujet de thèse' : 'Sujet de mémoire'" rows="3" class="form-control" formControlName="sujet"></textarea></div>
       <div class="form-group-field"><label class="form-label">{{ isDoctorant ? 'Directeur(s) de thèse' : 'Encadrant(s)' }}</label>
-        <select multiple class="form-select multi-select" formControlName="encadrantIds">
+        <select [attr.aria-label]="isDoctorant ? 'Directeur(s) de thèse' : 'Encadrant(s)'" multiple class="form-select multi-select" formControlName="encadrantIds">
           <option *ngFor="let c of chercheurs" [ngValue]="c.id">{{ c.nom }} {{ c.prenom }}{{ c.grade ? ' — ' + c.grade : '' }}</option>
         </select>
         <span class="form-hint">Ctrl / Cmd + clic pour en choisir plusieurs.</span></div>
       <div class="form-group-field"><label class="form-label">Axe de recherche</label>
-        <select class="form-select" formControlName="axeId">
+        <select aria-label="Axe de recherche" class="form-select" formControlName="axeId">
           <option [ngValue]="null">— Aucun —</option>
           <option *ngFor="let a of axes" [ngValue]="a.id">{{ a.nom }}</option>
         </select></div>
@@ -57,20 +57,20 @@
       <div class="form-section-label">Parcours</div>
       <div class="form-row-3">
         <div class="form-group-field"><label class="form-label">Année de première inscription</label>
-          <input type="number" class="form-control" formControlName="anneePremiereInscription" [max]="anneeMax">
+          <input aria-label="Année de première inscription" type="number" class="form-control" formControlName="anneePremiereInscription" [max]="anneeMax">
           <span class="form-hint" style="color:#EF4444" *ngIf="form.get('anneePremiereInscription')?.invalid">Année invalide (≤ {{ anneeMax }}).</span></div>
         <div class="form-group-field" *ngIf="!isDoctorant"><label class="form-label">Promotion</label>
-          <input class="form-control" formControlName="promotion" placeholder="2024-2025"></div>
+          <input aria-label="Promotion" class="form-control" formControlName="promotion" placeholder="2024-2025"></div>
         <div class="form-group-field"><label class="form-label">Statut <span class="required">*</span></label>
-          <select class="form-select" formControlName="statut">
+          <select aria-label="Statut" aria-required="true" class="form-select" formControlName="statut">
             <option *ngFor="let s of statutsDisponibles" [value]="s">{{ statutLabels[s] }}</option>
           </select></div>
       </div>
       <div class="form-row-2" *ngIf="termine">
         <div class="form-group-field"><label class="form-label">Date de soutenance <span class="required">*</span></label>
-          <input type="date" class="form-control" formControlName="dateSoutenance"></div>
+          <input aria-label="Date de soutenance" aria-required="true" type="date" class="form-control" formControlName="dateSoutenance"></div>
         <div class="form-group-field"><label class="form-label">Mention</label>
-          <select class="form-select" formControlName="mention">
+          <select aria-label="Mention" class="form-select" formControlName="mention">
             <option value="">—</option>
             <option *ngFor="let m of mentions" [value]="m">{{ m }}</option>
           </select></div>

@@ -40,8 +40,8 @@
         <div class="form-section-title">Identifiants</div>
 
         <div class="form-group-modern">
-          <label class="form-label">Nom d'utilisateur</label>
-          <input type="text" class="form-control" formControlName="username" readonly
+          <label class="form-label" for="profile-f1">Nom d'utilisateur</label>
+          <input id="profile-f1" type="text" class="form-control" formControlName="username" readonly
             style="background: var(--color-surface-alt); cursor: not-allowed;">
           <span class="form-hint">Le nom d'utilisateur ne peut pas être modifié.</span>
         </div>
@@ -50,16 +50,16 @@
 
         <div class="form-row-2">
           <div class="form-group-modern">
-            <label class="form-label">Nom</label>
-            <input type="text" class="form-control" formControlName="nom"
+            <label class="form-label" for="profile-f2">Nom</label>
+            <input id="profile-f2" type="text" class="form-control" formControlName="nom"
               [class.form-error]="profileForm.get('nom')?.invalid && profileForm.get('nom')?.touched">
             <span class="form-error-text" *ngIf="profileForm.get('nom')?.invalid && profileForm.get('nom')?.touched">
               Le nom est requis.
             </span>
           </div>
           <div class="form-group-modern">
-            <label class="form-label">Prénom</label>
-            <input type="text" class="form-control" formControlName="prenom"
+            <label class="form-label" for="profile-f3">Prénom</label>
+            <input id="profile-f3" type="text" class="form-control" formControlName="prenom"
               [class.form-error]="profileForm.get('prenom')?.invalid && profileForm.get('prenom')?.touched">
             <span class="form-error-text" *ngIf="profileForm.get('prenom')?.invalid && profileForm.get('prenom')?.touched">
               Le prénom est requis.
@@ -68,8 +68,8 @@
         </div>
 
         <div class="form-group-modern">
-          <label class="form-label">Adresse email</label>
-          <input type="email" class="form-control" formControlName="email"
+          <label class="form-label" for="profile-f4">Adresse email</label>
+          <input id="profile-f4" type="email" class="form-control" formControlName="email"
             [class.form-error]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
           <span class="form-error-text" *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
             Une adresse email valide est requise.

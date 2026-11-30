@@ -12,7 +12,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field
 
-from . import db, search
+from . import db, office, search
 from .api_common import load, require_admin
 from .pipeline import FICHE_RESOURCE
 from .textutil import fold, words
@@ -40,15 +40,19 @@ def antivirus(settings, path):
 
 
 def receive(settings, upload: UploadFile):
-    """Controle le type reel et la taille, calcule l'empreinte, stocke hors racine web."""
-    name = f"{uuid.uuid4().hex}.pdf"
-    path = settings.files_dir / name
+    """Controle le type reel et la taille, calcule l'empreinte, stocke hors racine web.
+
+    Un DOCX est analyse puis converti en PDF ; l'empreinte reste celle du fichier recu (doublons)."""
+    stem = uuid.uuid4().hex
+    word = (upload.filename or "").lower().endswith(".docx")
+    path = settings.files_dir / f"{stem}.pdf"
+    incoming = settings.files_dir / f"{stem}.docx" if word else path
     digest, size, limit = hashlib.sha256(), 0, settings.max_file_mb * 1024 * 1024
     try:
-        with open(path, "wb") as out:
+        with open(incoming, "wb") as out:
             while chunk := upload.file.read(1024 * 1024):
-                if size == 0 and b"%PDF-" not in chunk[:1024]:
-                    raise HTTPException(400, "Format non accepté : le fichier n'est pas un PDF.")
+                if size == 0 and not word and b"%PDF-" not in chunk[:1024]:
+                    raise HTTPException(400, "Format non accepté : le fichier n'est pas un PDF (ni un .docx).")
                 size += len(chunk)
                 if size > limit:
                     raise HTTPException(413, f"Fichier trop lourd (maximum {settings.max_file_mb} Mo).")
@@ -56,11 +60,19 @@ def receive(settings, upload: UploadFile):
                 out.write(chunk)
         if size == 0:
             raise HTTPException(400, "Fichier vide.")
-        scan = antivirus(settings, path)
+        if word and not office.is_docx(incoming):
+            raise HTTPException(400, "Format non accepté : le fichier n'est pas un DOCX valide.")
+        scan = antivirus(settings, incoming)
+        if word:
+            office.to_pdf(settings.office_cmd, incoming, path)
+            size = path.stat().st_size
     except Exception:
         path.unlink(missing_ok=True)
         raise
-    return name, digest.hexdigest(), size, scan
+    finally:
+        if word:
+            incoming.unlink(missing_ok=True)
+    return path.name, digest.hexdigest(), size, scan
 
 
 def add_file(con, doc_id, version, stored, original, user):

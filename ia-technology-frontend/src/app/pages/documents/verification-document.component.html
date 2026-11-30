@@ -85,7 +85,7 @@
 
         <details><summary>Versions et journal</summary>
         <div class="meta" *ngFor="let v of d.versions">v{{ v.version }} — {{ v.nom_origine }} {{ v.courant ? '(courante)' : '' }} · antivirus : {{ v.antivirus === 'SAIN' ? 'sain' : 'non analysé' }}</div>
-        <label class="form-label">Nouvelle version <input type="file" accept="application/pdf" (change)="newVersion($any($event.target).files)"></label>
+        <label class="form-label">Nouvelle version <input type="file" accept=".pdf,.docx" (change)="newVersion($any($event.target).files)"></label>
         <div class="meta" *ngFor="let j of d.journal">{{ j.date | date:'short' }} — {{ j.action }} {{ j.statut }} {{ j.message }}</div>
         </details>
       </form>

@@ -22,11 +22,11 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Nom <span class="required">*</span></label>
-          <input type="text" class="form-control" formControlName="nom" placeholder="ex: Dupont">
+          <input aria-label="Nom" aria-required="true" type="text" class="form-control" formControlName="nom" placeholder="ex: Dupont">
         </div>
         <div class="form-group-field">
           <label class="form-label">Prénom <span class="required">*</span></label>
-          <input type="text" class="form-control" formControlName="prenom" placeholder="ex: Jean">
+          <input aria-label="Prénom" aria-required="true" type="text" class="form-control" formControlName="prenom" placeholder="ex: Jean">
         </div>
       </div>
 
@@ -34,7 +34,7 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Catégorie <span class="required">*</span></label>
-          <select class="form-select" formControlName="categorie">
+          <select aria-label="Catégorie" aria-required="true" class="form-select" formControlName="categorie">
             <option *ngFor="let c of categories" [value]="c.value">{{ c.label }}</option>
           </select>
         </div>
@@ -50,7 +50,7 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Établissement d'affectation</label>
-          <select class="form-select" formControlName="etablissementId">
+          <select aria-label="Établissement d'affectation" class="form-select" formControlName="etablissementId">
             <option [ngValue]="null">— Non renseigné —</option>
             <option *ngFor="let e of etablissements" [ngValue]="e.id">{{ e.nom }}{{ e.universite ? ' — ' + e.universite : '' }}</option>
           </select>
@@ -58,7 +58,7 @@
         </div>
         <div class="form-group-field">
           <label class="form-label">Statut</label>
-          <select class="form-select" formControlName="statut">
+          <select aria-label="Statut" class="form-select" formControlName="statut">
             <option value="ACTIF">Actif</option>
             <option value="RETRAITE">Retraité</option>
           </select>
@@ -67,17 +67,17 @@
       <div class="form-row-3">
         <div class="form-group-field">
           <label class="form-label">N° CIN</label>
-          <input type="text" class="form-control" formControlName="cin" inputmode="numeric" maxlength="8" placeholder="8 chiffres">
+          <input aria-label="N° CIN" type="text" class="form-control" formControlName="cin" inputmode="numeric" maxlength="8" placeholder="8 chiffres">
           <span class="form-hint" *ngIf="!chercheurForm.get('cin')?.invalid">Chiffré en base, jamais affiché publiquement.</span>
           <span class="form-hint" style="color:#EF4444" *ngIf="chercheurForm.get('cin')?.invalid">Le CIN comporte 8 chiffres.</span>
         </div>
         <div class="form-group-field">
           <label class="form-label">Date d'entrée</label>
-          <input type="date" class="form-control" formControlName="dateEntree">
+          <input aria-label="Date d'entrée" type="date" class="form-control" formControlName="dateEntree">
         </div>
         <div class="form-group-field">
           <label class="form-label">Date de sortie</label>
-          <input type="date" class="form-control" formControlName="dateSortie">
+          <input aria-label="Date de sortie" type="date" class="form-control" formControlName="dateSortie">
         </div>
       </div>
 
@@ -85,15 +85,15 @@
       <div class="form-row-3">
         <div class="form-group-field">
           <label class="form-label">Email</label>
-          <input type="email" class="form-control" formControlName="email" placeholder="ex: j.dupont@labo.fr">
+          <input aria-label="Email" type="email" class="form-control" formControlName="email" placeholder="ex: j.dupont@labo.fr">
         </div>
         <div class="form-group-field">
           <label class="form-label">Téléphone</label>
-          <input type="text" class="form-control" formControlName="telephone" placeholder="ex: +216 71 00 00 00">
+          <input aria-label="Téléphone" type="text" class="form-control" formControlName="telephone" placeholder="ex: +216 71 00 00 00">
         </div>
         <div class="form-group-field">
           <label class="form-label">Bureau</label>
-          <input type="text" class="form-control" formControlName="bureau">
+          <input aria-label="Bureau" type="text" class="form-control" formControlName="bureau">
         </div>
       </div>
 
@@ -101,23 +101,23 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Spécialité</label>
-          <input type="text" class="form-control" formControlName="specialite" placeholder="ex: Vision par Ordinateur">
+          <input aria-label="Spécialité" type="text" class="form-control" formControlName="specialite" placeholder="ex: Vision par Ordinateur">
         </div>
         <div class="form-group-field">
           <label class="form-label">Photo de profil</label>
-          <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+          <input aria-label="Photo de profil" type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
           <span class="form-hint" *ngIf="chercheurForm.value.photo">Fichier : {{ chercheurForm.value.photo }}</span>
         </div>
       </div>
       <div class="form-group-field">
         <label class="form-label">Biographie</label>
-        <textarea rows="4" class="form-control" formControlName="biographie" placeholder="Décrivez les travaux et l'expertise du chercheur..."></textarea>
+        <textarea aria-label="Biographie" rows="4" class="form-control" formControlName="biographie" placeholder="Décrivez les travaux et l'expertise du chercheur..."></textarea>
       </div>
       <div class="form-row-2">
-        <div class="form-group-field"><label class="form-label">ORCID</label><input type="text" class="form-control" formControlName="orcid" placeholder="0000-0000-0000-0000"></div>
-        <div class="form-group-field"><label class="form-label">Google Scholar</label><input type="url" class="form-control" formControlName="googleScholarUrl" placeholder="https://scholar.google.com/..."></div>
-        <div class="form-group-field"><label class="form-label">ResearchGate</label><input type="url" class="form-control" formControlName="researchGateUrl"></div>
-        <div class="form-group-field"><label class="form-label">LinkedIn</label><input type="url" class="form-control" formControlName="linkedinUrl"></div>
+        <div class="form-group-field"><label class="form-label">ORCID</label><input aria-label="ORCID" type="text" class="form-control" formControlName="orcid" placeholder="0000-0000-0000-0000"></div>
+        <div class="form-group-field"><label class="form-label">Google Scholar</label><input aria-label="Google Scholar" type="url" class="form-control" formControlName="googleScholarUrl" placeholder="https://scholar.google.com/..."></div>
+        <div class="form-group-field"><label class="form-label">ResearchGate</label><input aria-label="ResearchGate" type="url" class="form-control" formControlName="researchGateUrl"></div>
+        <div class="form-group-field"><label class="form-label">LinkedIn</label><input aria-label="LinkedIn" type="url" class="form-control" formControlName="linkedinUrl"></div>
       </div>
 
       <div class="form-section-label">Axes / domaines de recherche</div>

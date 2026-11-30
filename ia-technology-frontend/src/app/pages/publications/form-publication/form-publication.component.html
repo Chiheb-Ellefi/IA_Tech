@@ -21,7 +21,7 @@
       <!-- Titre -->
       <div class="form-group-field">
         <label class="form-label">Titre de la publication <span class="required">*</span></label>
-        <input type="text" class="form-control" formControlName="titre"
+        <input aria-label="Titre de la publication" aria-required="true" type="text" class="form-control" formControlName="titre"
           [class.form-error]="pubForm.get('titre')?.invalid && pubForm.get('titre')?.touched"
           placeholder="Ex: Deep Learning pour la détection d'objets...">
         <span class="form-error-text" *ngIf="pubForm.get('titre')?.invalid && pubForm.get('titre')?.touched">
@@ -33,7 +33,7 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Type <span class="required">*</span></label>
-          <select class="form-select" formControlName="type">
+          <select aria-label="Type" aria-required="true" class="form-select" formControlName="type">
             <option value="ARTICLE">Article de journal</option>
             <option value="CONFERENCE">Conférence internationale</option>
             <option value="CONFERENCE_NATIONALE">Conférence nationale</option>
@@ -44,8 +44,8 @@
           </select>
         </div>
         <div class="form-group-field" formGroupName="domaine">
-          <label class="form-label">Domaine / axe</label>
-          <select class="form-select" formControlName="id">
+          <label class="form-label" for="form-publication-f1">Domaine / axe</label>
+          <select id="form-publication-f1" class="form-select" formControlName="id">
             <option [ngValue]="null">— Aucun —</option>
             <option *ngFor="let dom of domainesDisponibles" [ngValue]="dom.id">{{ dom.nom }}</option>
           </select>
@@ -55,12 +55,12 @@
       <div class="form-section-label">Venue, indexation et classement</div>
       <div class="form-group-field">
         <label class="form-label">Titre du journal ou de la conférence</label>
-        <input type="text" class="form-control" formControlName="venue">
+        <input aria-label="Titre du journal ou de la conférence" type="text" class="form-control" formControlName="venue">
       </div>
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Indexation</label>
-          <select class="form-select" formControlName="indexation">
+          <select aria-label="Indexation" class="form-select" formControlName="indexation">
             <option value="">—</option>
             <option value="WOS">WOS / JCR</option>
             <option value="SCOPUS">Scopus</option>
@@ -70,17 +70,17 @@
         </div>
         <div class="form-group-field">
           <label class="form-label">Classement de la venue</label>
-          <input type="text" class="form-control" formControlName="classement" placeholder="Q1, Q2… ou CORE A*, A, B, C">
+          <input aria-label="Classement de la venue" type="text" class="form-control" formControlName="classement" placeholder="Q1, Q2… ou CORE A*, A, B, C">
         </div>
       </div>
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Source du classement</label>
-          <input type="text" class="form-control" formControlName="sourceClassement" placeholder="Scimago, CORE, JCR…">
+          <input aria-label="Source du classement" type="text" class="form-control" formControlName="sourceClassement" placeholder="Scimago, CORE, JCR…">
         </div>
         <div class="form-group-field">
           <label class="form-label">Éditeur</label>
-          <input type="text" class="form-control" formControlName="editeur" placeholder="Springer, Elsevier…">
+          <input aria-label="Éditeur" type="text" class="form-control" formControlName="editeur" placeholder="Springer, Elsevier…">
         </div>
       </div>
       <label class="form-check-line" style="display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:20px">
@@ -89,7 +89,7 @@
       </label>
       <div class="form-group-field" *ngIf="pubForm.value.auteursTexte">
         <label class="form-label">Auteurs tels que saisis (internes + externes)</label>
-        <textarea rows="2" class="form-control" formControlName="auteursTexte"></textarea>
+        <textarea aria-label="Auteurs tels que saisis (internes + externes)" rows="2" class="form-control" formControlName="auteursTexte"></textarea>
         <span class="form-hint">Conservé pour mémoire ; rattachez les auteurs internes ci-dessous.</span>
       </div>
 
@@ -97,11 +97,11 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Date de publication <span class="required">*</span></label>
-          <input type="date" class="form-control" formControlName="datePublication">
+          <input aria-label="Date de publication" aria-required="true" type="date" class="form-control" formControlName="datePublication">
         </div>
         <div class="form-group-field">
           <label class="form-label">Identifiant DOI</label>
-          <input type="text" class="form-control" formControlName="doi" placeholder="Ex: 10.1000/182">
+          <input aria-label="Identifiant DOI" type="text" class="form-control" formControlName="doi" placeholder="Ex: 10.1000/182">
         </div>
       </div>
 
@@ -121,7 +121,7 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Document PDF <i class="fas fa-file-pdf" style="color:#EF4444"></i></label>
-          <input type="file" class="form-control" accept=".pdf" (change)="onFileSelected($event)">
+          <input aria-label="Fichier PDF de la publication" type="file" class="form-control" accept=".pdf" (change)="onFileSelected($event)">
           <span class="form-hint" *ngIf="pubForm.value.fichierUrl">Fichier : {{ pubForm.value.fichierUrl }}</span>
         </div>
         <div class="form-group-field">

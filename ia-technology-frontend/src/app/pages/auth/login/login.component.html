@@ -90,7 +90,7 @@
               formControlName="password"
               [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
             >
-            <button type="button" class="input-toggle-btn" (click)="showPassword = !showPassword">
+            <button type="button" class="input-toggle-btn" [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'" (click)="showPassword = !showPassword">
               <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
             </button>
           </div>

@@ -14,7 +14,7 @@
 
       <div class="form-group-field">
         <label class="form-label">Titre de l'actualité <span class="required">*</span></label>
-        <input type="text" class="form-control" formControlName="titre"
+        <input aria-label="Titre de l'actualité" aria-required="true" type="text" class="form-control" formControlName="titre"
           [class.form-error]="actualiteForm.get('titre')?.invalid && actualiteForm.get('titre')?.touched"
           placeholder="Saisissez un titre percutant...">
         <span class="form-error-text" *ngIf="actualiteForm.get('titre')?.invalid && actualiteForm.get('titre')?.touched">
@@ -25,7 +25,7 @@
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Catégorie <span class="required">*</span></label>
-          <select class="form-select" formControlName="categorie">
+          <select aria-label="Catégorie" aria-required="true" class="form-select" formControlName="categorie">
             <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
           </select>
         </div>
@@ -43,7 +43,7 @@
 
       <div class="form-group-field">
         <label class="form-label">Contenu détaillé <span class="required">*</span></label>
-        <textarea class="form-control" formControlName="contenu" rows="8"
+        <textarea aria-label="Contenu détaillé" aria-required="true" class="form-control" formControlName="contenu" rows="8"
           placeholder="Écrivez le contenu de l'actualité ici..."></textarea>
       </div>
 
