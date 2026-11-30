@@ -79,6 +79,17 @@ public class Publication {
     @Column(name = "mots_cles", length = 500)
     private String motsCles;
 
+    /** Les lignes antérieures au workflow sont considérées comme publiées. */
+    @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "varchar(20) default 'PUBLIE'")
+    @Builder.Default
+    private StatutPublication statut = StatutPublication.PUBLIE;
+
+    /** Nom volontairement sans « is » : cette méthode n'apparaît pas dans le JSON. */
+    public boolean estPubliee() {
+        return statut == null || statut == StatutPublication.PUBLIE;
+    }
+
     @Transient
     private java.util.List<String> recommendedIds;
 

@@ -21,6 +21,7 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
   stats = { chercheurs: 0, publications: 0, domaines: 0, users: 0 };
   recentPublications: Publication[] = [];
   isLoading = true;
+  pending = 0;
   private chartDataReady = false;
 
   pubTypeCounts: Record<string, number> = {};
@@ -34,12 +35,13 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {
     forkJoin({
       chercheurs: this.chercheurService.getAll(),
-      publications: this.publicationService.getAll(),
+      publications: this.publicationService.adminList(),
       domaines: this.domaineService.getAll()
     }).subscribe({
       next: (data: any) => {
         this.stats.chercheurs   = data.chercheurs.length;
         this.stats.publications = data.publications.length;
+        this.pending = data.publications.filter((p: Publication) => p.statut === 'SOUMIS').length;
         this.stats.domaines     = data.domaines.length;
 
         // Compter par type pour Chart.js

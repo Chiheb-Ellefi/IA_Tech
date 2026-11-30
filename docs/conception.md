@@ -386,6 +386,7 @@ Généré à partir des entités JPA.
 | doi | String | 200 car. max |
 | fichierUrl | String | 500 car. max |
 | motsCles | String | 500 car. max |
+| statut | StatutPublication |  |
 | recommendedIds | List<String> | non stocké |
 | domaine | Domaine | ManyToOne |
 | chercheurs | Set<Chercheur> | ManyToMany |

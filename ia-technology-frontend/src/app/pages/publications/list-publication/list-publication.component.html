@@ -67,10 +67,11 @@
   <ul class="cards">
     <li *ngFor="let p of visible">
       <div class="main">
-        <a class="title" [routerLink]="['/publications', p.id]">{{ p.titre }}</a>
+        <a class="title" [routerLink]="p.statut === 'BROUILLON' || p.statut === 'SOUMIS' ? ['/admin/publications/editer', p.id] : ['/publications', p.id]">{{ p.titre }}</a>
         <div class="muted" *ngIf="authorsOf(p)">{{ authorsOf(p) }}</div>
         <div class="muted"><em *ngIf="p.venue">{{ p.venue }}</em><span *ngIf="p.venue && yearOf(p)"> · </span>{{ yearOf(p) || '' }}</div>
         <div class="badges">
+          <strong *ngIf="gestion">{{ p.statut === 'BROUILLON' ? 'Brouillon' : p.statut === 'SOUMIS' ? 'Soumis' : 'Publié' }}</strong>
           <span class="badge-modern badge-article">{{ types[p.type] || p.type }}</span>
           <span *ngIf="p.classement" [ngClass]="rankClass(p.classement)" [title]="p.sourceClassement || ''">{{ p.classement }}</span>
           <span class="badge-modern badge-nlp" *ngIf="p.domaine">{{ p.domaine.nom }}</span>
@@ -79,6 +80,7 @@
       <div class="side">
         <a *ngIf="p.fichierUrl" [href]="p.fichierUrl" target="_blank" rel="noopener">PDF</a>
         <a *ngIf="p.doi" [href]="doiUrl(p.doi)" target="_blank" rel="noopener">DOI</a>
+        <button *ngIf="gestion && (p.statut === 'BROUILLON' || p.statut === 'SOUMIS')" type="button" class="link" (click)="advance(p)">{{ p.statut === 'BROUILLON' ? 'Soumettre' : 'Publier' }}</button>
         <a *ngIf="auth.isAdmin()" [routerLink]="['/admin/publications/editer', p.id]">Modifier</a>
         <button *ngIf="auth.isAdmin()" type="button" class="link danger" (click)="toDelete = p">Supprimer</button>
       </div>

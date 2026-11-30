@@ -1,5 +1,6 @@
 package com.iatechnology.platform.service;
 
+import com.iatechnology.platform.entity.StatutPublication;
 import com.iatechnology.platform.dto.PublicationDTO;
 import com.iatechnology.platform.entity.Chercheur;
 import com.iatechnology.platform.entity.Domaine;
@@ -31,7 +32,33 @@ public class PublicationService {
 
     @Transactional(readOnly = true)
     public List<Publication> getAllPublications() {
+        return published(publicationRepository.findAll());
+    }
+
+    /** Administration : brouillons et soumissions compris. */
+    @Transactional(readOnly = true)
+    public List<Publication> getAllForAdmin() {
         return publicationRepository.findAll();
+    }
+
+    /** Un brouillon est introuvable pour le public. */
+    @Transactional(readOnly = true)
+    public Publication getPublished(Long id) {
+        Publication pub = getPublicationById(id);
+        if (!pub.estPubliee()) {
+            throw new EntityNotFoundException("Publication not found with id: " + id);
+        }
+        return pub;
+    }
+
+    public Publication changeStatus(Long id, StatutPublication statut) {
+        Publication publication = getPublicationById(id);
+        publication.setStatut(statut);
+        return publicationRepository.save(publication);
+    }
+
+    private static List<Publication> published(List<Publication> publications) {
+        return publications.stream().filter(Publication::estPubliee).toList();
     }
 
     @Transactional(readOnly = true)
@@ -69,33 +96,36 @@ public class PublicationService {
 
     @Transactional(readOnly = true)
     public List<Publication> searchByMotCle(String motCle) {
-        return publicationRepository.findByMotsClesContainingIgnoreCase(motCle);
+        return published(publicationRepository.findByMotsClesContainingIgnoreCase(motCle));
     }
 
     @Transactional(readOnly = true)
     public List<Publication> searchByTitre(String titre) {
-        return publicationRepository.findByTitreContainingIgnoreCase(titre);
+        return published(publicationRepository.findByTitreContainingIgnoreCase(titre));
     }
 
     @Transactional(readOnly = true)
     public List<Publication> getByDomaine(Long domaineId) {
-        return publicationRepository.findByDomaineId(domaineId);
+        return published(publicationRepository.findByDomaineId(domaineId));
     }
 
     @Transactional(readOnly = true)
     public List<Publication> getByChercheur(Long chercheurId) {
-        return publicationRepository.findByChercheurs_Id(chercheurId);
+        return published(publicationRepository.findByChercheurs_Id(chercheurId));
     }
 
     @Transactional(readOnly = true)
     public List<Publication> getByType(TypePublication type) {
-        return publicationRepository.findByType(type);
+        return published(publicationRepository.findByType(type));
     }
 
     // ─── MAPPER ─────────────────────────────────────────────────────────────
 
     private Publication mapDtoToEntity(PublicationDTO dto, Publication publication) {
         publication.setTitre(dto.getTitre());
+        if (dto.getStatut() != null && !dto.getStatut().isBlank()) {
+            publication.setStatut(StatutPublication.valueOf(dto.getStatut()));
+        }
         publication.setResume(dto.getResume());
         publication.setDatePublication(dto.getDatePublication());
         publication.setType(dto.getType());

@@ -49,5 +49,6 @@ public class Domaine {
     @OneToMany(mappedBy = "domaine", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Builder.Default
     @JsonIgnoreProperties({"domaine", "chercheurs"})
+    @com.fasterxml.jackson.databind.annotation.JsonSerialize(converter = PublishedOnly.class)
     private Set<Publication> publications = new HashSet<>();
 }

@@ -77,6 +77,7 @@ public class RecapService {
 
         // II. Production scientifique
         List<Publication> pubsAnnee = publicationRepository.findAll().stream()
+                .filter(Publication::estPubliee)
                 .filter(p -> Objects.equals(yearOf(p), annee))
                 .toList();
 

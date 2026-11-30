@@ -36,6 +36,8 @@ export class ListPublicationComponent implements OnInit {
   page = 1;
   isLoading = true;
   failed = false;
+  /** Vrai sur /admin/publications : brouillons et soumissions visibles, avec leur statut. */
+  gestion = false;
   /** Résultats de la recherche par le sens : identifiants classés par proximité, ou null en mode normal. */
   iaIds: number[] | null = null;
   iaQuery = '';
@@ -58,7 +60,8 @@ export class ListPublicationComponent implements OnInit {
       if (!this.isLoading) this.apply(false);
     });
     this.domaineService.getAll().subscribe(d => this.domaines = d);
-    this.publicationService.getAll().subscribe({
+    this.gestion = this.router.url.startsWith('/admin') && this.auth.isAdmin();
+    (this.gestion ? this.publicationService.adminList() : this.publicationService.getAll()).subscribe({
       next: data => {
         this.publications = data;
         this.years = [...new Set(data.map(yearOf).filter(Boolean))].sort((a, b) => b - a);
@@ -134,6 +137,22 @@ export class ListPublicationComponent implements OnInit {
 
   exportBibtex(): void { download('publications-limtic.bib', toBibtex(this.filtered), 'application/x-bibtex'); }
   exportCsv(): void { download('publications-limtic.csv', toCsv(this.filtered), 'text/csv'); }
+
+  /** Étape suivante du workflow : brouillon → soumis → publié. */
+  advance(p: Publication): void {
+    const next = p.statut === 'BROUILLON' ? 'SOUMIS' : 'PUBLIE';
+    this.publicationService.setStatut(p.id!, next).subscribe({
+      next: () => {
+        p.statut = next;
+        if (next === 'PUBLIE') {
+          this.ai.indexPublication(p.id!, p.titre, p.resume || '', p.motsCles ? p.motsCles.split(', ') : [])
+            .subscribe({ error: () => {} });
+        }
+        this.toast.showSuccess(next === 'PUBLIE' ? 'Publication publiée' : 'Publication soumise à validation');
+      },
+      error: err => this.toast.showError(err.error?.message || 'Changement de statut impossible')
+    });
+  }
 
   confirmDelete(): void {
     const id = this.toDelete?.id;

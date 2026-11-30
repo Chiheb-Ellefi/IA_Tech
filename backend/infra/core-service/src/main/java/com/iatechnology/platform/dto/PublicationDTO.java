@@ -18,6 +18,8 @@ public class PublicationDTO {
     private String resume;
     private LocalDate datePublication;
     private TypePublication type;
+    /** BROUILLON, SOUMIS ou PUBLIE ; absent = inchangé (publié à la création). */
+    private String statut;
     private String doi;
     private String fichierUrl;
     private String motsCles;

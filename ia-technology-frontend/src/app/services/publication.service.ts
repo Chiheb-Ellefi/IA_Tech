@@ -50,6 +50,18 @@ export class PublicationService {
     return this.http.post<{fileName: string, fileDownloadUri: string}>(`${BASE}/files/upload`, formData);
   }
 
+  adminList(): Observable<Publication[]> {
+    return this.http.get<Publication[]>(`${BASE}/admin/publications`);
+  }
+
+  adminGet(id: number): Observable<Publication> {
+    return this.http.get<Publication>(`${BASE}/admin/publications/${id}`);
+  }
+
+  setStatut(id: number, valeur: string): Observable<Publication> {
+    return this.http.put<Publication>(`${BASE}/admin/publications/${id}/statut`, null, { params: { valeur } });
+  }
+
   create(data: Publication): Observable<Publication> {
     return this.http.post<Publication>(`${BASE}/admin/publications`, data);
   }

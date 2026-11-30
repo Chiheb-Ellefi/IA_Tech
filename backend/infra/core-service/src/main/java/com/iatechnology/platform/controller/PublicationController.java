@@ -30,7 +30,7 @@ public class PublicationController {
 
     @GetMapping("/public/publications/{id}")
     public ResponseEntity<Publication> getById(@PathVariable("id") Long id) {
-        return ResponseEntity.ok(publicationService.getPublicationById(id));
+        return ResponseEntity.ok(publicationService.getPublished(id));
     }
 
     @GetMapping("/public/publications/search")
@@ -64,6 +64,25 @@ public class PublicationController {
     }
 
     // ─── ADMIN ──────────────────────────────────────────────────────────────
+
+    @GetMapping("/admin/publications")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<Publication>> getAllForAdmin() {
+        return ResponseEntity.ok(publicationService.getAllForAdmin());
+    }
+
+    @GetMapping("/admin/publications/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Publication> getForAdmin(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(publicationService.getPublicationById(id));
+    }
+
+    @PutMapping("/admin/publications/{id}/statut")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Publication> changeStatus(@PathVariable("id") Long id,
+                                                    @RequestParam("valeur") com.iatechnology.platform.entity.StatutPublication valeur) {
+        return ResponseEntity.ok(publicationService.changeStatus(id, valeur));
+    }
 
     @PostMapping("/admin/publications")
     @PreAuthorize("hasRole('ADMIN')")

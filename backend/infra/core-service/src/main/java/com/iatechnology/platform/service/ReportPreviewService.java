@@ -168,6 +168,7 @@ public class ReportPreviewService {
 
         List<Chercheur> allChercheurs = chercheurRepository.findAll();
         List<Publication> pubsAnnee = publicationRepository.findAll().stream()
+                .filter(Publication::estPubliee)
                 .filter(p -> Objects.equals(RecapService.yearOf(p), annee))
                 .toList();
 

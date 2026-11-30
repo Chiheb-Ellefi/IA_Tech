@@ -16,6 +16,8 @@ public interface PublicationRepository extends JpaRepository<Publication, Long> 
 
     List<Publication> findByType(TypePublication type);
 
+    long countByStatutOrStatutIsNull(com.iatechnology.platform.entity.StatutPublication statut);
+
     List<Publication> findByDomaineId(Long domaineId);
 
     List<Publication> findByChercheurs_Id(Long chercheurId);

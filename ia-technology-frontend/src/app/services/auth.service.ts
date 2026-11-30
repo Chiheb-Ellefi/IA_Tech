@@ -44,6 +44,14 @@ export class AuthService {
       );
   }
 
+  forgotPassword(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${AUTH_URL}/forgot-password`, { email });
+  }
+
+  resetPassword(token: string, password: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${AUTH_URL}/reset-password`, { token, password });
+  }
+
   // ─── REGISTER ────────────────────────────────────────────────────────────
   register(data: RegisterRequest): Observable<any> {
     return this.http.post(`${AUTH_URL}/register`, data);

@@ -146,7 +146,7 @@ public class CheckService {
 
     // 4. Publication sans auteur interne
     private void checkPublicationsBloquants(int annee, List<CheckItem> bloquants) {
-        for (Publication p : publicationRepository.findAll()) {
+        for (Publication p : publicationRepository.findAll().stream().filter(Publication::estPubliee).toList()) {
             if (!Objects.equals(RecapService.yearOf(p), annee)) continue;
             if (p.getChercheurs() == null || p.getChercheurs().isEmpty()) {
                 bloquants.add(bloquant("PUB_SANS_AUTEUR_INTERNE", "Production scientifique",
@@ -170,7 +170,7 @@ public class CheckService {
                         "Chercheur", c.getId()));
             }
         }
-        for (Publication p : publicationRepository.findAll()) {
+        for (Publication p : publicationRepository.findAll().stream().filter(Publication::estPubliee).toList()) {
             if (!Objects.equals(RecapService.yearOf(p), annee)) continue;
             if (isBlank(p.getTitre()) || p.getType() == null) {
                 bloquants.add(bloquant("CHAMP_OBLIGATOIRE_MANQUANT", "Production scientifique",
@@ -235,7 +235,7 @@ public class CheckService {
     private void checkDoublonsPublications(int annee, List<CheckItem> avertissements) {
         Map<String, Publication> byDoi = new HashMap<>();
         Map<String, Publication> byTitre = new HashMap<>();
-        for (Publication p : publicationRepository.findAll()) {
+        for (Publication p : publicationRepository.findAll().stream().filter(Publication::estPubliee).toList()) {
             if (!Objects.equals(RecapService.yearOf(p), annee)) continue;
             if (!isBlank(p.getDoi())) {
                 String doiKey = p.getDoi().trim().toLowerCase(Locale.ROOT);

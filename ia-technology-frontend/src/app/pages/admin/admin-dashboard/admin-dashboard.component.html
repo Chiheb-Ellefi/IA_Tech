@@ -13,6 +13,10 @@
     </div>
   </div>
 
+  <p class="form-card" role="status" *ngIf="pending">
+    {{ pending }} publication(s) en attente de validation. <a routerLink="/admin/publications">Les examiner</a>
+  </p>
+
   <!-- ── SKELETON ─────────────────────────────── -->
   <div *ngIf="isLoading" class="row g-4 mb-4">
     <div class="col-xl-3 col-md-6" *ngFor="let i of [1,2,3,4]">

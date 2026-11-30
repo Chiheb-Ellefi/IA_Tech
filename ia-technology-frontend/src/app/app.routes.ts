@@ -16,6 +16,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/auth/login/login.component').then(m => m.LoginComponent)
   },
   {
+    path: 'forgot-password',
+    loadComponent: () => import('./pages/auth/password/password.component').then(m => m.PasswordComponent)
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () => import('./pages/auth/password/password.component').then(m => m.PasswordComponent)
+  },
+  {
     path: 'register',
     loadComponent: () => import('./pages/auth/register/register.component').then(m => m.RegisterComponent)
   },

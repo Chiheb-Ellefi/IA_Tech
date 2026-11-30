@@ -150,5 +150,6 @@ public class Chercheur {
     @ManyToMany(mappedBy = "chercheurs", fetch = FetchType.LAZY)
     @Builder.Default
     @JsonIgnoreProperties({"chercheurs", "domaine"})
+    @com.fasterxml.jackson.databind.annotation.JsonSerialize(converter = PublishedOnly.class)
     private Set<Publication> publications = new HashSet<>();
 }

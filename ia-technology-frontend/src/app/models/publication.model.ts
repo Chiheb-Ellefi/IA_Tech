@@ -4,6 +4,7 @@ import { Domaine } from './domaine.model';
 export type TypePublication = 'ARTICLE' | 'CONFERENCE' | 'CONFERENCE_NATIONALE' | 'CHAPITRE' | 'OUVRAGE' | 'THESE' | 'RAPPORT';
 
 export interface Publication {
+  statut?: 'BROUILLON' | 'SOUMIS' | 'PUBLIE' | null;
   id?: number;
   titre: string;
   resume?: string;

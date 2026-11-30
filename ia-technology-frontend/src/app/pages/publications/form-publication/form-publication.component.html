@@ -150,13 +150,22 @@
         Veuillez sélectionner au moins un auteur.
       </span>
 
+      <div class="form-group-field">
+        <label class="form-label" for="statut-pub">Statut</label>
+        <select id="statut-pub" class="form-select" formControlName="statut">
+          <option value="BROUILLON">Brouillon (invisible au public)</option>
+          <option value="SOUMIS">Soumis à validation (invisible au public)</option>
+          <option value="PUBLIE">Publié</option>
+        </select>
+      </div>
+
       <div class="form-actions">
         <a routerLink="/admin/publications" class="btn-secondary-modern">Annuler</a>
         <button type="submit" class="btn-primary-modern"
           [disabled]="pubForm.invalid || isSaving || chercheursFormArray.length === 0">
           <i class="fas fa-spinner fa-spin" *ngIf="isSaving"></i>
           <i class="fas fa-paper-plane" *ngIf="!isSaving"></i>
-          {{ isSaving ? 'Enregistrement...' : (isEditMode ? 'Enregistrer les modifications' : 'Publier') }}
+          {{ isSaving ? 'Enregistrement...' : 'Enregistrer' }}
         </button>
       </div>
 

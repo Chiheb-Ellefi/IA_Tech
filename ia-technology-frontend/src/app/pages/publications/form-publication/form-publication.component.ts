@@ -49,6 +49,7 @@ export class FormPublicationComponent implements OnInit {
       resume: [''],
       datePublication: ['', Validators.required],
       type: ['ARTICLE', Validators.required],
+      statut: ['BROUILLON'],
       doi: [''],
       fichierUrl: [''],
       motsCles: [''],
@@ -120,7 +121,7 @@ export class FormPublicationComponent implements OnInit {
 
   loadPublication(): void {
     this.isLoading = true;
-    this.publicationService.getById(this.pubId!).subscribe({
+    this.publicationService.adminGet(this.pubId!).subscribe({
       next: (pub) => {
         // Formatage de la date pour l'input type="date"
         const dateStr = new Date(pub.datePublication).toISOString().substring(0, 10);
@@ -130,6 +131,7 @@ export class FormPublicationComponent implements OnInit {
           resume: pub.resume,
           datePublication: dateStr,
           type: pub.type,
+          statut: pub.statut || 'PUBLIE',
           doi: pub.doi,
           fichierUrl: pub.fichierUrl,
           motsCles: pub.motsCles,
@@ -233,7 +235,7 @@ export class FormPublicationComponent implements OnInit {
       next: (res: any) => {
         this.isSaving = false;
         this.toast.showSuccess(
-          this.isEditMode ? 'Publication modifiée avec succès' : 'Publication créée avec succès. Veuillez vérifier les mots-clés générés par l\'IA.'
+          this.isEditMode ? 'Publication modifiée avec succès' : 'Publication enregistrée. Veuillez vérifier les mots-clés générés par l\'IA.'
         );
         
         if (res.motsCles) {
@@ -244,13 +246,11 @@ export class FormPublicationComponent implements OnInit {
           this.isEditMode = true;
           this.pubId = res.id;
           
-          // Index with AI Service
-          this.aiService.indexPublication(res.id, res.titre, res.resume || '', res.motsCles ? res.motsCles.split(', ') : []).subscribe();
+          this.syncAiIndex(res);
           
           this.router.navigate(['/admin/publications/editer', res.id], { replaceUrl: true });
         } else if (this.isEditMode && res.id) {
-          // Re-index with AI Service
-          this.aiService.indexPublication(res.id, res.titre, res.resume || '', res.motsCles ? res.motsCles.split(', ') : []).subscribe();
+          this.syncAiIndex(res);
         }
       },
       error: err => {
@@ -260,5 +260,13 @@ export class FormPublicationComponent implements OnInit {
         this.toast.showError(msg);
       }
     });
+  }
+
+  /** Seules les publications publiées sont dans l'index de la recherche IA. */
+  private syncAiIndex(pub: any): void {
+    const request$ = !pub.statut || pub.statut === 'PUBLIE'
+      ? this.aiService.indexPublication(pub.id, pub.titre, pub.resume || '', pub.motsCles ? pub.motsCles.split(', ') : [])
+      : this.aiService.removeFromIndex(pub.id);
+    request$.subscribe({ error: () => {} });
   }
 }
