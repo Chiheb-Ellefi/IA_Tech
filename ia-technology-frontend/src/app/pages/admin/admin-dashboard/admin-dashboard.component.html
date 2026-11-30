@@ -4,7 +4,7 @@
   <div class="page-header">
     <div>
       <h1 class="page-title">Tableau de Bord Admin</h1>
-      <p class="page-subtitle">Vue d'ensemble de la plateforme IA-Technology</p>
+      <p class="page-subtitle">Vue d'ensemble de la plateforme du LIMTIC</p>
     </div>
     <div class="header-actions">
       <a routerLink="/chercheurs" class="btn-primary-modern">
@@ -24,8 +24,8 @@
   <div class="stats-grid" *ngIf="!isLoading">
     <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay:0.1s">
       <div class="stat-card-inner">
-        <div class="stat-icon" style="background:#EEF2FF">
-          <i class="fas fa-users" style="color:#4F46E5"></i>
+        <div class="stat-icon" style="background:#EDF6E6">
+          <i class="fas fa-users" style="color:#2E7D32"></i>
         </div>
         <div>
           <div class="stat-value">{{ stats.chercheurs }}</div>
@@ -54,8 +54,8 @@
 
     <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay:0.2s">
       <div class="stat-card-inner">
-        <div class="stat-icon" style="background:#F5F3FF">
-          <i class="fas fa-tag" style="color:#7C3AED"></i>
+        <div class="stat-icon" style="background:#E8F2F7">
+          <i class="fas fa-tag" style="color:#175F82"></i>
         </div>
         <div>
           <div class="stat-value">{{ stats.domaines }}</div>
@@ -112,7 +112,7 @@
           <i class="fas fa-chevron-right qa-arrow"></i>
         </a>
         <a routerLink="/admin/documents" class="quick-action">
-          <div class="qa-icon" style="background:#F5F3FF;color:#6D28D9">
+          <div class="qa-icon" style="background:#E8F2F7;color:#6D28D9">
             <i class="fas fa-file-pdf"></i>
           </div>
           <div>
@@ -122,7 +122,7 @@
           <i class="fas fa-chevron-right qa-arrow"></i>
         </a>
         <a routerLink="/admin/membres" class="quick-action">
-          <div class="qa-icon" style="background:#EEF2FF;color:#4F46E5">
+          <div class="qa-icon" style="background:#EDF6E6;color:#2E7D32">
             <i class="fas fa-address-book"></i>
           </div>
           <div>
@@ -162,7 +162,7 @@
           <i class="fas fa-chevron-right qa-arrow"></i>
         </a>
         <a routerLink="/admin/chercheurs/nouveau" class="quick-action">
-          <div class="qa-icon" style="background:#EEF2FF;color:#4F46E5">
+          <div class="qa-icon" style="background:#EDF6E6;color:#2E7D32">
             <i class="fas fa-user-plus"></i>
           </div>
           <div>
@@ -182,7 +182,7 @@
           <i class="fas fa-chevron-right qa-arrow"></i>
         </a>
         <a routerLink="/admin/domaines/nouveau" class="quick-action">
-          <div class="qa-icon" style="background:#F5F3FF;color:#7C3AED">
+          <div class="qa-icon" style="background:#E8F2F7;color:#175F82">
             <i class="fas fa-tag"></i>
           </div>
           <div>

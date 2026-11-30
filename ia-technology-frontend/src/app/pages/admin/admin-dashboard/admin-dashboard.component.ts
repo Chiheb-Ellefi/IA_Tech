@@ -84,7 +84,7 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit {
             this.pubTypeCounts['RAPPORT'],
             this.pubTypeCounts['CONFERENCE']
           ],
-          backgroundColor: ['#2D5BE3', '#10B981', '#F59E0B', '#7C3AED'],
+          backgroundColor: ['#2E7D32', '#10B981', '#F59E0B', '#175F82'],
           borderWidth: 0,
           hoverOffset: 6
         }]

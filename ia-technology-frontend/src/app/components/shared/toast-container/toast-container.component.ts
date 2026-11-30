@@ -58,8 +58,8 @@ import { ToastService } from '../../../services/toast.service';
     .toast-success .toast-icon { color: #10B981; }
     .toast-error   { border-left: 4px solid #EF4444; }
     .toast-error   .toast-icon { color: #EF4444; }
-    .toast-info    { border-left: 4px solid #2D5BE3; }
-    .toast-info    .toast-icon { color: #2D5BE3; }
+    .toast-info    { border-left: 4px solid #2E7D32; }
+    .toast-info    .toast-icon { color: #2E7D32; }
     .toast-warning { border-left: 4px solid #F59E0B; }
     .toast-warning .toast-icon { color: #F59E0B; }
     .toast-message { flex: 1; color: #111827; font-weight: 500; }

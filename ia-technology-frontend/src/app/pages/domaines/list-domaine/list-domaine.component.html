@@ -5,8 +5,8 @@
         <i class="fas fa-tag"></i>
       </div>
       <div>
-        <h1 class="page-title">Domaines de Recherche</h1>
-        <p class="page-subtitle">Découvrez nos domaines d'expertise et de recherche scientifique.</p>
+        <h1 class="page-title">Axes de recherche</h1>
+        <p class="page-subtitle">Les thématiques du laboratoire, leurs membres et leurs publications.</p>
       </div>
     </div>
     <a *ngIf="isAdmin" routerLink="/admin/domaines/nouveau" class="btn-primary-modern">
@@ -17,7 +17,7 @@
   <div *ngIf="isLoading" class="skeleton" style="height: 400px; width: 100%;"></div>
 
   <div class="domain-grid" *ngIf="!isLoading">
-    <div class="domain-card" *ngFor="let domaine of domaines" [routerLink]="['/chercheurs']" [queryParams]="{domaine: domaine.id}">
+    <div class="domain-card" *ngFor="let domaine of domaines">
       <div class="domain-card-content">
         <div class="domain-icon-wrapper" [ngClass]="{
           'bg-indigo': domaine.nom.includes('Artificielle'),
@@ -40,15 +40,17 @@
         <p class="domain-desc">{{ domaine.description || 'Description non disponible.' }}</p>
       </div>
       
-      <div class="domain-card-footer">
-        <div class="domain-badge">
-          {{ domaine.chercheurs?.length || 0 }} chercheur(s)
-        </div>
-        <div class="domain-arrow">
-          <i class="fas fa-arrow-right"></i>
-        </div>
+      <details *ngIf="domaine.chercheurs?.length">
+        <summary>{{ domaine.chercheurs!.length }} membre(s)</summary>
+        <ul>
+          <li *ngFor="let c of domaine.chercheurs"><a [routerLink]="['/chercheurs', c.id]">{{ c.prenom }} {{ c.nom }}</a></li>
+        </ul>
+      </details>
+      <div class="axis-links">
+        <a [routerLink]="['/publications']" [queryParams]="{ axe: domaine.id }">Publications →</a>
+        <a [routerLink]="['/chercheurs']" [queryParams]="{ domaine: domaine.id }">Chercheurs →</a>
       </div>
-      
+
       <!-- Admin actions overlay (if needed, but usually clicking the card goes to details. If admin, we can stop propagation) -->
       <div class="admin-actions" *ngIf="isAdmin">
         <button class="btn-icon btn-edit" [routerLink]="['/admin/domaines/editer', domaine.id]" (click)="$event.stopPropagation()">

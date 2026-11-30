@@ -32,7 +32,10 @@
     </div>
     <button type="submit" class="btn-primary-modern" style="align-self:flex-end"><i class="fas fa-search"></i> Rechercher</button>
   </form>
-  <p class="meta">Opérateurs : OU, SAUF, « "expression exacte" », troncature*, auteur: annee: type: axe: langue:</p>
+  <details class="help">
+    <summary>Astuces de recherche</summary>
+    <p class="meta">"expression exacte" · mot1 OU mot2 · mot1 SAUF mot2 · début* · auteur:Nom · annee:2025</p>
+  </details>
 
   <div class="alert-form error" *ngIf="indisponible" role="alert">
     Le moteur de recherche est indisponible. Vérifiez que search-service est démarré (port 8086).
@@ -74,7 +77,7 @@
 
       <article class="card" *ngFor="let d of r.resultats">
         <h2><a [routerLink]="['/documents', d.id]" (click)="clicked(d)">{{ d.titre }}</a></h2>
-        <div class="meta">{{ authors(d) }}<span *ngIf="d.annee"> · {{ d.annee }}</span><span *ngIf="d.venue"> · {{ d.venue }}</span></div>
+        <div class="meta">{{ authors(d) }}<span *ngIf="d.annee">{{ d.auteurs.length ? ' · ' : '' }}{{ d.annee }}</span><span *ngIf="d.venue"> · {{ d.venue }}</span></div>
         <div class="tags">
           <span class="pill">{{ types[d.type] || d.type }}</span>
           <span class="pill violet" *ngFor="let a of d.axes">{{ a }}</span>

@@ -37,3 +37,7 @@ pre { white-space: pre-wrap; background: var(--color-surface-alt); padding: 12px
   .layout, .verify { grid-template-columns: 1fr; }
   .verify iframe { position: static; height: 60vh; }
 }
+
+.help { margin: 0 0 14px; font-size: 13px; summary { cursor: pointer; color: var(--color-text-secondary); } }
+.verify details { margin: 12px 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 10px 14px;
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; } &[open] summary { margin-bottom: 12px; } }

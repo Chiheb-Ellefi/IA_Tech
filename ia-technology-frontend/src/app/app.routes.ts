@@ -63,6 +63,14 @@ export const routes: Routes = [
 
   // ─── Moteur de recherche documentaire (Partie 3) ────────────────────────
   {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent)
+  },
+  {
+    path: 'projets',
+    loadComponent: () => import('./pages/projets/projets.component').then(m => m.ProjetsComponent)
+  },
+  {
     path: 'recherche',
     loadComponent: () => import('./pages/documents/recherche.component').then(m => m.RechercheComponent)
   },

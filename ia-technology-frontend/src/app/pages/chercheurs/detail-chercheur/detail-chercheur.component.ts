@@ -1,51 +1,71 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { ChercheurService } from '../../../services/chercheur.service';
 import { PublicationService } from '../../../services/publication.service';
+import { EtudiantService } from '../../../services/etudiant.service';
+import { AuthService } from '../../../services/auth.service';
 import { Chercheur } from '../../../models/chercheur.model';
 import { Publication } from '../../../models/publication.model';
+import { Etudiant } from '../../../models/etudiant.model';
+import { LABEL_STATUT_ETUDIANT } from '../../../models/referentiels';
+import { LABEL_TYPE_PUB, authorsOf, doiUrl, rankClass, yearOf } from '../../../shared/public.util';
 
+type Tab = 'profil' | 'publications' | 'encadrements';
+
+/** Page personnelle d'un chercheur (cahier des charges §3.3.2). */
 @Component({
   selector: 'app-detail-chercheur',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './detail-chercheur.component.html',
   styleUrls: ['./detail-chercheur.component.scss']
 })
 export class DetailChercheurComponent implements OnInit {
+  readonly types = LABEL_TYPE_PUB;
+  readonly statuts = LABEL_STATUT_ETUDIANT;
+  readonly authorsOf = authorsOf;
+  readonly yearOf = yearOf;
+  readonly rankClass = rankClass;
+  readonly doiUrl = doiUrl;
+
   chercheur: Chercheur | null = null;
   publications: Publication[] = [];
+  doctorants: Etudiant[] = [];
+  masteriens: Etudiant[] = [];
+  tab: Tab = 'publications';
+  type = '';
+  annee = '';
   isLoading = true;
 
-  constructor(
-    private route: ActivatedRoute,
-    private chercheurService: ChercheurService,
-    private publicationService: PublicationService
-  ) {}
+  constructor(private route: ActivatedRoute, private chercheurService: ChercheurService,
+              private publicationService: PublicationService, private etudiants: EtudiantService,
+              public auth: AuthService) {}
 
   ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.chercheurService.getById(+id).subscribe({
-        next: (data) => {
-          this.chercheur = data;
-          this.loadPublications(+id);
-        },
-        error: () => this.isLoading = false
-      });
-    }
-  }
-
-  loadPublications(chercheurId: number): void {
-    // Si l'API permet de filtrer par chercheur, on pourrait faire getByChercheurId
-    // Sinon on charge tout et on filtre côté client.
-    this.publicationService.getAll().subscribe({
-      next: (pubs) => {
-        this.publications = pubs.filter(p => p.chercheurs?.some(c => c.id === chercheurId));
-        this.isLoading = false;
-      },
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.chercheurService.getById(id).subscribe({
+      next: c => { this.chercheur = c; this.isLoading = false; },
       error: () => this.isLoading = false
     });
+    this.publicationService.getAll().pipe(catchError(() => of([] as Publication[]))).subscribe(all =>
+      this.publications = all.filter(p => p.chercheurs?.some(c => c.id === id)).sort((a, b) => yearOf(b) - yearOf(a)));
+    this.etudiants.list('doctorants').pipe(catchError(() => of([] as Etudiant[]))).subscribe(all =>
+      this.doctorants = all.filter(e => e.directeurs?.some(c => c.id === id)));
+    this.etudiants.list('masteriens').pipe(catchError(() => of([] as Etudiant[]))).subscribe(all =>
+      this.masteriens = all.filter(e => e.encadrants?.some(c => c.id === id)));
+  }
+
+  get years(): number[] { return [...new Set(this.publications.map(yearOf).filter(Boolean))]; }
+  get usedTypes(): string[] { return [...new Set(this.publications.map(p => p.type))]; }
+  get filtered(): Publication[] {
+    return this.publications.filter(p => (!this.type || p.type === this.type) && (!this.annee || String(yearOf(p)) === this.annee));
+  }
+  get orcidUrl(): string | null {
+    const o = this.chercheur?.orcid;
+    return o ? (o.startsWith('http') ? o : `https://orcid.org/${o}`) : null;
   }
 }

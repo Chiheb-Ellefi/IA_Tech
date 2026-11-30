@@ -14,35 +14,38 @@ import { JwtResponse } from '../../models/auth.model';
 })
 export class NavbarComponent {
   currentUser$: Observable<JwtResponse | null>;
-  isScrolled = false;
   menuOpen = false;
-  dropdownOpen = false;
+  opened: 'labo' | 'admin' | 'user' | null = null;
 
   constructor(private authService: AuthService, private router: Router) {
     this.currentUser$ = this.authService.currentUser$;
-  }
-
-  @HostListener('window:scroll')
-  onScroll() {
-    this.isScrolled = window.scrollY > 10;
   }
 
   get isAdmin(): boolean { return this.authService.isAdmin(); }
   get isModerator(): boolean { return this.authService.isModerator(); }
 
   getInitials(username: string): string {
-    if (!username) return '?';
-    return username.substring(0, 2).toUpperCase();
+    return username ? username.substring(0, 2).toUpperCase() : '?';
   }
 
-  toggleMenu() { this.menuOpen = !this.menuOpen; }
-  closeMenu()  { this.menuOpen = false; }
-  toggleDropdown() { this.dropdownOpen = !this.dropdownOpen; }
-  closeDropdown()  { this.dropdownOpen = false; }
+  toggle(name: 'labo' | 'admin' | 'user', event: Event): void {
+    event.stopPropagation();
+    this.opened = this.opened === name ? null : name;
+  }
+
+  /** Un clic ailleurs ou la touche Échap referme les sous-menus. */
+  @HostListener('document:click')
+  @HostListener('document:keydown.escape')
+  closePanels(): void { this.opened = null; }
+
+  close(): void {
+    this.opened = null;
+    this.menuOpen = false;
+  }
 
   logout(): void {
-    this.closeDropdown();
+    this.close();
     this.authService.logout();
-    this.router.navigate(['/login']);
+    this.router.navigate(['/home']);
   }
 }

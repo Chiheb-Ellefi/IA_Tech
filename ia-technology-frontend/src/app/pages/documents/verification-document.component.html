@@ -18,6 +18,8 @@
           <label class="form-label" for="titre">Titre <span class="dot" [ngClass]="d.confiance['titre']" title="Confiance"></span></label>
           <input id="titre" name="titre" class="input-modern" [(ngModel)]="d.titre">
         </div>
+        <p class="meta">Vérifiez le titre, les auteurs et les mots-clés, choisissez la visibilité, puis publiez.</p>
+        <details><summary>Détails : type, année, langue, DOI, revue</summary>
         <div class="form-row-3">
           <div class="form-group-field"><label class="form-label" for="type">Type</label>
             <select id="type" name="type" class="form-select" [(ngModel)]="d.type"><option *ngFor="let t of types | keyvalue" [value]="t.key">{{ t.value }}</option></select></div>
@@ -32,6 +34,8 @@
           <div class="form-group-field"><label class="form-label" for="cl">Classement</label><input id="cl" name="classement" class="input-modern" [(ngModel)]="d.classement" placeholder="Q1, CORE A…"></div>
         </div>
 
+        </details>
+
         <div class="form-section-label">Auteurs</div>
         <div class="gallery-edit" *ngFor="let a of d.auteurs; let i = index">
           <input class="input-modern" [name]="'nom' + i" [(ngModel)]="a.nom" aria-label="Nom">
@@ -43,13 +47,15 @@
         </div>
         <button type="button" class="linklike" (click)="addAuthor()">Ajouter un auteur</button>
 
-        <div class="form-section-label">Résumés <span class="dot" [ngClass]="d.confiance['resume']"></span></div>
+        <details><summary>Résumés <span class="dot" [ngClass]="d.confiance['resume']"></span></summary>
         <div class="form-group-field"><label class="form-label" for="rfr">Français</label><textarea id="rfr" name="rfr" rows="4" class="input-modern" [(ngModel)]="d.resume_fr"></textarea></div>
         <div class="form-group-field"><label class="form-label" for="ren">Anglais</label><textarea id="ren" name="ren" rows="4" class="input-modern" [(ngModel)]="d.resume_en"></textarea></div>
         <div *ngIf="d.resume_auto" class="why">
           Proposition automatique (extractive, à relire) : {{ d.resume_auto }}<br>
           <button type="button" class="linklike" (click)="d.langue === 'fr' ? d.resume_fr = d.resume_auto : d.resume_en = d.resume_auto">Utiliser ce résumé</button>
         </div>
+
+        </details>
 
         <div class="form-section-label">Mots-clés <span class="dot" [ngClass]="d.confiance['mots_cles']"></span></div>
         <input name="mc" class="input-modern" [(ngModel)]="motsCles" aria-label="Mots-clés séparés par des virgules">
@@ -77,10 +83,11 @@
           <button type="button" class="btn-primary-modern" [disabled]="d.statut === 'ECHEC' || d.statut === 'EN_TRAITEMENT' || d.statut === 'TELEVERSE'" (click)="publish()">Publier</button>
         </div>
 
-        <div class="form-section-label">Versions et journal</div>
+        <details><summary>Versions et journal</summary>
         <div class="meta" *ngFor="let v of d.versions">v{{ v.version }} — {{ v.nom_origine }} {{ v.courant ? '(courante)' : '' }} · antivirus : {{ v.antivirus === 'SAIN' ? 'sain' : 'non analysé' }}</div>
         <label class="form-label">Nouvelle version <input type="file" accept="application/pdf" (change)="newVersion($any($event.target).files)"></label>
         <div class="meta" *ngFor="let j of d.journal">{{ j.date | date:'short' }} — {{ j.action }} {{ j.statut }} {{ j.message }}</div>
+        </details>
       </form>
     </div>
   </ng-container>
