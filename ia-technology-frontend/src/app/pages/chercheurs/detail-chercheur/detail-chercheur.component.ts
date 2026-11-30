@@ -2,10 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { of } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { ChercheurService } from '../../../services/chercheur.service';
 import { PublicationService } from '../../../services/publication.service';
+import { DocumentSearchService } from '../../../services/document-search.service';
+import { DocumentRow } from '../../../models/document.model';
 import { EtudiantService } from '../../../services/etudiant.service';
 import { AuthService } from '../../../services/auth.service';
 import { Chercheur } from '../../../models/chercheur.model';
@@ -14,7 +16,7 @@ import { Etudiant } from '../../../models/etudiant.model';
 import { LABEL_STATUT_ETUDIANT } from '../../../models/referentiels';
 import { LABEL_TYPE_PUB, authorsOf, doiUrl, rankClass, yearOf } from '../../../shared/public.util';
 
-type Tab = 'profil' | 'publications' | 'encadrements';
+type Tab = 'profil' | 'publications' | 'encadrements' | 'documents';
 
 /** Page personnelle d'un chercheur (cahier des charges §3.3.2). */
 @Component({
@@ -42,15 +44,17 @@ export class DetailChercheurComponent implements OnInit {
   isLoading = true;
   pubsError = false;
   teamError = false;
+  documents: DocumentRow[] = [];
+  documentsError = false;
 
   constructor(private route: ActivatedRoute, private chercheurService: ChercheurService,
               private publicationService: PublicationService, private etudiants: EtudiantService,
-              public auth: AuthService) {}
+              public auth: AuthService, private search: DocumentSearchService) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.chercheurService.getById(id).subscribe({
-      next: c => { this.chercheur = c; this.isLoading = false; },
+      next: c => { this.chercheur = c; this.isLoading = false; this.loadDocuments(c); },
       error: () => this.isLoading = false
     });
     this.publicationService.getAll().pipe(catchError(() => { this.pubsError = true; return of([] as Publication[]); })).subscribe(all =>
@@ -59,6 +63,26 @@ export class DetailChercheurComponent implements OnInit {
       this.doctorants = all.filter(e => e.directeurs?.some(c => c.id === id)));
     this.etudiants.list('masteriens').pipe(catchError(() => { this.teamError = true; return of([] as Etudiant[]); })).subscribe(all =>
       this.masteriens = all.filter(e => e.encadrants?.some(c => c.id === id)));
+  }
+
+  /**
+   * Documents du chercheur, comme auteur ou comme encadrant (cahier §33.1).
+   * Le moteur n'envoie que ceux que le visiteur a le droit de voir.
+   */
+  private loadDocuments(c: Chercheur): void {
+    const name = `${c.prenom} ${c.nom}`;
+    const query = (key: string) => this.search.search({ [key]: name, taille: 50, tri: 'annee' });
+    forkJoin([query('auteur'), query('directeur')]).subscribe({
+      next: responses => {
+        const unique = new Map<number, DocumentRow>();
+        // Le filtre par nom est partiel : on ne garde que les documents rattachés à cet identifiant.
+        responses.flatMap(r => r.resultats)
+          .filter(d => d.auteurs.some(a => a.chercheur_id === c.id))
+          .forEach(d => unique.set(d.id, d));
+        this.documents = [...unique.values()];
+      },
+      error: () => this.documentsError = true
+    });
   }
 
   get years(): number[] { return [...new Set(this.publications.map(yearOf).filter(Boolean))]; }

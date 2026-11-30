@@ -34,6 +34,7 @@
     <div class="tabs" role="tablist">
       <button type="button" role="tab" [attr.aria-selected]="tab === 'publications'" (click)="tab = 'publications'">Publications ({{ publications.length }})</button>
       <button type="button" role="tab" [attr.aria-selected]="tab === 'encadrements'" (click)="tab = 'encadrements'">Encadrements ({{ doctorants.length + masteriens.length }})</button>
+      <button type="button" role="tab" [attr.aria-selected]="tab === 'documents'" (click)="tab = 'documents'">Documents ({{ documents.length }})</button>
       <button type="button" role="tab" [attr.aria-selected]="tab === 'profil'" (click)="tab = 'profil'">Biographie et axes</button>
     </div>
 
@@ -82,6 +83,20 @@
       </ng-container>
       <p class="empty-note" *ngIf="!doctorants.length && !masteriens.length && !teamError">Aucun encadrement enregistré.</p>
       <p class="empty-note" role="alert" *ngIf="teamError">Impossible de charger une partie des encadrements. Rechargez la page.</p>
+    </section>
+
+    <section *ngIf="tab === 'documents'">
+      <ul class="cards">
+        <li *ngFor="let d of documents">
+          <div class="main">
+            <a class="title" [routerLink]="['/documents', d.id]">{{ d.titre }}</a>
+            <div class="muted"><em *ngIf="d.venue">{{ d.venue }}</em><span *ngIf="d.venue && d.annee"> · </span>{{ d.annee || '' }}</div>
+            <div class="badges"><span class="badge-modern badge-article">{{ d.type }}</span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="empty-note" *ngIf="!documents.length && !documentsError">Aucun document consultable.</p>
+      <p class="empty-note" role="alert" *ngIf="documentsError">Le moteur de recherche ne répond pas.</p>
     </section>
 
     <section *ngIf="tab === 'profil'">

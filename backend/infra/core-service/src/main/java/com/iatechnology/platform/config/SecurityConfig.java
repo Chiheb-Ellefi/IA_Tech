@@ -54,6 +54,8 @@ public class SecurityConfig {
                         // which cannot send an Authorization header, so downloads must be public.
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/files/download/**").permitAll()
                         .requestMatchers("/api/public/**").permitAll()
+                        // Le jeton signé contenu dans l'URL est vérifié par SignedReportController.
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/signed/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 )

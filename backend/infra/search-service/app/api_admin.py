@@ -31,8 +31,11 @@ def antivirus(settings, path):
                               timeout=120).returncode
     except (OSError, subprocess.TimeoutExpired):
         raise HTTPException(503, "Analyse antivirus indisponible : fichier refusé.")
-    if code != 0:
+    # Convention ClamAV : 1 = virus trouvé, tout autre code non nul = l'analyse a échoué.
+    if code == 1:
         raise HTTPException(400, "Fichier rejeté par l'antivirus.")
+    if code != 0:
+        raise HTTPException(503, "Analyse antivirus indisponible : fichier refusé.")
     return "SAIN"
 
 

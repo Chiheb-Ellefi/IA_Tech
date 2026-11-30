@@ -1,3 +1,4 @@
+import { switchMap } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -100,10 +101,10 @@ export class RapportService {
   downloadVersionBlob(versionId: number, format?: 'docx' | 'pdf' | 'xlsx' | 'zip'): Observable<Blob> {
     let params = new HttpParams();
     if (format) params = params.set('format', format);
-    return this.http.get(`${BASE}/files/${versionId}/download`, {
-      params,
-      responseType: 'blob'
-    });
+    // RA-24 : on demande d'abord un lien signé à durée limitée, puis on le télécharge.
+    return this.http.post<{ url: string }>(`${BASE}/files/${versionId}/link`, null, { params }).pipe(
+      switchMap(link => this.http.get(`${environment.apiUrl}${link.url}`, { responseType: 'blob' }))
+    );
   }
   downloadTableCsvBlob(annee: number, code: string, withCin = false): Observable<Blob> {
     return this.http.get(`${BASE}/${annee}/tables/${code}.csv`, {

@@ -63,6 +63,11 @@ echo "⏳ Search Service -> logs/search-service.log"
   cd backend/infra/search-service
   [ -d venv ] || python3 -m venv venv
   venv/bin/pip install -r requirements.txt > "$SCRIPT_DIR/logs/search-service-install.log" 2>&1
+  # RS-01 : antivirus au dépôt dès que ClamAV est installé (ANTIVIRUS_CMD reste prioritaire).
+  if [ -z "${ANTIVIRUS_CMD:-}" ] && command -v clamscan > /dev/null; then
+    export ANTIVIRUS_CMD="clamscan --no-summary"
+  fi
+  echo "Antivirus : ${ANTIVIRUS_CMD:-DÉSACTIVÉ (installer clamav)}" > "$SCRIPT_DIR/logs/antivirus.log"
   exec venv/bin/uvicorn app.server:app --host 0.0.0.0 --port 8086 > "$SCRIPT_DIR/logs/search-service.log" 2>&1
 ) &
 
