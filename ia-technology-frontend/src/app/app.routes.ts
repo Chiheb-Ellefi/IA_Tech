@@ -61,6 +61,20 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/directeur/directeur.component').then(m => m.DirecteurComponent)
   },
 
+  // ─── Moteur de recherche documentaire (Partie 3) ────────────────────────
+  {
+    path: 'recherche',
+    loadComponent: () => import('./pages/documents/recherche.component').then(m => m.RechercheComponent)
+  },
+  {
+    path: 'documents/:id',
+    loadComponent: () => import('./pages/documents/fiche-document.component').then(m => m.FicheDocumentComponent)
+  },
+  {
+    path: 'thematiques',
+    loadComponent: () => import('./pages/documents/thematiques.component').then(m => m.ThematiquesComponent)
+  },
+
   // ─── Connecté ───────────────────────────────────────────────────────────
   {
     path: 'profile',
@@ -233,6 +247,18 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/evenements/form-evenement/form-evenement.component').then(m => m.FormEvenementComponent)
       },
 
+      {
+        path: 'documents',
+        loadComponent: () => import('./pages/documents/admin-documents.component').then(m => m.AdminDocumentsComponent)
+      },
+      {
+        path: 'documents/:id',
+        loadComponent: () => import('./pages/documents/verification-document.component').then(m => m.VerificationDocumentComponent)
+      },
+      {
+        path: 'moteur',
+        loadComponent: () => import('./pages/documents/admin-moteur.component').then(m => m.AdminMoteurComponent)
+      },
       {
         path: 'users',
         loadComponent: () => import('./pages/admin/manage-users/manage-users.component').then(m => m.ManageUsersComponent)

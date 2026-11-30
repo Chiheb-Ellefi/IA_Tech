@@ -11,3 +11,9 @@ logs/
 backend/infra/core-service/uploads/*
 tools/import_rapport/out/
 backend/infra/core-service/storage/
+
+# Moteur de recherche : base, PDF deposes et corpus d essai (jamais versionnes)
+backend/infra/search-service/data/
+backend/infra/search-service/evaluation/corpus/
+backend/infra/search-service/evaluation/queries.json
+.pytest_cache/

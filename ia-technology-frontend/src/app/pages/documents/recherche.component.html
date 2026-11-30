@@ -1,0 +1,117 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon"><i class="fas fa-magnifying-glass"></i></div>
+      <div>
+        <h1 class="page-title">Recherche documentaire</h1>
+        <p class="page-subtitle">Cherchez dans le texte des articles, thèses et mémoires du laboratoire.</p>
+      </div>
+    </div>
+    <a routerLink="/thematiques" class="btn-secondary-modern"><i class="fas fa-shapes"></i> Thématiques</a>
+  </div>
+
+  <form class="searchbar" role="search" (ngSubmit)="go()">
+    <div class="field">
+      <label class="form-label" for="q">Mots-clés ou question</label>
+      <input id="q" name="q" class="input-modern" [(ngModel)]="q" (ngModelChange)="onType($event)" autocomplete="off"
+             placeholder='Ex. : tatouage vidéo, "graph neural network", auteur:Bahroun' (keydown.escape)="suggestions = []">
+      <ul class="suggestions" *ngIf="suggestions.length">
+        <li *ngFor="let s of suggestions">
+          <button type="button" (click)="choose(s.texte)"><span>{{ s.texte }}</span><span class="meta">{{ s.type }}</span></button>
+        </li>
+      </ul>
+    </div>
+    <div *ngIf="(response?.modes_disponibles?.length ?? 0) > 1">
+      <label class="form-label" for="mode">Mode</label>
+      <select id="mode" name="mode" class="form-select" [(ngModel)]="mode" (change)="go()">
+        <option value="">Automatique</option>
+        <option value="lexical">Lexicale</option>
+        <option value="semantic">Sémantique</option>
+        <option value="hybrid">Hybride</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-primary-modern" style="align-self:flex-end"><i class="fas fa-search"></i> Rechercher</button>
+  </form>
+  <p class="meta">Opérateurs : OU, SAUF, « "expression exacte" », troncature*, auteur: annee: type: axe: langue:</p>
+
+  <div class="alert-form error" *ngIf="indisponible" role="alert">
+    Le moteur de recherche est indisponible. Vérifiez que search-service est démarré (port 8086).
+  </div>
+
+  <div class="layout" *ngIf="response as r">
+    <aside class="facets" aria-label="Filtres">
+      <button type="button" class="linklike" (click)="filtresOuverts = !filtresOuverts" [attr.aria-expanded]="filtresOuverts">
+        <i class="fas fa-filter"></i> Filtres
+      </button>
+      <ng-container *ngIf="filtresOuverts">
+        <ng-container *ngFor="let f of facets">
+          <details *ngIf="r.facettes[f[0]]?.length" [open]="f[0] === 'type' || f[0] === 'annee' || !!filtres[f[0]]">
+            <summary>{{ f[1] }}</summary>
+            <label *ngFor="let v of r.facettes[f[0]]">
+              <input type="checkbox" [checked]="checked(f[0], v.valeur)" (change)="toggle(f[0], v.valeur)">
+              {{ f[0] === 'type' ? types[v.valeur] || v.valeur : v.valeur }} <span class="n">{{ v.nombre }}</span>
+            </label>
+          </details>
+        </ng-container>
+      </ng-container>
+    </aside>
+
+    <section aria-live="polite">
+      <div class="toolbar">
+        <strong>{{ r.total }} résultat(s)</strong><span class="meta">{{ r.duree_ms }} ms</span>
+        <span class="spacer"></span>
+        <select class="form-select" aria-label="Tri" [(ngModel)]="tri" (change)="go()">
+          <option value="pertinence">Pertinence</option><option value="annee">Année</option><option value="titre">Titre</option>
+        </select>
+        <select class="form-select" aria-label="Résultats par page" [(ngModel)]="taille" (change)="go()">
+          <option [ngValue]="10">10</option><option [ngValue]="20">20</option><option [ngValue]="50">50</option>
+        </select>
+        <button type="button" class="linklike" (click)="export('bibtex')" [disabled]="!r.total">BibTeX</button>
+        <button type="button" class="linklike" (click)="export('csv')" [disabled]="!r.total">CSV</button>
+      </div>
+      <p class="meta" *ngIf="r.corrigee">Aucun résultat exact. Résultats pour <strong>{{ r.corrigee }}</strong>.</p>
+      <p class="meta" *ngIf="r.synonymes.length">Requête étendue par le lexique : {{ r.synonymes.join(', ') }}.</p>
+
+      <article class="card" *ngFor="let d of r.resultats">
+        <h2><a [routerLink]="['/documents', d.id]" (click)="clicked(d)">{{ d.titre }}</a></h2>
+        <div class="meta">{{ authors(d) }}<span *ngIf="d.annee"> · {{ d.annee }}</span><span *ngIf="d.venue"> · {{ d.venue }}</span></div>
+        <div class="tags">
+          <span class="pill">{{ types[d.type] || d.type }}</span>
+          <span class="pill violet" *ngFor="let a of d.axes">{{ a }}</span>
+          <span class="pill green" *ngIf="d.classement">{{ d.classement }}</span>
+          <span class="pill amber" *ngIf="d.visibilite === 'INTERNE' || d.visibilite === 'PRIVE'">{{ d.visibilite === 'INTERNE' ? 'Interne' : 'Privé' }}</span>
+        </div>
+        <p class="excerpt" *ngIf="d.extrait">
+          <span class="meta">{{ d.extrait.source === 'resume' ? 'Résumé' : 'Page ' + d.extrait.page }} — </span>
+          <ng-container *ngFor="let s of d.extrait.segments"><mark *ngIf="s.m">{{ s.t }}</mark><ng-container *ngIf="!s.m">{{ s.t }}</ng-container></ng-container>
+        </p>
+        <div class="actions">
+          <a [routerLink]="['/documents', d.id]" class="linklike" (click)="clicked(d)">Fiche et documents similaires</a>
+          <button type="button" class="linklike" *ngIf="d.telechargeable" (click)="download(d)">PDF</button>
+          <button type="button" class="linklike" *ngIf="q" (click)="d.ouvert = !d.ouvert" [attr.aria-expanded]="!!d.ouvert">Pourquoi ce résultat ?</button>
+        </div>
+        <div class="why" *ngIf="d.ouvert && d.pourquoi as w">
+          <div>Termes trouvés : {{ w.termes.join(', ') || 'aucun terme exact' }}</div>
+          <div *ngIf="w.dans_titre">Présent dans le titre (poids le plus fort).</div>
+          <div *ngIf="w.dans_mots_cles">Présent dans les mots-clés.</div>
+          <div *ngIf="w.themes.length">Thèmes : {{ w.themes.join(', ') }}</div>
+          <div *ngIf="w.scores['rang_lexical']">Rang lexical (BM25) : {{ w.scores['rang_lexical'] }}</div>
+          <div *ngIf="w.scores['rang_semantique']">Rang sémantique : {{ w.scores['rang_semantique'] }} (similarité {{ w.scores['semantique'] }})</div>
+        </div>
+      </article>
+
+      <div class="empty-state" *ngIf="!r.total && !loading">
+        <i class="fas fa-file-circle-question"></i>
+        Aucun document ne correspond.
+        <p *ngIf="r.vouliez_vous_dire">Vouliez-vous dire <button type="button" class="linklike" (click)="q = r.vouliez_vous_dire!; go()">{{ r.vouliez_vous_dire }}</button> ?</p>
+        <p>Essayez moins de mots, l'opérateur OU, ou parcourez les <a routerLink="/thematiques">thématiques</a>.</p>
+      </div>
+
+      <nav class="pager" *ngIf="pages > 1" aria-label="Pagination">
+        <button type="button" class="btn-secondary-modern" [disabled]="page <= 1" (click)="goPage(page - 1)">Précédent</button>
+        <span>Page {{ page }} / {{ pages }}</span>
+        <button type="button" class="btn-secondary-modern" [disabled]="page >= pages" (click)="goPage(page + 1)">Suivant</button>
+      </nav>
+    </section>
+  </div>
+</div>

@@ -14,7 +14,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = authService.getToken();
 
   // Only send the JWT to our own Spring backend (never to the AI service or third parties)
-  const isApiCall = req.url.startsWith(environment.apiUrl) || req.url.startsWith(environment.authUrl);
+  const isApiCall = req.url.startsWith(environment.apiUrl) || req.url.startsWith(environment.authUrl)
+    || req.url.startsWith(environment.searchUrl);
   const isAiCall  = req.url.startsWith(environment.aiUrl);
   const isAuthEndpoint = req.url.startsWith(environment.authUrl);
 

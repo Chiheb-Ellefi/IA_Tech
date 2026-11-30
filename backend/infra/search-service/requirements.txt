@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+pymupdf>=1.24
+snowballstemmer>=2.2
+# Tests
+pytest>=8
+# Optionnel (recherche semantique, niveau 2) : pip install sentence-transformers numpy

@@ -1,0 +1,9 @@
+[
+  {"requete": "segmentation de gliomes", "difficulte": "termes exacts et variantes", "attendus": {"Glioma Segmentation": 2}},
+  {"requete": "chiffrement léger d'images pour l'IoT", "difficulte": "français vers anglais", "attendus": {"Light-Crypt": 2, "Secure Image Transmission": 2}},
+  {"requete": "recommandation de médicaments par graphes", "difficulte": "français vers anglais, sens", "attendus": {"Medication Recommendation": 2, "Drug Recommendation": 2}},
+  {"requete": "tatouage vidéo", "difficulte": "français vers anglais", "attendus": {"Video Watermarking": 2}},
+  {"requete": "diagnostic du cancer du sein explicable", "difficulte": "sens, paraphrase", "attendus": {"Mammography": 2}},
+  {"requete": "embryon humain", "difficulte": "français, articles et thèse", "attendus": {"Embryo": 2}},
+  {"requete": "signaux ECG sécurité", "difficulte": "plusieurs termes", "attendus": {"ECG": 2}}
+]

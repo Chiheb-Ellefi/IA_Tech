@@ -1,0 +1,66 @@
+<div class="container">
+  <div class="page-header">
+    <div class="page-header-content">
+      <div class="page-header-icon"><i class="fas fa-file-pdf"></i></div>
+      <div><h1 class="page-title">Documents</h1><p class="page-subtitle">Déposer, vérifier et publier les PDF du moteur de recherche.</p></div>
+    </div>
+    <a routerLink="/admin/moteur" class="btn-secondary-modern"><i class="fas fa-gear"></i> Lexique et statistiques</a>
+  </div>
+
+  <div class="card" (dragover)="$event.preventDefault()" (drop)="drop($event)">
+    <h2>Téléverser (glisser-déposer, 20 PDF au plus)</h2>
+    <div class="form-row-3">
+      <div class="form-group-field">
+        <label class="form-label" for="type">Type</label>
+        <select id="type" class="form-select" [(ngModel)]="type">
+          <option *ngFor="let t of types | keyvalue" [value]="t.key">{{ t.value }}</option>
+        </select>
+      </div>
+      <div class="form-group-field">
+        <label class="form-label" for="ft">Rattacher à une fiche</label>
+        <select id="ft" class="form-select" [(ngModel)]="ficheType" (change)="loadFiches()">
+          <option value="">Aucune</option><option value="publication">Publication</option>
+          <option value="these">Thèse soutenue</option><option value="master">Mastère soutenu</option>
+        </select>
+      </div>
+      <div class="form-group-field" *ngIf="ficheType">
+        <label class="form-label" for="fid">Fiche (un seul fichier)</label>
+        <select id="fid" class="form-select" [(ngModel)]="ficheId">
+          <option *ngFor="let f of fiches" [ngValue]="f.id">{{ f.libelle }}</option>
+        </select>
+      </div>
+    </div>
+    <input type="file" accept="application/pdf" multiple aria-label="Fichiers PDF" (change)="select($any($event.target).files)">
+    <div class="meta" *ngFor="let f of fichiers">{{ f.name }}</div>
+    <div class="actions">
+      <button type="button" class="btn-primary-modern" [disabled]="!fichiers.length || envoi" (click)="upload()">
+        <i class="fas fa-upload"></i> {{ envoi ? 'Envoi…' : 'Envoyer' }}
+      </button>
+    </div>
+    <div class="alert-form" *ngFor="let r of resultats" [class.error]="r.erreur" [class.success]="!r.erreur">
+      {{ r.fichier }} : {{ r.erreur || 'reçu, traitement en file (document n° ' + r.id + ')' }}
+    </div>
+  </div>
+
+  <div class="chip-tabs">
+    <button type="button" class="chip" [class.active]="!statut" (click)="statut = ''; load()">Tous</button>
+    <button type="button" class="chip" *ngFor="let s of statuts | keyvalue" [class.active]="statut === s.key" (click)="statut = s.key; load()">{{ s.value }}</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Titre</th><th>Type</th><th>Année</th><th>Statut</th><th>Visibilité</th><th></th></tr></thead>
+      <tbody>
+        <tr *ngFor="let d of documents">
+          <td>{{ d.titre }}<span class="cell-sub" *ngIf="d.message">{{ d.message }}</span></td>
+          <td>{{ types[d.type] }}</td>
+          <td>{{ d.annee }}</td>
+          <td><span class="pill" [class.green]="d.statut === 'PUBLIE'" [class.amber]="d.statut === 'A_VERIFIER'" [class.red]="d.statut === 'ECHEC'">{{ statuts[d.statut] }}</span></td>
+          <td>{{ visibilites[d.visibilite] }}</td>
+          <td><a [routerLink]="['/admin/documents', d.id]">Ouvrir</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="empty-state" *ngIf="!documents.length">Aucun document.</div>
+  </div>
+</div>

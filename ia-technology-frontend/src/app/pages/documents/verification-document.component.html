@@ -1,0 +1,87 @@
+<div class="container" style="max-width: 1400px">
+  <p><a routerLink="/admin/documents"><i class="fas fa-arrow-left"></i> Tous les documents</a></p>
+  <ng-container *ngIf="doc as d">
+    <div class="toolbar">
+      <span class="pill">{{ statuts[d.statut] }}</span>
+      <span class="meta">{{ d.nb_pages }} page(s)<span *ngIf="d.ocr"> · texte obtenu par OCR</span></span>
+    </div>
+    <div class="alert-form warn" *ngIf="d.message">{{ d.message }}</div>
+    <div class="alert-form warn" *ngFor="let x of d.doublons_possibles">Doublon possible (même DOI ou titre) : <a [href]="'/admin/documents/' + x.id">n° {{ x.id }} — {{ x.titre }}</a></div>
+    <div class="alert-form warn" *ngFor="let e of d.ecarts | keyvalue">
+      {{ e.key }} : la fiche indique « {{ e.value.fiche }} » (retenu), le PDF « {{ e.value.extrait }} ».
+    </div>
+
+    <div class="verify">
+      <iframe *ngIf="apercu" [src]="apercu" title="Aperçu du PDF"></iframe>
+      <form class="form-card" (ngSubmit)="save()">
+        <div class="form-group-field">
+          <label class="form-label" for="titre">Titre <span class="dot" [ngClass]="d.confiance['titre']" title="Confiance"></span></label>
+          <input id="titre" name="titre" class="input-modern" [(ngModel)]="d.titre">
+        </div>
+        <div class="form-row-3">
+          <div class="form-group-field"><label class="form-label" for="type">Type</label>
+            <select id="type" name="type" class="form-select" [(ngModel)]="d.type"><option *ngFor="let t of types | keyvalue" [value]="t.key">{{ t.value }}</option></select></div>
+          <div class="form-group-field"><label class="form-label" for="annee">Année <span class="dot" [ngClass]="d.confiance['annee']"></span></label>
+            <input id="annee" name="annee" type="number" class="input-modern" [(ngModel)]="d.annee"></div>
+          <div class="form-group-field"><label class="form-label" for="langue">Langue</label>
+            <select id="langue" name="langue" class="form-select" [(ngModel)]="d.langue"><option value="fr">Français</option><option value="en">Anglais</option></select></div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group-field"><label class="form-label" for="doi">DOI</label><input id="doi" name="doi" class="input-modern" [(ngModel)]="d.doi"></div>
+          <div class="form-group-field"><label class="form-label" for="venue">Revue / conférence</label><input id="venue" name="venue" class="input-modern" [(ngModel)]="d.venue"></div>
+          <div class="form-group-field"><label class="form-label" for="cl">Classement</label><input id="cl" name="classement" class="input-modern" [(ngModel)]="d.classement" placeholder="Q1, CORE A…"></div>
+        </div>
+
+        <div class="form-section-label">Auteurs</div>
+        <div class="gallery-edit" *ngFor="let a of d.auteurs; let i = index">
+          <input class="input-modern" [name]="'nom' + i" [(ngModel)]="a.nom" aria-label="Nom">
+          <select class="form-select" style="width:auto" [name]="'role' + i" [(ngModel)]="a.role" aria-label="Rôle">
+            <option value="auteur">auteur</option><option value="directeur">directeur</option><option value="encadrant">encadrant</option>
+          </select>
+          <span class="meta">{{ a.chercheur_id ? 'membre' : 'externe' }}</span>
+          <button type="button" class="linklike" (click)="d.auteurs.splice(i, 1)">Retirer</button>
+        </div>
+        <button type="button" class="linklike" (click)="addAuthor()">Ajouter un auteur</button>
+
+        <div class="form-section-label">Résumés <span class="dot" [ngClass]="d.confiance['resume']"></span></div>
+        <div class="form-group-field"><label class="form-label" for="rfr">Français</label><textarea id="rfr" name="rfr" rows="4" class="input-modern" [(ngModel)]="d.resume_fr"></textarea></div>
+        <div class="form-group-field"><label class="form-label" for="ren">Anglais</label><textarea id="ren" name="ren" rows="4" class="input-modern" [(ngModel)]="d.resume_en"></textarea></div>
+        <div *ngIf="d.resume_auto" class="why">
+          Proposition automatique (extractive, à relire) : {{ d.resume_auto }}<br>
+          <button type="button" class="linklike" (click)="d.langue === 'fr' ? d.resume_fr = d.resume_auto : d.resume_en = d.resume_auto">Utiliser ce résumé</button>
+        </div>
+
+        <div class="form-section-label">Mots-clés <span class="dot" [ngClass]="d.confiance['mots_cles']"></span></div>
+        <input name="mc" class="input-modern" [(ngModel)]="motsCles" aria-label="Mots-clés séparés par des virgules">
+        <div class="tags"><button type="button" class="chip" *ngFor="let k of d.mots_cles_auto" (click)="addKeyword(k)">+ {{ k }}</button></div>
+
+        <div class="form-section-label">Axes de recherche (à valider)</div>
+        <label class="form-check-line" *ngFor="let a of d.axes; let i = index">
+          <input type="checkbox" [name]="'axe' + i" [(ngModel)]="a.valide"> {{ a.nom }} <span class="meta" *ngIf="a.score">score {{ a.score }}</span>
+        </label>
+
+        <div class="form-section-label">Diffusion</div>
+        <div class="form-row-3">
+          <div class="form-group-field"><label class="form-label" for="vis">Visibilité</label>
+            <select id="vis" name="visibilite" class="form-select" [(ngModel)]="d.visibilite"><option *ngFor="let v of visibilites | keyvalue" [value]="v.key">{{ v.value }}</option></select></div>
+          <div class="form-group-field"><label class="form-label" for="emb">Fin d'embargo</label><input id="emb" name="embargo" type="date" class="input-modern" [(ngModel)]="d.embargo_fin"></div>
+          <div class="form-group-field"><label class="form-label" for="apr">Puis</label>
+            <select id="apr" name="apres" class="form-select" [(ngModel)]="d.visibilite_apres"><option [ngValue]="null">—</option><option *ngFor="let v of visibilites | keyvalue" [value]="v.key">{{ v.value }}</option></select></div>
+        </div>
+        <label class="form-check-line"><input type="checkbox" name="attestation" [(ngModel)]="d.attestation"> J'ai le droit de diffuser ce fichier</label>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary-modern" (click)="reprocess()">Relancer le traitement</button>
+          <button type="button" class="btn-secondary-modern" *ngIf="d.statut === 'PUBLIE'" (click)="withdraw()">Retirer</button>
+          <button type="submit" class="btn-secondary-modern">Enregistrer le brouillon</button>
+          <button type="button" class="btn-primary-modern" [disabled]="d.statut === 'ECHEC' || d.statut === 'EN_TRAITEMENT' || d.statut === 'TELEVERSE'" (click)="publish()">Publier</button>
+        </div>
+
+        <div class="form-section-label">Versions et journal</div>
+        <div class="meta" *ngFor="let v of d.versions">v{{ v.version }} — {{ v.nom_origine }} {{ v.courant ? '(courante)' : '' }} · antivirus : {{ v.antivirus === 'SAIN' ? 'sain' : 'non analysé' }}</div>
+        <label class="form-label">Nouvelle version <input type="file" accept="application/pdf" (change)="newVersion($any($event.target).files)"></label>
+        <div class="meta" *ngFor="let j of d.journal">{{ j.date | date:'short' }} — {{ j.action }} {{ j.statut }} {{ j.message }}</div>
+      </form>
+    </div>
+  </ng-container>
+</div>
