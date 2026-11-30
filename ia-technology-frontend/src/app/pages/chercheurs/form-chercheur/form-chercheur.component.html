@@ -137,7 +137,7 @@
       </label>
       <div class="form-group-field" *ngIf="chercheurForm.value.directeur">
         <label class="form-label">Mot du directeur</label>
-        <textarea rows="6" class="form-control" formControlName="motDirecteur" placeholder="Message de bienvenue affiché sur la page /directeur"></textarea>
+        <app-rich-editor formControlName="motDirecteur"></app-rich-editor>
       </div>
 
       <div class="form-actions">

@@ -40,6 +40,8 @@ export class DetailChercheurComponent implements OnInit {
   type = '';
   annee = '';
   isLoading = true;
+  pubsError = false;
+  teamError = false;
 
   constructor(private route: ActivatedRoute, private chercheurService: ChercheurService,
               private publicationService: PublicationService, private etudiants: EtudiantService,
@@ -51,11 +53,11 @@ export class DetailChercheurComponent implements OnInit {
       next: c => { this.chercheur = c; this.isLoading = false; },
       error: () => this.isLoading = false
     });
-    this.publicationService.getAll().pipe(catchError(() => of([] as Publication[]))).subscribe(all =>
+    this.publicationService.getAll().pipe(catchError(() => { this.pubsError = true; return of([] as Publication[]); })).subscribe(all =>
       this.publications = all.filter(p => p.chercheurs?.some(c => c.id === id)).sort((a, b) => yearOf(b) - yearOf(a)));
-    this.etudiants.list('doctorants').pipe(catchError(() => of([] as Etudiant[]))).subscribe(all =>
+    this.etudiants.list('doctorants').pipe(catchError(() => { this.teamError = true; return of([] as Etudiant[]); })).subscribe(all =>
       this.doctorants = all.filter(e => e.directeurs?.some(c => c.id === id)));
-    this.etudiants.list('masteriens').pipe(catchError(() => of([] as Etudiant[]))).subscribe(all =>
+    this.etudiants.list('masteriens').pipe(catchError(() => { this.teamError = true; return of([] as Etudiant[]); })).subscribe(all =>
       this.masteriens = all.filter(e => e.encadrants?.some(c => c.id === id)));
   }
 

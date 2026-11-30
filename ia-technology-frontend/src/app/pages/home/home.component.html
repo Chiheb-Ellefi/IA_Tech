@@ -40,7 +40,7 @@
     <ul class="list">
       <li *ngFor="let p of publications">
         <a [routerLink]="['/publications', p.id]">{{ p.titre }}</a>
-        <span *ngIf="p.datePublication">{{ p.datePublication | date:'yyyy' }}</span>
+        <span *ngIf="p.annee || p.datePublication">{{ p.annee || (p.datePublication | date:'yyyy') }}</span>
       </li>
     </ul>
   </section>
@@ -49,8 +49,11 @@
     <header><h2 class="section-title">Projets</h2><a routerLink="/projets">Tous les projets →</a></header>
     <div class="grid">
       <article class="tile" *ngFor="let p of projets">
+        <img *ngIf="p.imageUrl" [src]="p.imageUrl" [alt]="p.titre" loading="lazy">
         <h3>{{ p.titre }}</h3>
-        <p>{{ p.description | slice:0:160 }}</p>
+        <p *ngIf="(p.description?.length || 0) <= 160">{{ p.description }}</p>
+        <details *ngIf="(p.description?.length || 0) > 160"><summary>{{ p.description | slice:0:140 }}… lire la suite</summary><p>{{ p.description }}</p></details>
+        <a *ngIf="p.lienPublication" [routerLink]="['/publications', p.lienPublication]">Publication liée →</a>
       </article>
     </div>
   </section>
@@ -70,7 +73,8 @@
     <div class="grid">
       <article class="tile" *ngFor="let a of actualites">
         <h3>{{ a.titre }}</h3>
-        <p style="white-space: pre-line">{{ a.contenu }}</p>
+        <p class="pre" *ngIf="a.contenu.length <= 220">{{ a.contenu }}</p>
+        <details *ngIf="a.contenu.length > 220"><summary>{{ a.contenu | slice:0:200 }}… lire la suite</summary><p class="pre">{{ a.contenu }}</p></details>
       </article>
     </div>
   </section>

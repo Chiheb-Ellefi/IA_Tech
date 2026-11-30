@@ -23,6 +23,16 @@
         <option value="">Tous</option>
         <option *ngFor="let s of statutsDisponibles" [value]="s">{{ statuts[s] }}</option>
       </select></div>
+    <div *ngIf="isDoctorant"><label class="form-label">Axe de recherche</label>
+      <select class="form-select" aria-label="Axe de recherche" [(ngModel)]="filtreAxe">
+        <option value="">Tous</option>
+        <option *ngFor="let a of axes" [value]="'' + a.id">{{ a.nom }}</option>
+      </select></div>
+    <div *ngIf="!isDoctorant"><label class="form-label">Promotion</label>
+      <select class="form-select" aria-label="Promotion" [(ngModel)]="filtrePromotion">
+        <option value="">Toutes</option>
+        <option *ngFor="let p of promotions" [value]="p">{{ p }}</option>
+      </select></div>
     <div><label class="form-label">Année d'inscription</label>
       <select class="form-select" [(ngModel)]="filtreAnnee">
         <option value="">Toutes</option>

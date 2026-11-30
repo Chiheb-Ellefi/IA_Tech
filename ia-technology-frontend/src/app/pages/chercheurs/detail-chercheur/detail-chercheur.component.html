@@ -63,7 +63,8 @@
           </div>
         </li>
       </ul>
-      <p class="empty-note" *ngIf="!filtered.length">Aucune publication à afficher.</p>
+      <p class="empty-note" *ngIf="!filtered.length && !pubsError">Aucune publication à afficher.</p>
+      <p class="empty-note" role="alert" *ngIf="pubsError">Impossible de charger les publications. Rechargez la page.</p>
     </section>
 
     <section *ngIf="tab === 'encadrements'">
@@ -79,7 +80,8 @@
           <li *ngFor="let e of masteriens"><div class="main"><span class="title">{{ e.prenom }} {{ e.nom }}</span><div class="muted">{{ e.sujetMemoire }}<span *ngIf="e.promotion"> · {{ e.promotion }}</span></div></div><div class="side">{{ statuts[e.statut] || e.statut }}</div></li>
         </ul>
       </ng-container>
-      <p class="empty-note" *ngIf="!doctorants.length && !masteriens.length">Aucun encadrement enregistré.</p>
+      <p class="empty-note" *ngIf="!doctorants.length && !masteriens.length && !teamError">Aucun encadrement enregistré.</p>
+      <p class="empty-note" role="alert" *ngIf="teamError">Impossible de charger une partie des encadrements. Rechargez la page.</p>
     </section>
 
     <section *ngIf="tab === 'profil'">

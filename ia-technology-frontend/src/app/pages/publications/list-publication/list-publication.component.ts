@@ -36,6 +36,11 @@ export class ListPublicationComponent implements OnInit {
   page = 1;
   isLoading = true;
   failed = false;
+  /** Résultats de la recherche par le sens : identifiants classés par proximité, ou null en mode normal. */
+  iaIds: number[] | null = null;
+  iaQuery = '';
+  iaLoading = false;
+  iaError = '';
   toDelete: Publication | null = null;
 
   constructor(private publicationService: PublicationService, private domaineService: DomaineService,
@@ -43,10 +48,15 @@ export class ListPublicationComponent implements OnInit {
               private route: ActivatedRoute, private router: Router) {}
 
   ngOnInit(): void {
-    const params = this.route.snapshot.queryParamMap;
-    for (const key of Object.keys(this.f) as (keyof typeof this.f)[]) {
-      this.f[key] = params.get(key) ?? this.f[key];
-    }
+    // L'URL fait foi : un clic sur « Publications » dans le menu efface aussi les filtres.
+    this.route.queryParamMap.subscribe(params => {
+      const f = { q: '', type: '', annee: '', axe: '', auteur: '', tri: 'recent' };
+      for (const key of Object.keys(f) as (keyof typeof f)[]) {
+        f[key] = params.get(key) ?? f[key];
+      }
+      this.f = f;
+      if (!this.isLoading) this.apply(false);
+    });
     this.domaineService.getAll().subscribe(d => this.domaines = d);
     this.publicationService.getAll().subscribe({
       next: data => {
@@ -64,13 +74,16 @@ export class ListPublicationComponent implements OnInit {
 
   apply(updateUrl = true): void {
     const { q, type, annee, axe, auteur, tri } = this.f;
+    if (this.iaIds && q !== this.iaQuery) this.iaIds = null;
+    const ia = this.iaIds;
     this.filtered = this.publications.filter(p =>
-      (!q || matches(q, p.titre, authorsOf(p), p.motsCles, p.venue)) &&
+      (ia ? ia.includes(p.id!) : !q || matches(q, p.titre, authorsOf(p), p.motsCles, p.venue)) &&
       (!type || p.type === type) &&
       (!annee || String(yearOf(p)) === annee) &&
       (!axe || String(p.domaine?.id) === axe) &&
       (!auteur || !!p.chercheurs?.some(c => String(c.id) === auteur)));
-    this.filtered.sort((a, b) => tri === 'titre' ? a.titre.localeCompare(b.titre)
+    // En mode IA, l'ordre par défaut est celui de la proximité de sens.
+    this.filtered.sort((a, b) => ia && tri === 'recent' ? ia.indexOf(a.id!) - ia.indexOf(b.id!) : tri === 'titre' ? a.titre.localeCompare(b.titre)
       : tri === 'ancien' ? yearOf(a) - yearOf(b) : yearOf(b) - yearOf(a));
     this.page = 1;
     if (updateUrl) {
@@ -79,7 +92,34 @@ export class ListPublicationComponent implements OnInit {
     }
   }
 
+  searchByMeaning(): void {
+    const q = this.f.q.trim();
+    if (!q || this.iaLoading) return;
+    this.iaLoading = true;
+    this.iaError = '';
+    this.ai.searchSemantic(q).subscribe({
+      next: data => {
+        this.iaLoading = false;
+        if (this.f.q.trim() !== q) return;   // la saisie a changé entre-temps
+        this.iaIds = (data.results ?? []).map(r => Number(r.publicationId));
+        this.iaQuery = this.f.q;
+        this.apply(false);
+      },
+      error: () => {
+        this.iaLoading = false;
+        this.iaError = 'La recherche IA ne répond pas (service ai-service arrêté ou en cours de démarrage).';
+      }
+    });
+  }
+
+  exitIa(): void {
+    this.iaIds = null;
+    this.apply(false);
+  }
+
   reset(): void {
+    this.iaIds = null;
+    this.iaError = '';
     this.f = { q: '', type: '', annee: '', axe: '', auteur: '', tri: 'recent' };
     this.apply();
   }

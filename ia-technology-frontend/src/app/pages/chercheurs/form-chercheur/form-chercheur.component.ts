@@ -10,10 +10,12 @@ import { Domaine } from '../../../models/domaine.model';
 import { Etablissement } from '../../../models/etablissement.model';
 import { CATEGORIES_MEMBRE, GRADES, corpsOf } from '../../../models/referentiels';
 
+import { RichEditorComponent } from '../../../components/shared/rich-editor/rich-editor.component';
+
 @Component({
   selector: 'app-form-chercheur',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, RichEditorComponent],
   templateUrl: './form-chercheur.component.html',
   styleUrls: ['./form-chercheur.component.scss']
 })

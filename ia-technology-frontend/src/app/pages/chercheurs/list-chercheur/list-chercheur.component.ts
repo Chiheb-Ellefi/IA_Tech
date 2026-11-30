@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { GRADES } from '../../../models/referentiels';
 import { matches } from '../../../shared/public.util';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
@@ -42,12 +42,21 @@ export class ListChercheurComponent implements OnInit, OnDestroy {
     private domaineService: DomaineService,
     public authService: AuthService,
     private toast: ToastService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private router: Router
   ) {}
+
+  /** routerLink sur un <div> ne réagit qu'au clic : la touche Entrée est gérée ici. */
+  open(id: number | undefined, event: Event): void {
+    if (event.target === event.currentTarget) this.router.navigate(['/chercheurs', id]);
+  }
 
   ngOnInit(): void {
     // Lien « chercheurs de cet axe » depuis la page Axes
-    this.domaineFilterControl.setValue(this.route.snapshot.queryParamMap.get('domaine') ?? '');
+    this.sub.add(this.route.queryParamMap.subscribe(p => {
+      this.domaineFilterControl.setValue(p.get('domaine') ?? '', { emitEvent: false });
+      this.applyFilters();
+    }));
     this.loadData();
     this.sub.add(this.gradeControl.valueChanges.subscribe(() => this.applyFilters()));
     this.sub.add(this.statutControl.valueChanges.subscribe(() => this.applyFilters()));

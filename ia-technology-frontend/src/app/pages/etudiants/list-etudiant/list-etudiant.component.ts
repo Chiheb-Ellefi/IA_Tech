@@ -27,6 +27,8 @@ export class ListEtudiantComponent implements OnInit {
   filtreStatut = '';
   filtreEncadrant = '';
   filtreAnnee = '';
+  filtreAxe = '';
+  filtrePromotion = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -63,6 +65,16 @@ export class ListEtudiantComponent implements OnInit {
     return [...map.values()].sort((a, b) => a.nom.localeCompare(b.nom));
   }
 
+  get axes(): { id: number; nom: string }[] {
+    const map = new Map<number, string>();
+    this.items.forEach(i => { if (i.axe?.id) map.set(i.axe.id, i.axe.nom); });
+    return [...map].map(([id, nom]) => ({ id, nom }));
+  }
+
+  get promotions(): string[] {
+    return [...new Set(this.items.map(i => i.promotion).filter((p): p is string => !!p))].sort().reverse();
+  }
+
   get annees(): number[] {
     return [...new Set(this.items.map(i => i.anneePremiereInscription).filter((a): a is number => !!a))].sort((a, b) => b - a);
   }
@@ -73,7 +85,9 @@ export class ListEtudiantComponent implements OnInit {
       (!q || `${e.nom} ${e.prenom} ${this.sujet(e)}`.toLowerCase().includes(q)) &&
       (!this.filtreStatut || e.statut === this.filtreStatut) &&
       (!this.filtreEncadrant || this.encadrants(e).some(c => String(c.id) === this.filtreEncadrant)) &&
-      (!this.filtreAnnee || String(e.anneePremiereInscription) === this.filtreAnnee));
+      (!this.filtreAnnee || String(e.anneePremiereInscription) === this.filtreAnnee) &&
+      (!this.filtreAxe || String(e.axe?.id) === this.filtreAxe) &&
+      (!this.filtrePromotion || e.promotion === this.filtrePromotion));
   }
 
   badge(e: Etudiant): string {

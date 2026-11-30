@@ -51,7 +51,7 @@
   <p aria-live="polite" *ngIf="!isLoading"><strong>{{ filteredChercheurs.length }} chercheur(s)</strong></p>
 
   <div class="chercheur-grid" *ngIf="!isLoading">
-    <div class="chercheur-card" *ngFor="let chercheur of filteredChercheurs" [routerLink]="['/chercheurs', chercheur.id]" tabindex="0" role="link">
+    <div class="chercheur-card" *ngFor="let chercheur of filteredChercheurs" [routerLink]="['/chercheurs', chercheur.id]" tabindex="0" role="link" (keydown.enter)="open(chercheur.id, $event)">
       <div class="chercheur-card-content">
         <div class="chercheur-avatar">
           <img *ngIf="chercheur.photo; else fallbackAvatar" [src]="chercheur.photo" [alt]="chercheur.prenom + ' ' + chercheur.nom" />

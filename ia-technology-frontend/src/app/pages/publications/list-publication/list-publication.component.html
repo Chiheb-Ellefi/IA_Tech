@@ -9,8 +9,16 @@
 
   <div class="filters">
     <label class="wide">Titre, auteur, mot-clé
-      <input class="input-modern" type="search" [(ngModel)]="f.q" (ngModelChange)="apply()" placeholder="Ex. : vision, Bahroun…">
+      <input class="input-modern" type="search" [(ngModel)]="f.q" (ngModelChange)="apply()" (keydown.enter)="searchByMeaning()" placeholder="Ex. : vision, Bahroun…">
     </label>
+    <div class="wide ia">
+      <button type="button" class="btn-primary-modern" (click)="searchByMeaning()" [disabled]="!f.q.trim() || iaLoading">
+        {{ iaLoading ? 'Recherche…' : 'Recherche par le sens (IA)' }}
+      </button>
+      <span class="muted" *ngIf="!iaIds">La saisie filtre les mots exacts ; le bouton cherche les sujets proches.</span>
+      <span *ngIf="iaIds" role="status">Résultats IA (5 au maximum). <button type="button" class="link" (click)="exitIa()">Revenir aux mots exacts</button></span>
+      <span *ngIf="iaError" role="alert">{{ iaError }}</span>
+    </div>
     <label>Type
       <select class="form-select" [(ngModel)]="f.type" (ngModelChange)="apply()">
         <option value="">Tous</option>

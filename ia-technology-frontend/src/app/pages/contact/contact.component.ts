@@ -7,7 +7,9 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 export const CONTACT = {
   email: '',
   telephone: '',
-  adresse: 'Institut Supérieur d\'Informatique, 2 rue Abou Raïhan El Bayrouni, 2080 Ariana, Tunisie'
+  adresse: 'Institut Supérieur d\'Informatique, 2 rue Abou Raïhan El Bayrouni, 2080 Ariana, Tunisie',
+  /** Ex. : { nom: 'Facebook', url: 'https://…' } — pages officielles du laboratoire uniquement. */
+  reseaux: [] as { nom: string; url: string }[]
 };
 
 /** Page de contact (cahier des charges §3.9). Le message est préparé dans la messagerie du visiteur. */
@@ -32,6 +34,7 @@ export const CONTACT = {
       <p>{{ contact.adresse }}</p>
       <p *ngIf="contact.telephone">Téléphone : {{ contact.telephone }}</p>
       <p *ngIf="contact.email">E-mail : <a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p>
+      <p *ngIf="contact.reseaux.length"><a *ngFor="let r of contact.reseaux" [href]="r.url" target="_blank" rel="noopener" style="margin-right: 16px">{{ r.nom }}</a></p>
       <iframe [src]="map" title="Carte : Institut Supérieur d'Informatique, Ariana" loading="lazy" referrerpolicy="no-referrer"></iframe>
     </div>
   </div>
