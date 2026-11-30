@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray, FormControl } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -19,7 +20,9 @@ import { of } from 'rxjs';
   templateUrl: './form-publication.component.html',
   styleUrls: ['./form-publication.component.scss']
 })
-export class FormPublicationComponent implements OnInit {
+export class FormPublicationComponent implements OnInit, OnDestroy {
+  apercu: SafeResourceUrl | null = null;
+  private objectUrl = '';
   pubForm: FormGroup;
   isEditMode = false;
   pubId?: number;
@@ -41,7 +44,8 @@ export class FormPublicationComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private toast: ToastService,
-    private aiService: AiService
+    private aiService: AiService,
+    private sanitizer: DomSanitizer
   ) {
     this.pubForm = this.fb.group({
       titre: ['', Validators.required],
@@ -93,6 +97,7 @@ export class FormPublicationComponent implements OnInit {
     const file = event.target.files[0];
     if (file) {
       this.selectedFile = file;
+      this.showPdf(URL.createObjectURL(file));
       this.pubForm.patchValue({
         fichierUrl: file.name
       });
@@ -145,6 +150,7 @@ export class FormPublicationComponent implements OnInit {
           auteursTexte: pub.auteursTexte,
           domaine: { id: pub.domaine?.id }
         });
+        if (pub.fichierUrl) this.showPdf(pub.fichierUrl);
         
         if (pub.chercheurs) {
           pub.chercheurs.forEach(c => {
@@ -268,5 +274,16 @@ export class FormPublicationComponent implements OnInit {
       ? this.aiService.indexPublication(pub.id, pub.titre, pub.resume || '', pub.motsCles ? pub.motsCles.split(', ') : [])
       : this.aiService.removeFromIndex(pub.id);
     request$.subscribe({ error: () => {} });
+  }
+
+  /** Seules les adresses blob: (fichier choisi) et http(s) sont affichées : jamais javascript: ou data:. */
+  private showPdf(url: string): void {
+    if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
+    this.objectUrl = url.startsWith('blob:') ? url : '';
+    this.apercu = /^(blob:|https?:\/\/)/i.test(url) ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : null;
+  }
+
+  ngOnDestroy(): void {
+    if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
   }
 }

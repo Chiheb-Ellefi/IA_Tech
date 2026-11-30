@@ -276,6 +276,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/documents/admin-moteur.component').then(m => m.AdminMoteurComponent)
       },
       {
+        path: 'journal',
+        loadComponent: () => import('./pages/admin/journal/journal.component').then(m => m.JournalComponent)
+      },
+      {
         path: 'users',
         loadComponent: () => import('./pages/admin/manage-users/manage-users.component').then(m => m.ManageUsersComponent)
       }

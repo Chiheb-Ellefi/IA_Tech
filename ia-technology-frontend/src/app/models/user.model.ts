@@ -4,7 +4,7 @@ export interface User {
   email: string;
   nom: string;
   prenom: string;
-  enabled?: boolean;
-  roles?: any[];
-  role?: string;
+  role?: 'UTILISATEUR' | 'MODERATEUR' | 'ADMIN' | string;
+  actif?: boolean;
+  avatar?: string;
 }

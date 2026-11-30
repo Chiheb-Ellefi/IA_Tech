@@ -46,6 +46,11 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private Role role;
 
+    /** Compte désactivé : connexion refusée et jetons existants ignorés. Les comptes existants restent actifs. */
+    @Column(columnDefinition = "boolean default true")
+    @Builder.Default
+    private Boolean actif = true;
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
@@ -68,6 +73,6 @@ public class User implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return !Boolean.FALSE.equals(actif);
     }
 }

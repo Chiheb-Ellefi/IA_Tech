@@ -70,13 +70,20 @@
         </div>
         <div class="form-group-field">
           <label class="form-label">Classement de la venue</label>
-          <input aria-label="Classement de la venue" type="text" class="form-control" formControlName="classement" placeholder="Q1, Q2… ou CORE A*, A, B, C">
+          <input aria-label="Classement de la venue" type="text" class="form-control" formControlName="classement" list="classements" placeholder="Choisir dans la liste ou saisir">
+          <datalist id="classements">
+            <option value="Q1">Scimago Q1</option><option value="Q2">Scimago Q2</option>
+            <option value="Q3">Scimago Q3</option><option value="Q4">Scimago Q4</option>
+            <option value="A*">CORE A*</option><option value="A">CORE A</option>
+            <option value="B">CORE B</option><option value="C">CORE C</option>
+          </datalist>
         </div>
       </div>
       <div class="form-row-2">
         <div class="form-group-field">
           <label class="form-label">Source du classement</label>
-          <input aria-label="Source du classement" type="text" class="form-control" formControlName="sourceClassement" placeholder="Scimago, CORE, JCR…">
+          <input aria-label="Source du classement" type="text" class="form-control" formControlName="sourceClassement" list="sources-classement" placeholder="Scimago, CORE, JCR…">
+          <datalist id="sources-classement"><option value="Scimago"></option><option value="CORE"></option><option value="JCR"></option></datalist>
         </div>
         <div class="form-group-field">
           <label class="form-label">Éditeur</label>
@@ -131,6 +138,10 @@
             <i class="fas fa-info-circle"></i> Laissés vides, ils seront générés automatiquement par notre IA !
           </span>
         </div>
+      </div>
+      <div class="form-group-field" *ngIf="apercu">
+        <span class="form-label">Aperçu du PDF</span>
+        <iframe [src]="apercu" title="Aperçu du PDF de la publication" style="width:100%;height:480px;border:1px solid var(--color-border);border-radius:8px"></iframe>
       </div>
 
       <div class="form-section-label">Auteurs (Chercheurs) <span class="required">*</span></div>

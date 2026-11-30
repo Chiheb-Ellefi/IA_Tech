@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final AuditLogService auditLogService;
 
     @Transactional(readOnly = true)
     public List<UserDTO> getAllUsers() {
@@ -57,6 +58,14 @@ public class UserService {
         return mapToDTO(userRepository.save(user));
     }
 
+    public UserDTO setActive(Long id, boolean actif) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("User not found with id: " + id));
+        user.setActif(actif);
+        auditLogService.logAction(actif ? "ACTIVATION" : "DESACTIVATION", "User#" + id, AuditLogService.currentUser());
+        return mapToDTO(userRepository.save(user));
+    }
+
     public void deleteUser(Long id) {
         if (!userRepository.existsById(id)) {
             throw new EntityNotFoundException("User not found with id: " + id);
@@ -73,6 +82,7 @@ public class UserService {
                 .prenom(user.getPrenom())
                 .avatar(user.getAvatar())
                 .role(user.getRole())
+                .actif(user.isEnabled())
                 .build();
     }
 }

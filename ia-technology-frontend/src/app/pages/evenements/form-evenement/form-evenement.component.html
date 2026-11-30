@@ -42,9 +42,11 @@
       <div class="form-section-label">Galerie de photos ({{ photos.length }})</div>
       <div class="form-group-field">
         <input aria-label="Photos de l'événement" type="file" class="form-control" accept="image/*" multiple (change)="onPhotos($event)" [disabled]="isUploading">
-        <span class="form-hint"><i class="fas fa-spinner fa-spin" *ngIf="isUploading"></i> Plusieurs images à la fois. Utilisez les flèches pour changer l'ordre d'affichage.</span>
+        <span class="form-hint"><i class="fas fa-spinner fa-spin" *ngIf="isUploading"></i> Plusieurs images à la fois. Glissez-déposez les photos (ou utilisez les flèches) pour changer l'ordre.</span>
       </div>
-      <div class="gallery-edit" *ngFor="let p of photos; let i = index">
+      <div class="gallery-edit" *ngFor="let p of photos; let i = index" draggable="true" [class.drag-over]="dragOver === i"
+           (dragstart)="dragFrom = i" (dragover)="$event.preventDefault(); dragOver = i" (dragleave)="dragOver = -1"
+           (drop)="$event.preventDefault(); deposer(i)" (dragend)="dragFrom = dragOver = -1">
         <img [src]="p.url" alt="">
         <input class="form-control" [(ngModel)]="p.legende" [ngModelOptions]="{ standalone: true }" placeholder="Légende de la photo">
         <button type="button" class="btn-icon" title="Monter" (click)="monter(i)" [disabled]="i === 0"><i class="fas fa-arrow-up"></i></button>

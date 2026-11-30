@@ -29,6 +29,10 @@ export class UserService {
     return this.http.put<User>(`${BASE}/admin/users/${id}/role?role=${role}`, {});
   }
 
+  setActif(id: number, valeur: boolean): Observable<User> {
+    return this.http.put<User>(`${BASE}/admin/users/${id}/actif`, null, { params: { valeur } });
+  }
+
   deleteUser(id: number): Observable<void> {
     return this.http.delete<void>(`${BASE}/admin/users/${id}`);
   }

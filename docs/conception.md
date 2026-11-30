@@ -137,6 +137,7 @@ Généré à partir des entités JPA.
 | entityName | String | obligatoire |
 | username | String | obligatoire |
 | timestamp | LocalDateTime | obligatoire |
+| details | String | 500 car. max |
 
 ### Brevet (`brevets`)
 
@@ -483,6 +484,7 @@ Généré à partir des entités JPA.
 | prenom | String | 80 car. max |
 | avatar | String | 500 car. max |
 | role | Role | obligatoire |
+| actif | Boolean |  |
 
 ## 6. Dictionnaire de données — moteur de recherche (SQLite)
 

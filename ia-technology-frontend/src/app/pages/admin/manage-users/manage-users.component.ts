@@ -46,23 +46,22 @@ export class ManageUsersComponent implements OnInit {
     });
   }
 
-  changeRole(id: number | undefined, role: string): void {
-    if (!id) return;
-    const me = this.authService.getUser();
-    if (me && me.id === id) {
-      this.toast.showError('Vous ne pouvez pas modifier votre propre rôle');
-      return;
-    }
-    this.userService.updateUserRole(id, role).subscribe({
-      next: () => {
-        this.toast.showSuccess('Rôle mis à jour avec succès');
-        const user = this.users.find(u => u.id === id);
-        if (user) {
-          user.role = role.replace('ROLE_', '');
-          user.roles = [{ name: role }];
-        }
-      },
-      error: () => this.toast.showError('Erreur lors de la mise à jour du rôle')
+  isSelf(user: User): boolean { return user.username === this.currentUsername; }
+
+  changeRole(user: User, role: string): void {
+    const previous = user.role;
+    user.role = role;
+    this.userService.updateUserRole(user.id!, role).subscribe({
+      next: () => this.toast.showSuccess('Rôle mis à jour'),
+      error: err => { user.role = previous; this.toast.showError(err.error?.message || 'Erreur lors de la mise à jour du rôle'); }
+    });
+  }
+
+  toggleActif(user: User): void {
+    const valeur = user.actif === false;
+    this.userService.setActif(user.id!, valeur).subscribe({
+      next: () => { user.actif = valeur; this.toast.showSuccess(valeur ? 'Compte activé' : 'Compte désactivé'); },
+      error: err => this.toast.showError(err.error?.message || 'Changement impossible')
     });
   }
 
@@ -96,12 +95,5 @@ export class ManageUsersComponent implements OnInit {
         this.isDeleting = false;
       }
     });
-  }
-
-  hasRole(user: any, roleName: string): boolean {
-    if (user.role === roleName) return true;
-    if (user.role === roleName.replace('ROLE_', '')) return true;
-    if (!user.roles) return false;
-    return user.roles.some((r: any) => r.name === roleName);
   }
 }

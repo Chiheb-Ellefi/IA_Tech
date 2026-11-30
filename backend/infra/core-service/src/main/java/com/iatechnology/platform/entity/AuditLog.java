@@ -31,4 +31,8 @@ public class AuditLog {
 
     @Column(nullable = false)
     private LocalDateTime timestamp;
+
+    /** Précision facultative (ex. nouveau statut). */
+    @Column(length = 500)
+    private String details;
 }

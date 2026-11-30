@@ -86,6 +86,17 @@ export class FormEvenementComponent implements OnInit {
   descendre(i: number): void { if (i < this.photos.length - 1) [this.photos[i + 1], this.photos[i]] = [this.photos[i], this.photos[i + 1]]; }
   retirer(i: number): void { this.photos.splice(i, 1); }
 
+  dragFrom = -1;
+  dragOver = -1;
+
+  deposer(to: number): void {
+    const from = this.dragFrom;
+    this.dragFrom = this.dragOver = -1;
+    if (from < 0 || from === to) return;
+    const [photo] = this.photos.splice(from, 1);
+    this.photos.splice(to, 0, photo);
+  }
+
   onProgramme(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (!input.files || !input.files.length) return;

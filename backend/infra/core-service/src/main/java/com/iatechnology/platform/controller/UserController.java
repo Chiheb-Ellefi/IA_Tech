@@ -43,13 +43,31 @@ public class UserController {
 
     @PutMapping("/admin/users/{id}/role")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<UserDTO> updateUserRole(@PathVariable("id") Long id, @RequestParam("role") String role) {
+    public ResponseEntity<UserDTO> updateUserRole(@PathVariable("id") Long id, @RequestParam("role") String role,
+                                                  Authentication auth) {
+        requireOther(id, auth);
         return ResponseEntity.ok(userService.updateUserRole(id, role));
+    }
+
+    @PutMapping("/admin/users/{id}/actif")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<UserDTO> setActive(@PathVariable("id") Long id, @RequestParam("valeur") boolean valeur,
+                                             Authentication auth) {
+        requireOther(id, auth);
+        return ResponseEntity.ok(userService.setActive(id, valeur));
+    }
+
+    /** Un administrateur ne peut ni se désactiver, ni changer son rôle, ni se supprimer : il resterait sans accès. */
+    private static void requireOther(Long id, Authentication auth) {
+        if (auth.getPrincipal() instanceof com.iatechnology.platform.entity.User me && id.equals(me.getId())) {
+            throw new IllegalArgumentException("Action impossible sur votre propre compte.");
+        }
     }
 
     @DeleteMapping("/admin/users/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> deleteUser(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> deleteUser(@PathVariable("id") Long id, Authentication auth) {
+        requireOther(id, auth);
         userService.deleteUser(id);
         return ResponseEntity.noContent().build();
     }

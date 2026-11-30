@@ -27,6 +27,7 @@ public class PublicationService {
     private final PublicationRepository publicationRepository;
     private final DomaineRepository domaineRepository;
     private final ChercheurRepository chercheurRepository;
+    private final AuditLogService auditLogService;
 
     // ─── READ ───────────────────────────────────────────────────────────────
 
@@ -54,6 +55,7 @@ public class PublicationService {
     public Publication changeStatus(Long id, StatutPublication statut) {
         Publication publication = getPublicationById(id);
         publication.setStatut(statut);
+        auditLogService.logAction("STATUT", "Publication#" + id, AuditLogService.currentUser(), statut.name());
         return publicationRepository.save(publication);
     }
 

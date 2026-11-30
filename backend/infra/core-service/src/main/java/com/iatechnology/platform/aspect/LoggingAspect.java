@@ -32,7 +32,7 @@ public class LoggingAspect {
 
     @AfterReturning(pointcut = "execution(* com.iatechnology.platform.service.*.create*(..)) || execution(* com.iatechnology.platform.service.*.save*(..))", returning = "result")
     public void logCreation(JoinPoint joinPoint, Object result) {
-        String entityName = joinPoint.getSignature().getDeclaringType().getSimpleName();
+        String entityName = target(joinPoint);
         String user = getCurrentUser();
         log.info("Action [CREATE] exécutée dans {} par User '{}' - Succès", entityName, user);
         auditLogService.logAction("CREATE", entityName, user);
@@ -40,7 +40,7 @@ public class LoggingAspect {
 
     @AfterReturning(pointcut = "execution(* com.iatechnology.platform.service.*.update*(..))", returning = "result")
     public void logUpdate(JoinPoint joinPoint, Object result) {
-        String entityName = joinPoint.getSignature().getDeclaringType().getSimpleName();
+        String entityName = target(joinPoint);
         String user = getCurrentUser();
         log.info("Action [UPDATE] exécutée dans {} par User '{}' - Succès", entityName, user);
         auditLogService.logAction("UPDATE", entityName, user);
@@ -48,9 +48,16 @@ public class LoggingAspect {
 
     @AfterReturning("execution(* com.iatechnology.platform.service.*.delete*(..))")
     public void logDeletion(JoinPoint joinPoint) {
-        String entityName = joinPoint.getSignature().getDeclaringType().getSimpleName();
+        String entityName = target(joinPoint);
         String user = getCurrentUser();
         log.info("Action [DELETE] exécutée dans {} par User '{}' - Succès", entityName, user);
         auditLogService.logAction("DELETE", entityName, user);
+    }
+
+    /** « Publication#12 » plutôt que « PublicationService » quand le premier argument est un identifiant. */
+    private static String target(JoinPoint joinPoint) {
+        String name = joinPoint.getSignature().getDeclaringType().getSimpleName().replaceFirst("Service$", "");
+        Object[] args = joinPoint.getArgs();
+        return args.length > 0 && args[0] instanceof Number id ? name + "#" + id : name;
     }
 }
