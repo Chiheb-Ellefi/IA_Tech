@@ -40,11 +40,10 @@ Modules les moins couverts : `core_client.py` (24 %, remplacé par un faux servi
 ## 3. core-service (Java)
 
 - `AttemptLimiter` et `SignedLink` : 4 cas compilés et exécutés hors Maven (Java 21, cible 17).
-- Suite Maven complète et couverture : **à compléter** avec le résultat de `mvn test`.
+- Suite Maven (`mvn test`, 1er décembre 2026) : 10 tests réussis, 0 échec. Couverture Java non mesurée.
 
 ## 4. À compléter avant la remise
 
-- Résultat de `mvn test`.
 - Recette sur l'application réelle (`python3 tools/verifier_site.py`).
 - Évaluation du moteur sur de vrais documents (`evaluation/evaluate.py --rapport`).
 - Mesures de temps de chargement.
