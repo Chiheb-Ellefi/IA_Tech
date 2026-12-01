@@ -5,10 +5,8 @@ import com.iatechnology.platform.repository.UserRepository;
 import com.iatechnology.platform.security.ResetToken;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import com.iatechnology.platform.service.MailService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,23 +25,20 @@ public class PasswordResetController {
     private final ResetToken tokens;
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
-    private final ObjectProvider<JavaMailSender> mailSender;
+    private final MailService mail;
     private final String frontendUrl;
-    private final String from;
     private final boolean logLink;
 
     public PasswordResetController(@Value("${app.jwt.secret}") String secret,
                                    UserRepository users, PasswordEncoder passwordEncoder,
-                                   ObjectProvider<JavaMailSender> mailSender,
+                                   MailService mail,
                                    @Value("${app.frontend-url:http://localhost:4200}") String frontendUrl,
-                                   @Value("${app.mail.from:}") String from,
                                    @Value("${app.reset.log-link:false}") boolean logLink) {
         this.tokens = new ResetToken(secret);
         this.users = users;
         this.passwordEncoder = passwordEncoder;
-        this.mailSender = mailSender;
+        this.mail = mail;
         this.frontendUrl = frontendUrl;
-        this.from = from;
         this.logLink = logLink;
     }
 
@@ -79,22 +74,11 @@ public class PasswordResetController {
         if (logLink) {
             LOG.warn("Mode démonstration (app.reset.log-link) : {}", link);
         }
-        JavaMailSender sender = mailSender.getIfAvailable();
-        if (sender == null) {
-            LOG.warn("SMTP non configuré : e-mail de réinitialisation non envoyé.");
-            return;
-        }
-        SimpleMailMessage mail = new SimpleMailMessage();
-        if (!from.isBlank()) {
-            mail.setFrom(from);
-        }
-        mail.setTo(user.getEmail());
-        mail.setSubject("Réinitialisation de votre mot de passe LIMTIC");
-        mail.setText("Pour choisir un nouveau mot de passe (lien valable 30 minutes) :\n" + link
-                + "\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.");
-        CompletableFuture.runAsync(() -> sender.send(mail))
+        String text = "Pour choisir un nouveau mot de passe (lien valable 30 minutes) :\n" + link
+                + "\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.";
+        CompletableFuture.runAsync(() -> mail.send(user.getEmail(), "Réinitialisation de votre mot de passe", text, null))
                 .exceptionally(e -> {
-                    LOG.error("Échec de l'envoi de l'e-mail de réinitialisation", e);
+                    LOG.error("E-mail de réinitialisation non envoyé : {}", e.getMessage());
                     return null;
                 });
     }

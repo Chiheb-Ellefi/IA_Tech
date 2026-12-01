@@ -8,7 +8,8 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface PublicationRepository extends JpaRepository<Publication, Long> {
+public interface PublicationRepository extends JpaRepository<Publication, Long>,
+        org.springframework.data.jpa.repository.JpaSpecificationExecutor<Publication> {
 
     List<Publication> findByTitreContainingIgnoreCase(String titre);
 

@@ -74,6 +74,7 @@ classDiagram
   class MasterSoutenu
   class Masterien
   class ObtentionVegetale
+  class Parametres
   class PhotoEvenement
   class Projet
   class ProjetMisEnAvant
@@ -89,6 +90,7 @@ classDiagram
   Chercheur "*" -- "*" Domaine : domaines
   Etudiant <|-- Doctorant
   Doctorant "*" -- "*" Chercheur : directeurs
+  Domaine "*" -- "*" Chercheur : responsables
   Etudiant "*" --> "1" Etablissement : etablissement
   Etudiant "*" --> "1" Domaine : axe
   Habilitation "*" --> "1" Chercheur : titulaire
@@ -220,6 +222,7 @@ Généré à partir des entités JPA.
 | description | String | texte long |
 | dateCreation | LocalDate |  |
 | chercheurs | Set<Chercheur> | ManyToMany |
+| responsables | Set<Chercheur> | ManyToMany |
 | publications | Set<Publication> | OneToMany |
 
 ### Etablissement (`etablissements`)
@@ -333,6 +336,30 @@ Généré à partir des entités JPA.
 | annee | Integer |  |
 | reference | String | 200 car. max |
 
+### Parametres (`parametres_site`)
+
+| Attribut | Type | Contraintes |
+|---|---|---|
+| id | Long | clé primaire |
+| nomLabo | String | 150 car. max |
+| description | String | 500 car. max |
+| logoUrl | String | 500 car. max |
+| couleurPrincipale | String | 7 car. max |
+| seoTitre | String | 150 car. max |
+| seoDescription | String | 300 car. max |
+| seoMotsCles | String | 300 car. max |
+| contactEmail | String | 120 car. max |
+| contactTelephone | String | 40 car. max |
+| contactAdresse | String | 300 car. max |
+| reseaux | String | texte long |
+| smtpHost | String | 150 car. max |
+| smtpPort | Integer |  |
+| smtpUtilisateur | String | 150 car. max |
+| smtpMotDePasse | String | 500 car. max, chiffré |
+| smtpExpediteur | String | 150 car. max |
+| smtpStarttls | Boolean |  |
+| iaExterneActive | Boolean |  |
+
 ### PhotoEvenement (`photos_evenement`)
 
 | Attribut | Type | Contraintes |
@@ -361,6 +388,7 @@ Généré à partir des entités JPA.
 | titre | String | obligatoire, 200 car. max |
 | description | String | texte long |
 | lienPublication | Long |  |
+| domaineId | Long |  |
 | imageUrl | String | 500 car. max |
 | ordre | Integer | obligatoire |
 | dateAjout | LocalDateTime |  |
@@ -374,6 +402,7 @@ Généré à partir des entités JPA.
 | id | Long | clé primaire |
 | titre | String | obligatoire, 500 car. max |
 | resume | String | texte long |
+| resumeGenere | Boolean |  |
 | datePublication | LocalDate |  |
 | type | TypePublication | obligatoire, 30 car. max |
 | venue | String | 500 car. max |
@@ -385,6 +414,7 @@ Généré à partir des entités JPA.
 | editeur | String | 200 car. max |
 | auteursTexte | String | texte long |
 | doi | String | 200 car. max |
+| citations | Integer |  |
 | fichierUrl | String | 500 car. max |
 | motsCles | String | 500 car. max |
 | statut | StatutPublication |  |

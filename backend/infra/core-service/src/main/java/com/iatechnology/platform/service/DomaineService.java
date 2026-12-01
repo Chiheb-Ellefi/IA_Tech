@@ -16,6 +16,7 @@ import java.util.List;
 public class DomaineService {
 
     private final DomaineRepository domaineRepository;
+    private final com.iatechnology.platform.repository.ChercheurRepository chercheurRepository;
 
     // ─── READ ───────────────────────────────────────────────────────────────
 
@@ -65,6 +66,9 @@ public class DomaineService {
         domaine.setNom(dto.getNom());
         domaine.setDescription(dto.getDescription());
         domaine.setDateCreation(dto.getDateCreation());
+        if (dto.getResponsableIds() != null) {
+            domaine.setResponsables(new java.util.HashSet<>(chercheurRepository.findAllById(dto.getResponsableIds())));
+        }
         return domaine;
     }
 }

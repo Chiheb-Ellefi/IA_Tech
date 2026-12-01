@@ -8,6 +8,9 @@ import { ToastService } from '../../../services/toast.service';
 import { Etudiant, KindEtudiant } from '../../../models/etudiant.model';
 import { Chercheur } from '../../../models/chercheur.model';
 import { LABEL_STATUT_ETUDIANT } from '../../../models/referentiels';
+import { PublicationService } from '../../../services/publication.service';
+import { Publication } from '../../../models/publication.model';
+import { authorsOf, normalize, yearOf } from '../../../shared/public.util';
 
 /** Liste publique des doctorants ou des mastériens (selon data.kind de la route), avec filtres. */
 @Component({
@@ -21,6 +24,8 @@ export class ListEtudiantComponent implements OnInit {
   kind: KindEtudiant = 'doctorants';
   items: Etudiant[] = [];
   isLoading = true;
+  private publications: Publication[] = [];
+  readonly yearOf = yearOf;
   readonly statuts = LABEL_STATUT_ETUDIANT;
 
   recherche = '';
@@ -34,7 +39,8 @@ export class ListEtudiantComponent implements OnInit {
     private route: ActivatedRoute,
     private service: EtudiantService,
     private auth: AuthService,
-    private toast: ToastService
+    private toast: ToastService,
+    private publicationService: PublicationService
   ) {}
 
   get isAdmin(): boolean { return this.auth.isAdmin(); }
@@ -46,6 +52,9 @@ export class ListEtudiantComponent implements OnInit {
   ngOnInit(): void {
     this.kind = this.route.snapshot.data['kind'] as KindEtudiant;
     this.load();
+    if (this.isDoctorant) {
+      this.publicationService.getAll().subscribe({ next: p => this.publications = p, error: () => {} });
+    }
   }
 
   load(): void {
@@ -53,6 +62,18 @@ export class ListEtudiantComponent implements OnInit {
     this.service.list(this.kind).subscribe({
       next: l => { this.items = l; this.isLoading = false; },
       error: () => { this.isLoading = false; }
+    });
+  }
+
+  /**
+   * Publications d'un doctorant (§3.4) : les doctorants n'ont pas de fiche auteur,
+   * on cherche donc « Prénom Nom » ou « Nom Prénom » dans la liste d'auteurs saisie.
+   */
+  publicationsDe(e: Etudiant): Publication[] {
+    const names = [`${e.prenom} ${e.nom}`, `${e.nom} ${e.prenom}`].map(normalize);
+    return this.publications.filter(p => {
+      const authors = normalize(authorsOf(p));
+      return names.some(n => authors.includes(n));
     });
   }
 

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SiteSettingsService } from './services/site-settings.service';
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { ToastContainerComponent } from './components/shared/toast-container/toast-container.component';
@@ -22,4 +23,6 @@ import { ToastContainerComponent } from './components/shared/toast-container/toa
     .main-content { min-height: calc(100vh - 72px); padding: 0 0 48px; margin: 0; }
   `]
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor(settings: SiteSettingsService) { settings.load(); }
+}

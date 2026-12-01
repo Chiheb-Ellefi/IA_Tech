@@ -1,5 +1,6 @@
 import { ApplicationConfig } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
+import { SiteTitleStrategy } from './shared/site-title.strategy';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
@@ -15,6 +16,8 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
 
     // Animations Angular Material
-    provideAnimations()
+    provideAnimations(),
+
+    { provide: TitleStrategy, useClass: SiteTitleStrategy }
   ]
 };

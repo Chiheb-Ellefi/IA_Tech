@@ -28,6 +28,25 @@ public class PublicationController {
         return ResponseEntity.ok(publicationService.getAllPublications());
     }
 
+    @GetMapping("/public/publications/page")
+    public ResponseEntity<java.util.Map<String, Object>> page(
+            @RequestParam(name = "q", required = false) String q,
+            @RequestParam(name = "type", required = false) String type,
+            @RequestParam(name = "annee", required = false) Integer annee,
+            @RequestParam(name = "axe", required = false) Long axe,
+            @RequestParam(name = "auteur", required = false) Long auteur,
+            @RequestParam(name = "ids", required = false) List<Long> ids,
+            @RequestParam(name = "tri", defaultValue = "recent") String tri,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "taille", defaultValue = "10") int taille) {
+        return ResponseEntity.ok(publicationService.searchPage(q, type, annee, axe, auteur, ids, tri, page, taille));
+    }
+
+    @GetMapping("/public/publications/facettes")
+    public ResponseEntity<java.util.Map<String, Object>> facettes() {
+        return ResponseEntity.ok(publicationService.facets());
+    }
+
     @GetMapping("/public/publications/{id}")
     public ResponseEntity<Publication> getById(@PathVariable("id") Long id) {
         return ResponseEntity.ok(publicationService.getPublished(id));

@@ -63,6 +63,11 @@ echo "⏳ Search Service -> logs/search-service.log"
   cd backend/infra/search-service
   [ -d venv ] || python3 -m venv venv
   venv/bin/pip install -r requirements.txt > "$SCRIPT_DIR/logs/search-service-install.log" 2>&1
+  # RS-19/RS-20 : recherche sémantique et hybride si un modèle est choisi, par exemple
+  #   export SEMANTIC_MODEL=intfloat/multilingual-e5-small   (téléchargé au premier démarrage, ~470 Mo)
+  if [ -n "${SEMANTIC_MODEL:-}" ]; then
+    venv/bin/pip install sentence-transformers numpy >> "$SCRIPT_DIR/logs/search-service-install.log" 2>&1
+  fi
   # RS-01 : antivirus au dépôt dès que ClamAV est installé (ANTIVIRUS_CMD reste prioritaire).
   if [ -z "${ANTIVIRUS_CMD:-}" ] && command -v clamscan > /dev/null; then
     export ANTIVIRUS_CMD="clamscan --no-summary"

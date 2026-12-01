@@ -56,3 +56,19 @@ Ne jamais l'activer en production : toute personne lisant le journal pourrait pr
 
 Publications : brouillon → soumis → publié. Seules les publications publiées sont visibles du public,
 comptées dans les statistiques et reprises dans le rapport d'activité.
+
+## Rôles, paramètres et e-mails (lot 5)
+
+- **Rôles** : Utilisateur < Chercheur ; Utilisateur < Modérateur < Administrateur < Super-administrateur.
+  Le compte `admin` initial devient super-administrateur au démarrage s'il n'en existe aucun.
+  Seul le super-administrateur gère les comptes et les paramètres du site.
+- **Chercheur** : donner le rôle « Chercheur » à un compte dont l'e-mail est celui d'une fiche chercheur.
+  Menu du compte > « Mon espace chercheur » : modifier sa fiche, proposer ses publications (validées par un administrateur).
+- **Paramètres du site** (Administration > Paramètres du site) : nom, logo, couleur, SEO, coordonnées, réseaux sociaux,
+  serveur SMTP (mot de passe chiffré en base) avec bouton « Envoyer un e-mail de test ».
+- **Contact** : message envoyé par le serveur à l'e-mail du laboratoire, avec un calcul anti-robot et un débit limité.
+- **Relances du rapport (RA-17)** : chaque jour à 8 h, e-mail aux chercheurs actifs 14, 7 et 1 jours avant l'échéance
+  d'une campagne « Saisie ouverte ». Bouton de vérification immédiate dans le journal d'audit.
+- **Recherche sémantique** : `export SEMANTIC_MODEL=intfloat/multilingual-e5-small` avant `./start.sh`,
+  puis relancer le traitement des documents déjà publiés.
+- **Traductions** : chaînes dans `ia-technology-frontend/src/app/i18n/` (`fr.ts`, `en.ts`), pipe `| t`.

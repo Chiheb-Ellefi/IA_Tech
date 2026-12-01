@@ -19,6 +19,7 @@ import java.util.Map;
 public class AuditController {
 
     private final AuditLogRepository repository;
+    private final com.iatechnology.platform.service.RappelService rappelService;
 
     @GetMapping
     public Map<String, Object> list(@RequestParam(name = "page", defaultValue = "0") int page,
@@ -26,5 +27,11 @@ public class AuditController {
         Page<AuditLog> result = repository.findAll(PageRequest.of(Math.max(0, page), Math.min(Math.max(1, taille), 200),
                 Sort.by(Sort.Direction.DESC, "id")));
         return Map.of("contenu", result.getContent(), "total", result.getTotalElements());
+    }
+
+    /** Lance tout de suite la vérification quotidienne des relances RA-17 (démonstration, contrôle). */
+    @PostMapping("/rappels")
+    public Map<String, Object> rappels() {
+        return Map.of("envoyes", rappelService.executer(java.time.LocalDate.now()));
     }
 }

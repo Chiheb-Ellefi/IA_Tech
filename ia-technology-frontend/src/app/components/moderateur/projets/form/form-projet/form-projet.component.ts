@@ -1,3 +1,4 @@
+import { DomaineService } from '../../../../../services/domaine.service';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -14,6 +15,7 @@ import { environment } from '../../../../../../environments/environment';
   styleUrls: ['./form-projet.component.scss']
 })
 export class FormProjetComponent implements OnInit {
+  domaines: { id?: number; nom: string }[] = [];
 
   projetForm: FormGroup;
   id: number | null = null;
@@ -21,6 +23,7 @@ export class FormProjetComponent implements OnInit {
   isUploading = false;
   
   constructor(
+    private domaineService: DomaineService,
     private fb: FormBuilder,
     private projetService: ProjetMisEnAvantService,
     private router: Router,
@@ -32,12 +35,14 @@ export class FormProjetComponent implements OnInit {
       description: [''],
       imageUrl: [''],
       lienPublication: [null],
+      domaineId: [null],
       ordre: [0, [Validators.required, Validators.min(0)]],
       actif: [true]
     });
   }
 
   ngOnInit(): void {
+    this.domaineService.getAll().subscribe(d => this.domaines = d);
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       this.id = +idParam;
@@ -52,6 +57,7 @@ export class FormProjetComponent implements OnInit {
               description: p.description,
               imageUrl: p.imageUrl,
               lienPublication: p.lienPublication,
+              domaineId: p.domaineId ?? null,
               ordre: p.ordre,
               actif: p.actif
             });
@@ -68,10 +74,7 @@ export class FormProjetComponent implements OnInit {
       const formData = new FormData();
       formData.append('file', file);
       
-      const token = localStorage.getItem('token');
-      const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
-
-      this.http.post<{fileDownloadUri: string}>(`${environment.apiUrl}/files/upload`, formData, { headers }).subscribe({
+      this.http.post<{fileDownloadUri: string}>(`${environment.apiUrl}/files/upload`, formData).subscribe({
         next: (response) => {
           this.projetForm.patchValue({ imageUrl: response.fileDownloadUri });
           this.isUploading = false;

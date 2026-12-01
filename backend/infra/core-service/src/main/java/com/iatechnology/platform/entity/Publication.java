@@ -32,6 +32,10 @@ public class Publication {
     @Column(columnDefinition = "TEXT")
     private String resume;
 
+    /** Résumé rédigé par une IA puis relu (§30.3) : affiché avec l'étiquette « Résumé automatique (génératif) ». */
+    @Column(name = "resume_genere")
+    private Boolean resumeGenere;
+
     @Column(name = "date_publication")
     private LocalDate datePublication;
 
@@ -72,6 +76,9 @@ public class Publication {
 
     @Column(length = 200)
     private String doi;
+
+    /** Nombre de citations, saisi manuellement (§3.3.2). */
+    private Integer citations;
 
     @Column(name = "fichier_url", length = 500)
     private String fichierUrl;

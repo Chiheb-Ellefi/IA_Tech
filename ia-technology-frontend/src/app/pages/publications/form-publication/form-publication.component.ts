@@ -1,3 +1,5 @@
+import { SiteSettingsService } from '../../../services/site-settings.service';
+import { AuthService } from '../../../services/auth.service';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
@@ -34,6 +36,11 @@ export class FormPublicationComponent implements OnInit, OnDestroy {
   isLoading = false;
   isSaving = false;
   isGeneratingResume = false;
+  /** §30.3 : un résumé généré doit être relu avant l'enregistrement. */
+  resumeRelu = true;
+
+  get iaExterne(): boolean { return !!this.settings.current.iaExterneActive; }
+  get canGenerate(): boolean { return !!this.selectedFile && this.iaExterne && this.pubForm.value.statut === 'PUBLIE'; }
   errorMessage = '';
 
   constructor(
@@ -45,16 +52,20 @@ export class FormPublicationComponent implements OnInit, OnDestroy {
     private router: Router,
     private toast: ToastService,
     private aiService: AiService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private settings: SiteSettingsService,
+    private auth: AuthService
   ) {
     this.pubForm = this.fb.group({
       titre: ['', Validators.required],
       // Facultatifs : les publications importées du rapport d'activité n'ont ni résumé ni axe
       resume: [''],
+      resumeGenere: [false],
       datePublication: ['', Validators.required],
       type: ['ARTICLE', Validators.required],
       statut: ['BROUILLON'],
       doi: [''],
+      citations: [null, Validators.min(0)],
       fichierUrl: [''],
       motsCles: [''],
       // ─── cahier des charges §3.7 / F7 ───
@@ -134,10 +145,12 @@ export class FormPublicationComponent implements OnInit, OnDestroy {
         this.pubForm.patchValue({
           titre: pub.titre,
           resume: pub.resume,
+          resumeGenere: !!pub.resumeGenere,
           datePublication: dateStr,
           type: pub.type,
           statut: pub.statut || 'PUBLIE',
           doi: pub.doi,
+          citations: pub.citations ?? null,
           fichierUrl: pub.fichierUrl,
           motsCles: pub.motsCles,
           venue: pub.venue,
@@ -170,11 +183,12 @@ export class FormPublicationComponent implements OnInit, OnDestroy {
   generateResume(): void {
     if (!this.selectedFile) return;
     this.isGeneratingResume = true;
-    this.aiService.summarizePublicationPdf(this.selectedFile).subscribe({
+    this.aiService.summarizePublicationPdf(this.selectedFile, this.auth.getToken()).subscribe({
       next: (res) => {
         if (res.resume) {
-          this.pubForm.patchValue({ resume: res.resume });
-          this.toast.showSuccess('Résumé généré avec succès par l\'IA !');
+          this.pubForm.patchValue({ resume: res.resume, resumeGenere: true });
+          this.resumeRelu = false;
+          this.toast.showSuccess('Résumé proposé par l\'IA : relisez-le avant d\'enregistrer.');
         }
         this.isGeneratingResume = false;
       },
@@ -186,7 +200,7 @@ export class FormPublicationComponent implements OnInit, OnDestroy {
   }
 
   onSubmit(): void {
-    if (this.pubForm.invalid) return;
+    if (this.pubForm.invalid || !this.resumeRelu) return;
 
     this.isSaving = true;
     this.errorMessage = '';

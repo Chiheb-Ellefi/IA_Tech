@@ -1,3 +1,6 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
+import { TranslationService } from '../../i18n/translation.service';
+import { SiteSettingsService } from '../../services/site-settings.service';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
@@ -8,7 +11,7 @@ import { JwtResponse } from '../../models/auth.model';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss']
 })
@@ -17,12 +20,14 @@ export class NavbarComponent {
   menuOpen = false;
   opened: 'labo' | 'admin' | 'user' | null = null;
 
-  constructor(private authService: AuthService, private router: Router) {
+  constructor(private authService: AuthService, private router: Router, public settings: SiteSettingsService, public i18n: TranslationService) {
     this.currentUser$ = this.authService.currentUser$;
   }
 
   get isAdmin(): boolean { return this.authService.isAdmin(); }
   get isModerator(): boolean { return this.authService.isModerator(); }
+  get isSuperAdmin(): boolean { return this.authService.isSuperAdmin(); }
+  get isChercheur(): boolean { return this.authService.isChercheur(); }
 
   getInitials(username: string): string {
     return username ? username.substring(0, 2).toUpperCase() : '?';

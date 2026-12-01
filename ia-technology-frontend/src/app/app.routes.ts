@@ -1,3 +1,6 @@
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from './services/auth.service';
 import { Routes } from '@angular/router';
 import { authGuard }      from './guards/auth.guard';
 import { adminGuard }     from './guards/admin.guard';
@@ -8,78 +11,83 @@ export const routes: Routes = [
 
   // ─── Public ─────────────────────────────────────────────────────────────
   {
-    path: 'home',
+    path: 'home', title: 'Accueil',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent)
   },
   {
-    path: 'login',
+    path: 'login', title: 'Connexion',
     loadComponent: () => import('./pages/auth/login/login.component').then(m => m.LoginComponent)
   },
   {
-    path: 'forgot-password',
+    path: 'forgot-password', title: 'Mot de passe oublié',
     loadComponent: () => import('./pages/auth/password/password.component').then(m => m.PasswordComponent)
   },
   {
-    path: 'reset-password',
+    path: 'reset-password', title: 'Nouveau mot de passe',
     loadComponent: () => import('./pages/auth/password/password.component').then(m => m.PasswordComponent)
   },
   {
-    path: 'register',
+    path: 'espace-chercheur', title: 'Mon espace chercheur',
+    canActivate: [() => inject(AuthService).isChercheur() || inject(Router).createUrlTree(['/login'])],
+    loadComponent: () => import('./pages/espace-chercheur/espace-chercheur.component').then(m => m.EspaceChercheurComponent)
+  },
+  {
+    path: 'register', title: 'Créer un compte',
     loadComponent: () => import('./pages/auth/register/register.component').then(m => m.RegisterComponent)
   },
   {
-    path: 'chercheurs',
+    path: 'chercheurs', title: 'Chercheurs',
     loadComponent: () => import('./pages/chercheurs/list-chercheur/list-chercheur.component').then(m => m.ListChercheurComponent)
   },
   {
-    path: 'chercheurs/:id',
+    path: 'chercheurs/:id', title: 'Chercheur',
     loadComponent: () => import('./pages/chercheurs/detail-chercheur/detail-chercheur.component').then(m => m.DetailChercheurComponent)
   },
   {
-    path: 'publications',
+    path: 'publications', title: 'Publications',
     loadComponent: () => import('./pages/publications/list-publication/list-publication.component').then(m => m.ListPublicationComponent)
   },
   {
-    path: 'publications/:id',
+    path: 'publications/:id', title: 'Publication',
     loadComponent: () => import('./pages/publications/detail-publication/detail-publication.component').then(m => m.DetailPublicationComponent)
   },
   {
-    path: 'domaines',
+    path: 'domaines', title: 'Axes de recherche',
     loadComponent: () => import('./pages/domaines/list-domaine/list-domaine.component').then(m => m.ListDomaineComponent)
   },
 
   {
-    path: 'doctorants', data: { kind: 'doctorants' },
+    path: 'doctorants', title: 'Doctorants', data: { kind: 'doctorants' },
     loadComponent: () => import('./pages/etudiants/list-etudiant/list-etudiant.component').then(m => m.ListEtudiantComponent)
   },
   {
-    path: 'masteriens', data: { kind: 'masteriens' },
+    path: 'masteriens', title: 'Mastères', data: { kind: 'masteriens' },
     loadComponent: () => import('./pages/etudiants/list-etudiant/list-etudiant.component').then(m => m.ListEtudiantComponent)
   },
   {
-    path: 'evenements',
+    path: 'evenements', title: 'Événements',
     loadComponent: () => import('./pages/evenements/list-evenement/list-evenement.component').then(m => m.ListEvenementComponent)
   },
   {
-    path: 'evenements/:id',
+    path: 'evenements/:id', title: 'Événement',
     loadComponent: () => import('./pages/evenements/detail-evenement/detail-evenement.component').then(m => m.DetailEvenementComponent)
   },
   {
-    path: 'directeur',
+    path: 'directeur', title: 'Mot du directeur',
     loadComponent: () => import('./pages/directeur/directeur.component').then(m => m.DirecteurComponent)
   },
 
   // ─── Moteur de recherche documentaire (Partie 3) ────────────────────────
   {
-    path: 'contact',
+    path: 'contact', title: 'Contact',
     loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent)
   },
   {
-    path: 'projets',
+    path: 'projets', title: 'Projets',
     loadComponent: () => import('./pages/projets/projets.component').then(m => m.ProjetsComponent)
   },
   {
-    path: 'recherche',
+    path: 'recherche', title: 'Recherche dans les documents',
     loadComponent: () => import('./pages/documents/recherche.component').then(m => m.RechercheComponent)
   },
   {
@@ -87,7 +95,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/documents/fiche-document.component').then(m => m.FicheDocumentComponent)
   },
   {
-    path: 'thematiques',
+    path: 'thematiques', title: 'Thématiques',
     loadComponent: () => import('./pages/documents/thematiques.component').then(m => m.ThematiquesComponent)
   },
 
@@ -276,11 +284,17 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/documents/admin-moteur.component').then(m => m.AdminMoteurComponent)
       },
       {
+        path: 'parametres', title: 'Paramètres du site',
+        canActivate: [() => inject(AuthService).isSuperAdmin() || inject(Router).createUrlTree(['/admin/dashboard'])],
+        loadComponent: () => import('./pages/admin/parametres/parametres.component').then(m => m.ParametresComponent)
+      },
+      {
         path: 'journal',
         loadComponent: () => import('./pages/admin/journal/journal.component').then(m => m.JournalComponent)
       },
       {
         path: 'users',
+        canActivate: [() => inject(AuthService).isSuperAdmin() || inject(Router).createUrlTree(['/admin/dashboard'])],
         loadComponent: () => import('./pages/admin/manage-users/manage-users.component').then(m => m.ManageUsersComponent)
       }
     ]

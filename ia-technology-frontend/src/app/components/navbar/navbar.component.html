@@ -1,7 +1,7 @@
 <header class="bar">
   <div class="inner">
     <a routerLink="/home" class="logo" (click)="close()">
-      <img src="assets/logos/limtic.png" alt="LIMTIC — accueil">
+      <img [src]="(settings.settings$ | async)?.logoUrl || 'assets/logos/limtic.png'" [alt]="settings.name + ' — accueil'">
     </a>
     <img class="isi" src="assets/logos/isi.png" alt="Institut Supérieur d'Informatique">
 
@@ -10,32 +10,33 @@
     </button>
 
     <nav class="menu" [class.open]="menuOpen" aria-label="Menu principal">
-      <a routerLink="/home" routerLinkActive="active" (click)="close()">Accueil</a>
+      <a routerLink="/home" routerLinkActive="active" (click)="close()">{{ 'nav.accueil' | t }}</a>
 
       <div class="group">
         <button type="button" (click)="toggle('labo', $event)" [attr.aria-expanded]="opened === 'labo'">
-          Laboratoire <i class="fas fa-chevron-down"></i>
+          {{ 'nav.laboratoire' | t }} <i class="fas fa-chevron-down"></i>
         </button>
         <div class="panel" *ngIf="opened === 'labo'">
-          <a routerLink="/directeur" (click)="close()">Mot du directeur</a>
-          <a routerLink="/chercheurs" (click)="close()">Chercheurs</a>
-          <a routerLink="/doctorants" (click)="close()">Doctorants</a>
-          <a routerLink="/masteriens" (click)="close()">Mastères</a>
-          <a routerLink="/domaines" (click)="close()">Axes de recherche</a>
+          <a routerLink="/directeur" (click)="close()">{{ 'nav.directeur' | t }}</a>
+          <a routerLink="/chercheurs" (click)="close()">{{ 'nav.chercheurs' | t }}</a>
+          <a routerLink="/doctorants" (click)="close()">{{ 'nav.doctorants' | t }}</a>
+          <a routerLink="/masteriens" (click)="close()">{{ 'nav.masteriens' | t }}</a>
+          <a routerLink="/domaines" (click)="close()">{{ 'nav.axes' | t }}</a>
         </div>
       </div>
 
-      <a routerLink="/publications" routerLinkActive="active" (click)="close()">Publications</a>
-      <a routerLink="/projets" routerLinkActive="active" (click)="close()">Projets</a>
-      <a routerLink="/evenements" routerLinkActive="active" (click)="close()">Événements</a>
-      <a routerLink="/contact" routerLinkActive="active" (click)="close()">Contact</a>
+      <a routerLink="/publications" routerLinkActive="active" (click)="close()">{{ 'nav.publications' | t }}</a>
+      <a routerLink="/projets" routerLinkActive="active" (click)="close()">{{ 'nav.projets' | t }}</a>
+      <a routerLink="/evenements" routerLinkActive="active" (click)="close()">{{ 'nav.evenements' | t }}</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="close()">{{ 'nav.contact' | t }}</a>
       <a routerLink="/recherche" routerLinkActive="active" class="search" (click)="close()">
-        <i class="fas fa-magnifying-glass"></i> Recherche
+        <i class="fas fa-magnifying-glass"></i> {{ 'nav.recherche' | t }}
       </a>
 
       <span class="spacer"></span>
+      <button type="button" class="lang" (click)="i18n.use(i18n.langue === 'fr' ? 'en' : 'fr')" [attr.lang]="i18n.langue === 'fr' ? 'en' : 'fr'">{{ 'nav.langue' | t }}</button>
 
-      <a *ngIf="!(currentUser$ | async)" routerLink="/login" class="cta" (click)="close()">Connexion</a>
+      <a *ngIf="!(currentUser$ | async)" routerLink="/login" class="cta" (click)="close()">{{ 'nav.connexion' | t }}</a>
 
       <ng-container *ngIf="currentUser$ | async as user">
         <div class="group" *ngIf="isAdmin">
@@ -46,7 +47,8 @@
             <a routerLink="/admin/dashboard" (click)="close()">Tableau de bord</a>
             <span class="title">Contenu du site</span>
             <a routerLink="/admin/membres" (click)="close()">Membres</a>
-            <a routerLink="/admin/users" (click)="close()">Comptes utilisateurs</a>
+            <a *ngIf="isSuperAdmin" routerLink="/admin/users" (click)="close()">Comptes utilisateurs</a>
+            <a *ngIf="isSuperAdmin" routerLink="/admin/parametres" (click)="close()">Paramètres du site</a>
             <a routerLink="/admin/journal" (click)="close()">Journal d'audit</a>
             <a routerLink="/admin/chercheurs/nouveau" (click)="close()">Ajouter un chercheur</a>
             <a routerLink="/admin/publications/nouveau" (click)="close()">Ajouter une publication</a>
@@ -67,6 +69,7 @@
           <div class="panel right" *ngIf="opened === 'user'">
             <span class="title">{{ user.username }}</span>
             <a routerLink="/profile" (click)="close()">Mon profil</a>
+            <a *ngIf="isChercheur" routerLink="/espace-chercheur" (click)="close()">Mon espace chercheur</a>
             <button type="button" (click)="logout()">Déconnexion</button>
           </div>
         </div>

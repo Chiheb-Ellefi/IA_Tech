@@ -27,8 +27,13 @@ export class ListPublicationComponent implements OnInit {
   readonly doiUrl = doiUrl;
   readonly pageSize = 10;
 
+  /** Mode gestion seulement : toutes les publications, filtrées dans le navigateur. */
   publications: Publication[] = [];
   filtered: Publication[] = [];
+  /** Mode public : page courante renvoyée par le serveur et nombre total de résultats. */
+  total = 0;
+  private qTimer?: ReturnType<typeof setTimeout>;
+  private requestId = 0;
   domaines: Domaine[] = [];
   years: number[] = [];
   authors: { id: number; nom: string }[] = [];
@@ -50,6 +55,7 @@ export class ListPublicationComponent implements OnInit {
               private route: ActivatedRoute, private router: Router) {}
 
   ngOnInit(): void {
+    this.gestion = this.router.url.startsWith('/admin') && this.auth.isAdmin();
     // L'URL fait foi : un clic sur « Publications » dans le menu efface aussi les filtres.
     this.route.queryParamMap.subscribe(params => {
       const f = { q: '', type: '', annee: '', axe: '', auteur: '', tri: 'recent' };
@@ -57,11 +63,22 @@ export class ListPublicationComponent implements OnInit {
         f[key] = params.get(key) ?? f[key];
       }
       this.f = f;
-      if (!this.isLoading) this.apply(false);
+      if (this.gestion) {
+        if (!this.isLoading) this.apply(false);
+      } else {
+        this.page = 1;
+        this.load();
+      }
     });
     this.domaineService.getAll().subscribe(d => this.domaines = d);
-    this.gestion = this.router.url.startsWith('/admin') && this.auth.isAdmin();
-    (this.gestion ? this.publicationService.adminList() : this.publicationService.getAll()).subscribe({
+    if (!this.gestion) {
+      this.publicationService.facettes().subscribe({
+        next: f => { this.years = f.annees; this.authors = f.auteurs; },
+        error: () => {}
+      });
+      return;   // la première page est chargée par l'abonnement aux paramètres d'URL
+    }
+    this.publicationService.adminList().subscribe({
       next: data => {
         this.publications = data;
         this.years = [...new Set(data.map(yearOf).filter(Boolean))].sort((a, b) => b - a);
@@ -75,9 +92,43 @@ export class ListPublicationComponent implements OnInit {
     });
   }
 
+  private serverFilters(page: number, taille: number): Record<string, string | number | number[]> {
+    const { q, type, annee, axe, auteur, tri } = this.f;
+    const ia = this.iaIds && q === this.iaQuery ? this.iaIds : null;
+    return { q: ia ? '' : q.trim(), type, annee, axe, auteur, tri, page: page - 1, taille, ...(ia ? { ids: ia.length ? ia : [0] } : {}) };
+  }
+
+  /** Mode public : une page de résultats demandée au serveur (§5.2.1). */
+  load(): void {
+    const id = ++this.requestId;
+    this.isLoading = true;
+    this.failed = false;
+    this.publicationService.page(this.serverFilters(this.page, this.pageSize)).subscribe({
+      next: r => {
+        if (id !== this.requestId) return;   // une réponse plus récente est attendue
+        const ia = this.iaIds && this.f.q === this.iaQuery ? this.iaIds : null;
+        this.filtered = ia && this.f.tri === 'recent' ? r.contenu.sort((a, b) => ia.indexOf(a.id!) - ia.indexOf(b.id!)) : r.contenu;
+        this.total = r.total;
+        this.isLoading = false;
+      },
+      error: () => { if (id === this.requestId) { this.isLoading = false; this.failed = true; } }
+    });
+  }
+
+  /** La saisie libre attend une courte pause avant d'interroger le serveur. */
+  qChanged(): void {
+    clearTimeout(this.qTimer);
+    this.qTimer = setTimeout(() => this.apply(), this.gestion ? 0 : 300);
+  }
+
   apply(updateUrl = true): void {
     const { q, type, annee, axe, auteur, tri } = this.f;
     if (this.iaIds && q !== this.iaQuery) this.iaIds = null;
+    if (!this.gestion) {
+      this.page = 1;
+      if (updateUrl) this.updateUrl(); else this.load();
+      return;
+    }
     const ia = this.iaIds;
     this.filtered = this.publications.filter(p =>
       (ia ? ia.includes(p.id!) : !q || matches(q, p.titre, authorsOf(p), p.motsCles, p.venue)) &&
@@ -89,10 +140,12 @@ export class ListPublicationComponent implements OnInit {
     this.filtered.sort((a, b) => ia && tri === 'recent' ? ia.indexOf(a.id!) - ia.indexOf(b.id!) : tri === 'titre' ? a.titre.localeCompare(b.titre)
       : tri === 'ancien' ? yearOf(a) - yearOf(b) : yearOf(b) - yearOf(a));
     this.page = 1;
-    if (updateUrl) {
-      const queryParams = Object.fromEntries(Object.entries(this.f).filter(([k, v]) => v && !(k === 'tri' && v === 'recent')));
-      this.router.navigate([], { relativeTo: this.route, queryParams, replaceUrl: true });
-    }
+    if (updateUrl) this.updateUrl();
+  }
+
+  private updateUrl(): void {
+    const queryParams = Object.fromEntries(Object.entries(this.f).filter(([k, v]) => v && !(k === 'tri' && v === 'recent')));
+    this.router.navigate([], { relativeTo: this.route, queryParams, replaceUrl: true });
   }
 
   searchByMeaning(): void {
@@ -106,7 +159,8 @@ export class ListPublicationComponent implements OnInit {
         if (this.f.q.trim() !== q) return;   // la saisie a changé entre-temps
         this.iaIds = (data.results ?? []).map(r => Number(r.publicationId));
         this.iaQuery = this.f.q;
-        this.apply(false);
+        this.page = 1;
+        if (this.gestion) this.apply(false); else this.load();
       },
       error: () => {
         this.iaLoading = false;
@@ -117,7 +171,8 @@ export class ListPublicationComponent implements OnInit {
 
   exitIa(): void {
     this.iaIds = null;
-    this.apply(false);
+    this.page = 1;
+    if (this.gestion) this.apply(false); else this.load();
   }
 
   reset(): void {
@@ -127,16 +182,29 @@ export class ListPublicationComponent implements OnInit {
     this.apply();
   }
 
-  get pages(): number { return Math.max(1, Math.ceil(this.filtered.length / this.pageSize)); }
-  get visible(): Publication[] { return this.filtered.slice((this.page - 1) * this.pageSize, this.page * this.pageSize); }
+  get count(): number { return this.gestion ? this.filtered.length : this.total; }
+  get pages(): number { return Math.max(1, Math.ceil(this.count / this.pageSize)); }
+  get visible(): Publication[] {
+    return this.gestion ? this.filtered.slice((this.page - 1) * this.pageSize, this.page * this.pageSize) : this.filtered;
+  }
 
   go(page: number): void {
     this.page = page;
+    if (!this.gestion) this.load();
     window.scrollTo({ top: 0 });
   }
 
-  exportBibtex(): void { download('publications-limtic.bib', toBibtex(this.filtered), 'application/x-bibtex'); }
-  exportCsv(): void { download('publications-limtic.csv', toCsv(this.filtered), 'text/csv'); }
+  /** Exporte tous les résultats filtrés (1 000 au plus), pas seulement la page affichée. */
+  private exportAll(save: (list: Publication[]) => void): void {
+    if (this.gestion) { save(this.filtered); return; }
+    this.publicationService.page(this.serverFilters(1, 1000)).subscribe({
+      next: r => save(r.contenu),
+      error: () => this.toast.showError("Export impossible pour le moment")
+    });
+  }
+
+  exportBibtex(): void { this.exportAll(l => download('publications-limtic.bib', toBibtex(l), 'application/x-bibtex')); }
+  exportCsv(): void { this.exportAll(l => download('publications-limtic.csv', toCsv(l), 'text/csv')); }
 
   /** Étape suivante du workflow : brouillon → soumis → publié. */
   advance(p: Publication): void {
@@ -163,7 +231,7 @@ export class ListPublicationComponent implements OnInit {
         this.ai.removeFromIndex(id).subscribe({ error: () => {} });
         this.publications = this.publications.filter(p => p.id !== id);
         this.toDelete = null;
-        this.apply(false);
+        if (this.gestion) this.apply(false); else this.load();
         this.toast.showSuccess('Publication supprimée avec succès');
       },
       error: err => {

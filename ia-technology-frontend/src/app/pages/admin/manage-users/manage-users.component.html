@@ -2,7 +2,7 @@
   <div class="page-header">
     <div>
       <h1 class="page-title"><i class="fas fa-users-gear"></i> Gestion des Utilisateurs</h1>
-      <p class="page-subtitle">Administration des comptes et des rôles</p>
+      <p class="page-subtitle">Administration des comptes et des rôles. Un compte « Chercheur » est relié à la fiche chercheur qui porte la même adresse e-mail.</p>
     </div>
   </div>
 
@@ -51,8 +51,10 @@
               <select class="form-select" style="width:150px" [attr.aria-label]="'Rôle de ' + user.username"
                       [ngModel]="user.role" (ngModelChange)="changeRole(user, $event)" [disabled]="isSelf(user)">
                 <option value="UTILISATEUR">Utilisateur</option>
+                <option value="CHERCHEUR">Chercheur</option>
                 <option value="MODERATEUR">Modérateur</option>
                 <option value="ADMIN">Administrateur</option>
+                <option value="SUPER_ADMIN">Super-administrateur</option>
               </select>
             </td>
             <td>

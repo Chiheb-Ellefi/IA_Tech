@@ -84,12 +84,17 @@ export class AuthService {
   // ─── CHECKS ──────────────────────────────────────────────────────────────
   isLoggedIn(): boolean  { return !!this.getToken(); }
 
-  isAdmin(): boolean {
-    return this.getCurrentUser()?.roles?.includes('ROLE_ADMIN') ?? false;
+  private hasAny(...roles: string[]): boolean {
+    const mine = this.getCurrentUser()?.roles ?? [];
+    return roles.some(r => mine.includes(r));
   }
 
-  isModerator(): boolean {
-    const roles = this.getCurrentUser()?.roles ?? [];
-    return roles.includes('ROLE_MODERATEUR') || roles.includes('ROLE_ADMIN');
-  }
+  /** Le super-administrateur a tous les droits de l'administrateur (§4.2). */
+  isAdmin(): boolean { return this.hasAny('ROLE_ADMIN', 'ROLE_SUPER_ADMIN'); }
+
+  isSuperAdmin(): boolean { return this.hasAny('ROLE_SUPER_ADMIN'); }
+
+  isModerator(): boolean { return this.hasAny('ROLE_MODERATEUR', 'ROLE_ADMIN', 'ROLE_SUPER_ADMIN'); }
+
+  isChercheur(): boolean { return this.hasAny('ROLE_CHERCHEUR'); }
 }

@@ -42,6 +42,13 @@
       <div class="form-section-label">Paramètres d'affichage</div>
       <div class="form-row-3">
         <div class="form-group-field">
+          <label class="form-label" for="form-projet-axe">Axe de recherche</label>
+          <select id="form-projet-axe" class="form-select" formControlName="domaineId">
+            <option [ngValue]="null">Aucun</option>
+            <option *ngFor="let d of domaines" [ngValue]="d.id">{{ d.nom }}</option>
+          </select>
+        </div>
+        <div class="form-group-field">
           <label class="form-label" for="form-projet-f2">Lien Publication (ID)</label>
           <input id="form-projet-f2" type="number" class="form-control" formControlName="lienPublication" placeholder="Optionnel">
         </div>

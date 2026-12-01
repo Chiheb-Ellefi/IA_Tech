@@ -58,7 +58,7 @@ public class SignedReportController {
                 .orElseThrow(() -> new AccessDeniedException("Lien invalide ou expiré."));
         // Le droit est revérifié : un compte rétrogradé après l'émission du lien est refusé.
         User user = users.findByEmail(claims.email())
-                .filter(u -> u.getRole() == Role.ADMIN)
+                .filter(u -> u.getRole() == Role.ADMIN || u.getRole() == Role.SUPER_ADMIN)
                 .orElseThrow(() -> new AccessDeniedException("Accès refusé."));
 
         ReportGenerationService.DownloadResult res = reports.download(

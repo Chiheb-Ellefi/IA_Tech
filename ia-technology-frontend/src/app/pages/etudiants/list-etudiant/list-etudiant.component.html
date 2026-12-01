@@ -59,7 +59,12 @@
               <div><strong>{{ e.nom }}</strong> {{ e.prenom }}<span class="cell-sub" *ngIf="e.etablissement">{{ e.etablissement.nom }}</span></div>
             </div>
           </td>
-          <td style="max-width: 360px">{{ sujet(e) || '—' }}</td>
+          <td style="max-width: 360px">{{ sujet(e) || '—' }}
+            <details *ngIf="isDoctorant && publicationsDe(e).length">
+              <summary>{{ publicationsDe(e).length }} publication(s)</summary>
+              <ul><li *ngFor="let p of publicationsDe(e)"><a [routerLink]="['/publications', p.id]">{{ p.titre }}</a> ({{ yearOf(p) || '—' }})</li></ul>
+            </details>
+          </td>
           <td>
             <span *ngFor="let c of encadrants(e); let last = last">
               <a [routerLink]="['/chercheurs', c.id]">{{ c.nom }} {{ c.prenom }}</a><span *ngIf="!last">, </span>

@@ -12,7 +12,8 @@ from app.config import Settings             # noqa: E402
 from app.main import create_app             # noqa: E402
 
 USERS = {"admin": {"email": "admin@x.tn", "role": "ADMIN"}, "mod": {"email": "mod@x.tn", "role": "MODERATEUR"},
-         "user": {"email": "u@x.tn", "role": "UTILISATEUR"}}
+         "user": {"email": "u@x.tn", "role": "UTILISATEUR"}, "super": {"email": "s@x.tn", "role": "SUPER_ADMIN"},
+         "chercheur": {"email": "c@x.tn", "role": "CHERCHEUR"}}
 
 
 class FakeCore:

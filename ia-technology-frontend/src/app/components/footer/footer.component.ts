@@ -1,16 +1,19 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { SiteSettingsService } from '../../services/site-settings.service';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, AsyncPipe, NgIf, NgFor],
   template: `
     <footer>
       <div class="inner">
         <div>
-          <strong>LIMTIC</strong>
-          <p>Laboratoire de recherche en Informatique, Modélisation et Traitement de l'Information et de la Connaissance.</p>
+          <strong>{{ settings.name }}</strong>
+          <p>{{ (settings.settings$ | async)?.description || "Laboratoire de recherche en Informatique, Modélisation et Traitement de l'Information et de la Connaissance." }}</p>
+          <p *ngIf="settings.reseaux.length"><a *ngFor="let r of settings.reseaux" [href]="r.url" target="_blank" rel="noopener" style="margin-right:12px">{{ r.nom }}</a></p>
         </div>
         <nav aria-label="Pied de page">
           <a routerLink="/chercheurs">Chercheurs</a>
@@ -24,7 +27,7 @@ import { RouterLink } from '@angular/router';
           <img src="assets/logos/utm.png" alt="Université de Tunis El Manar">
         </div>
       </div>
-      <p class="copy">© {{ year }} LIMTIC — ISI, Université de Tunis El Manar</p>
+      <p class="copy">© {{ year }} {{ settings.name }} — ISI, Université de Tunis El Manar</p>
     </footer>`,
   styles: [`
     footer { background: #fff; border-top: 4px solid var(--limtic-lime); padding: 28px 24px 12px; }
@@ -39,5 +42,6 @@ import { RouterLink } from '@angular/router';
   `]
 })
 export class FooterComponent {
+  constructor(public settings: SiteSettingsService) {}
   year = new Date().getFullYear();
 }

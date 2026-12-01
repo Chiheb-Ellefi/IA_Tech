@@ -9,6 +9,8 @@ import sys
 
 import httpx
 
+from config import settings
+
 # ─── Constants ──────────────────────────────────────────────────────────────
 
 CHUNK_SIZE    = 1800
@@ -16,16 +18,18 @@ CHUNK_OVERLAP = 200
 TOP_K         = 8
 
 GROQ_API_URL   = "https://api.groq.com/openai/v1/chat/completions"
-PRIMARY_MODEL  = "llama-3.3-70b-versatile"
-FALLBACK_MODEL = "llama-3.1-8b-instant"
 
 SYSTEM_PROMPT = (
-    "You are an expert academic assistant. "
-    "Based ONLY on the source material provided, write a concise and informative abstract "
-    "(3–5 sentences) that summarizes the research objectives, methodology, and key findings. "
-    "Write in the third person, in formal academic language. "
-    "Output ONLY the abstract text — no titles, no labels, no markdown."
+    "You are an expert academic assistant. You receive the beginning of a document (title page, "
+    "introduction, table of contents) and passages taken from all along it. Based ONLY on this material, "
+    "write an abstract of the WHOLE document in 4 to 7 sentences and at most 250 words. "
+    "Describe it for what it is (article, thesis, report, book, course notes): never invent experiments, "
+    "results or a study that the material does not show. Do not focus on a single section. "
+    "Write in the same language as the document, in plain text: no formulas, no LaTeX, no markdown, "
+    "no title and no label."
 )
+HEAD_CHARS = 6000      # titre, présentation, sommaire
+SECTIONS   = 6         # un passage par portion du document
 
 
 # ─── Text Extraction ─────────────────────────────────────────────────────────
@@ -89,9 +93,9 @@ def retrieve_top_chunks(chunks: list[str], query: str, top_k: int = TOP_K) -> li
 
 # ─── LLM Call (Groq) ─────────────────────────────────────────────────────────
 
-async def call_groq(context: str, api_key: str) -> str:
+async def call_groq(context: str, api_key: str, kind: str = "") -> str:
     user_msg = (
-        f"Source material:\n\"\"\"\n{context}\n\"\"\"\n\n"
+        f"{kind}Source material:\n\"\"\"\n{context}\n\"\"\"\n\n"
         "Write the academic abstract now."
     )
     payload = {
@@ -100,7 +104,9 @@ async def call_groq(context: str, api_key: str) -> str:
             {"role": "user",   "content": user_msg},
         ],
         "temperature": 0.4,
-        "max_tokens":  512,
+        # Les modèles gpt-oss raisonnent avant de répondre : ces jetons comptent dans max_tokens.
+        "max_tokens":  2048,
+        "reasoning_effort": "low",
     }
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -108,36 +114,54 @@ async def call_groq(context: str, api_key: str) -> str:
         "User-Agent":    "IAtech-RAG/1.0",
     }
 
-    for model in [PRIMARY_MODEL, FALLBACK_MODEL]:
+    last_error = "All Groq models are rate-limited. Please wait a moment and retry."
+    for model in dict.fromkeys([settings.GROQ_MODEL, settings.GROQ_FALLBACK_MODEL]):
         payload["model"] = model
-        try:
-            async with httpx.AsyncClient(timeout=90) as client:
-                resp = await client.post(GROQ_API_URL, json=payload, headers=headers)
-            if resp.status_code == 429:
-                print(f"[rag] {model} rate-limited, trying fallback…", file=sys.stderr)
-                continue
-            resp.raise_for_status()
-            data = resp.json()
-            return data["choices"][0]["message"]["content"].strip()
-        except httpx.HTTPStatusError as e:
-            raise RuntimeError(f"Groq API error {e.response.status_code}: {e.response.text[:200]}")
-
-    raise RuntimeError(
-        "All Groq models are rate-limited. Please wait a moment and retry."
-    )
+        async with httpx.AsyncClient(timeout=90) as client:
+            resp = await client.post(GROQ_API_URL, json=payload, headers=headers)
+        # 429 : quota atteint ; 404 : modèle retiré ou inaccessible → modèle de secours.
+        if resp.status_code in (404, 429):
+            print(f"[rag] {model} : HTTP {resp.status_code}, essai du modèle de secours", file=sys.stderr)
+            last_error = f"Groq API error {resp.status_code}: {resp.text[:200]}"
+            continue
+        if resp.status_code >= 400:
+            raise RuntimeError(f"Groq API error {resp.status_code}: {resp.text[:200]}")
+        content = (resp.json()["choices"][0]["message"].get("content") or "").strip()
+        if content:
+            return content
+        last_error = "Réponse vide du modèle (limite de longueur atteinte)."
+    raise RuntimeError(last_error)
 
 
 # ─── Public entry-point ───────────────────────────────────────────────────────
 
+def build_context(text: str) -> str:
+    """Début du document + le passage le plus informatif de chaque portion : l'IA voit tout le document."""
+    head, rest = text[:HEAD_CHARS], text[HEAD_CHARS:]
+    chunks = chunk_text(rest)
+    parts = [head]
+    if chunks:
+        size = max(1, -(-len(chunks) // SECTIONS))
+        for start in range(0, len(chunks), size):
+            parts += retrieve_top_chunks(chunks[start:start + size],
+                                         query="main topic objectives methods contributions conclusion", top_k=1)
+    return "\n\n---\n\n".join(parts)
+
+
+def limit_words(text: str, limit: int = 250) -> str:
+    words = text.split()
+    if len(words) <= limit:
+        return text
+    cut = " ".join(words[:limit])
+    return cut[: cut.rfind(".") + 1] if "." in cut else cut
+
+
 async def summarize_pdf(file_bytes: bytes, api_key: str) -> str:
+    import fitz  # pymupdf
+    pages = fitz.open(stream=file_bytes, filetype="pdf").page_count
     text = extract_text_from_pdf(file_bytes)
     if not text.strip():
-        raise ValueError("No readable text found in the PDF.")
-
-    chunks = chunk_text(text)
-    top_chunks = retrieve_top_chunks(
-        chunks,
-        query="research objectives methodology results findings contributions",
-    )
-    context = "\n\n---\n\n".join(top_chunks)
-    return await call_groq(context, api_key)
+        raise ValueError("Aucun texte lisible dans le PDF.")
+    kind = (f"Note: this document has {pages} pages; it is probably a book, a thesis or a long report, "
+            "not a single research article.\n\n" if pages > 40 else f"Note: this document has {pages} pages.\n\n")
+    return limit_words(await call_groq(build_context(text), api_key, kind))

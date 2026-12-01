@@ -56,17 +56,16 @@ export class AiService {
     });
   }
 
-  summarizePublicationPdf(file: File): Observable<AiSummarizeResponse> {
+  /** Résumé génératif par l'IA externe : le serveur vérifie le rôle et l'activation (jeton envoyé ici seulement). */
+  summarizePublicationPdf(file: File, token: string | null): Observable<AiSummarizeResponse> {
     const formData = new FormData();
     formData.append('file', file);
-    return this.http.post<AiSummarizeResponse>(`${AI_BASE}/summarize`, formData);
+    formData.append('publique', 'true');
+    return this.http.post<AiSummarizeResponse>(`${AI_BASE}/summarize`, formData,
+      { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   }
 
   removeFromIndex(id: number): Observable<any> {
     return this.http.delete(`${AI_BASE}/index/${id}`);
-  }
-
-  getAutocompleteSuggestions(query: string): Observable<AiAutocompleteResponse> {
-    return this.http.get<AiAutocompleteResponse>(`${AI_BASE}/autocomplete?q=${encodeURIComponent(query)}`);
   }
 }

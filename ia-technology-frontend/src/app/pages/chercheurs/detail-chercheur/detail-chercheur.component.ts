@@ -85,6 +85,12 @@ export class DetailChercheurComponent implements OnInit {
     });
   }
 
+  /** Total des citations saisies et indice h (h publications citées au moins h fois). */
+  get citations(): { total: number; h: number } {
+    const counts = this.publications.map(p => p.citations || 0).sort((a, b) => b - a);
+    return { total: counts.reduce((a, b) => a + b, 0), h: counts.filter((c, i) => c >= i + 1).length };
+  }
+
   get years(): number[] { return [...new Set(this.publications.map(yearOf).filter(Boolean))]; }
   get usedTypes(): string[] { return [...new Set(this.publications.map(p => p.type))]; }
   get filtered(): Publication[] {

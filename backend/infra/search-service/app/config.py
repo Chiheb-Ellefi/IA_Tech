@@ -16,9 +16,10 @@ class Settings:
         self.cors_origins = env("CORS_ORIGINS", "http://localhost:4200,http://127.0.0.1:4200").split(",")
         self.max_file_mb = int(env("MAX_FILE_MB", "100"))
         self.extract_timeout = int(env("EXTRACT_TIMEOUT", "600"))
-        # Roles (cote core-service) qui voient les documents « Interne ». UTILISATEUR est exclu par
+        # Roles (cote core-service) qui voient les documents « Interne ». CHERCHEUR est attribue par
+        # l'administration ; UTILISATEUR est exclu par
         # defaut : l'inscription est libre, un compte ne prouve pas l'appartenance au laboratoire.
-        self.internal_roles = set(env("INTERNAL_ROLES", "ADMIN,MODERATEUR").split(","))
+        self.internal_roles = set(env("INTERNAL_ROLES", "ADMIN,MODERATEUR,CHERCHEUR").split(","))
         self.rate_per_minute = int(env("RATE_PER_MINUTE", "240"))
         self.link_secret = env("SEARCH_LINK_SECRET") or secrets.token_hex(32)
         # DOCX : converti en PDF par LibreOffice ; vide = DOCX refuse.

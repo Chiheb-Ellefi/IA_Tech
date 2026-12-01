@@ -8,6 +8,7 @@ export interface Publication {
   id?: number;
   titre: string;
   resume?: string;
+  resumeGenere?: boolean | null;
   datePublication: string;
   type: TypePublication;
   doi?: string;
@@ -18,6 +19,7 @@ export interface Publication {
   indexation?: string | null;        // WOS | SCOPUS | AUTRES | AUCUNE
   estImpactee?: boolean;
   classement?: string | null;
+  citations?: number | null;
   sourceClassement?: string | null;
   editeur?: string | null;
   auteursTexte?: string | null;      // auteurs tels que saisis (internes + externes)

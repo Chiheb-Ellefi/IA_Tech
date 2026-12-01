@@ -40,6 +40,14 @@
         <p class="domain-desc">{{ domaine.description || 'Description non disponible.' }}</p>
       </div>
       
+      <p class="axis-resp" *ngIf="domaine.responsables?.length">
+        Responsable(s) :
+        <ng-container *ngFor="let c of domaine.responsables; let last = last"><a [routerLink]="['/chercheurs', c.id]">{{ c.prenom }} {{ c.nom }}</a>{{ last ? '' : ', ' }}</ng-container>
+      </p>
+      <details *ngIf="projetsDe(domaine).length">
+        <summary>{{ projetsDe(domaine).length }} projet(s)</summary>
+        <ul><li *ngFor="let p of projetsDe(domaine)"><a routerLink="/projets">{{ p.titre }}</a></li></ul>
+      </details>
       <details *ngIf="domaine.chercheurs?.length">
         <summary>{{ domaine.chercheurs!.length }} membre(s)</summary>
         <ul>

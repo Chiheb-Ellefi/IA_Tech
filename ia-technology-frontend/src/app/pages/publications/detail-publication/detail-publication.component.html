@@ -53,6 +53,7 @@
 
       <!-- Résumé -->
       <h3 class="pub-detail-section">Résumé</h3>
+      <p class="muted" *ngIf="publication.resumeGenere && publication.resume"><em>Résumé automatique (génératif), relu par le laboratoire</em></p>
       <p class="pub-detail-resume">{{ publication.resume || 'Aucun résumé renseigné pour cette publication.' }}</p>
 
       <!-- Mots clés -->

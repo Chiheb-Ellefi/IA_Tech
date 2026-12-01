@@ -4,7 +4,7 @@
 
 Commande : `cd backend/infra/search-service && venv/bin/python -m pytest -q --cov=app`
 
-Résultat : **16 tests réussis**, couverture des lignes **87 %**.
+Résultat : **17 tests réussis**, couverture des lignes **87 %**.
 
 | Cas de test | Fichier | Résultat |
 |---|---|---|
@@ -24,6 +24,7 @@ Résultat : **16 tests réussis**, couverture des lignes **87 %**.
 | DOCX invalide refusé | test_docx_mail.py | Réussi |
 | DOCX converti par LibreOffice puis traité | test_docx_mail.py | Réussi |
 | E-mail de fin de traitement ; panne SMTP sans effet | test_docx_mail.py | Réussi |
+| Super-administrateur = administrateur ; le chercheur voit les documents internes | test_roles.py | Réussi |
 
 Modules les moins couverts : `core_client.py` (24 %, remplacé par un faux service), `semantic.py` (67 %, aucun vrai modèle), `extraction.py` (74 %).
 

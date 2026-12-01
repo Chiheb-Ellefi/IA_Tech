@@ -36,13 +36,13 @@ public class UserController {
     // ─── ADMIN ──────────────────────────────────────────────────────────────
 
     @GetMapping("/admin/users")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<List<UserDTO>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
     }
 
     @PutMapping("/admin/users/{id}/role")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<UserDTO> updateUserRole(@PathVariable("id") Long id, @RequestParam("role") String role,
                                                   Authentication auth) {
         requireOther(id, auth);
@@ -50,7 +50,7 @@ public class UserController {
     }
 
     @PutMapping("/admin/users/{id}/actif")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<UserDTO> setActive(@PathVariable("id") Long id, @RequestParam("valeur") boolean valeur,
                                              Authentication auth) {
         requireOther(id, auth);
@@ -65,7 +65,7 @@ public class UserController {
     }
 
     @DeleteMapping("/admin/users/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
     public ResponseEntity<Void> deleteUser(@PathVariable("id") Long id, Authentication auth) {
         requireOther(id, auth);
         userService.deleteUser(id);

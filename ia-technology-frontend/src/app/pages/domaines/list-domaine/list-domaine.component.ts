@@ -1,3 +1,5 @@
+import { ProjetMisEnAvantService } from '../../../services/projet-mis-en-avant.service';
+import { ProjetMisEnAvant } from '../../../models/projet-mis-en-avant.model';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -14,15 +16,18 @@ import { Domaine } from '../../../models/domaine.model';
 })
 export class ListDomaineComponent implements OnInit {
   domaines: Domaine[] = [];
+  projets: ProjetMisEnAvant[] = [];
   isLoading = true;
 
   constructor(
     private domaineService: DomaineService,
-    private authService: AuthService
+    private authService: AuthService,
+    private projetService: ProjetMisEnAvantService
   ) {}
 
   ngOnInit(): void {
     this.loadDomaines();
+    this.projetService.getActifs().subscribe({ next: p => this.projets = p, error: () => {} });
   }
 
   get isAdmin(): boolean {
@@ -56,4 +61,6 @@ export class ListDomaineComponent implements OnInit {
       });
     }
   }
+
+  projetsDe(d: Domaine): ProjetMisEnAvant[] { return this.projets.filter(p => p.domaineId === d.id); }
 }

@@ -15,8 +15,10 @@ interface Entree { id: number; action: string; entityName: string; username: str
       <div class="page-header"><div>
         <h1 class="page-title">Journal d'audit</h1>
         <p class="page-subtitle">Actions enregistrées, de la plus récente à la plus ancienne.</p>
-      </div></div>
+      </div>
+      <button type="button" class="btn-secondary-modern" (click)="rappels()" title="Relances 14, 7 et 1 jours avant l'échéance d'une campagne ouverte">Vérifier les relances du rapport</button></div>
       <p role="alert" *ngIf="error">Impossible de charger le journal.</p>
+      <p role="status" *ngIf="message">{{ message }}</p>
       <div class="card-page table-card" *ngIf="!error">
         <div class="table-responsive">
           <table class="table-modern w-100">
@@ -48,10 +50,18 @@ export class JournalComponent implements OnInit {
   total = 0;
   page = 0;
   error = false;
+  message = '';
 
   constructor(private http: HttpClient) {}
 
   ngOnInit(): void { this.load(0); }
+
+  rappels(): void {
+    this.http.post<{ envoyes: number }>(`${environment.apiUrl}/admin/audit/rappels`, null).subscribe({
+      next: r => { this.message = r.envoyes ? `${r.envoyes} relance(s) envoyée(s).` : "Aucune relance à envoyer aujourd'hui."; this.load(0); },
+      error: () => this.message = 'Vérification impossible.'
+    });
+  }
 
   get pages(): number { return Math.ceil(this.total / this.taille); }
 

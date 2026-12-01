@@ -5,7 +5,11 @@ from . import db
 
 def current_user(request: Request):
     header = request.headers.get("authorization", "")
-    return request.app.state.core.user(header[7:]) if header.startswith("Bearer ") else None
+    user = request.app.state.core.user(header[7:]) if header.startswith("Bearer ") else None
+    # Le super-administrateur du core-service a ici les droits de l'administrateur.
+    if user and user.get("role") == "SUPER_ADMIN":
+        user = {**user, "role": "ADMIN"}
+    return user
 
 
 def require_admin(request: Request):

@@ -9,7 +9,7 @@
 
   <div class="filters">
     <label class="wide">Titre, auteur, mot-clé
-      <input class="input-modern" type="search" [(ngModel)]="f.q" (ngModelChange)="apply()" (keydown.enter)="searchByMeaning()" placeholder="Ex. : vision, Bahroun…">
+      <input class="input-modern" type="search" [(ngModel)]="f.q" (ngModelChange)="qChanged()" (keydown.enter)="searchByMeaning()" placeholder="Ex. : vision, Bahroun…">
     </label>
     <div class="wide ia">
       <button type="button" class="btn-primary-modern" (click)="searchByMeaning()" [disabled]="!f.q.trim() || iaLoading">
@@ -52,13 +52,13 @@
     </label>
   </div>
 
-  <div class="toolbar-line" *ngIf="!isLoading && !failed">
-    <strong aria-live="polite">{{ filtered.length }} publication(s)</strong>
+  <div class="toolbar-line" *ngIf="!failed">
+    <strong aria-live="polite">{{ count }} publication(s)</strong>
     <button type="button" class="link" (click)="reset()">Effacer les filtres</button>
     <span class="grow"></span>
     <a routerLink="/recherche" [queryParams]="f.q ? { q: f.q } : {}">Chercher dans le texte des PDF</a>
-    <button type="button" class="btn-secondary-modern" (click)="exportBibtex()" [disabled]="!filtered.length">BibTeX</button>
-    <button type="button" class="btn-secondary-modern" (click)="exportCsv()" [disabled]="!filtered.length">CSV</button>
+    <button type="button" class="btn-secondary-modern" (click)="exportBibtex()" [disabled]="!count">BibTeX</button>
+    <button type="button" class="btn-secondary-modern" (click)="exportCsv()" [disabled]="!count">CSV</button>
   </div>
 
   <p *ngIf="isLoading" role="status">Chargement…</p>
@@ -75,6 +75,7 @@
           <span class="badge-modern badge-article">{{ types[p.type] || p.type }}</span>
           <span *ngIf="p.classement" [ngClass]="rankClass(p.classement)" [title]="p.sourceClassement || ''">{{ p.classement }}</span>
           <span class="badge-modern badge-nlp" *ngIf="p.domaine">{{ p.domaine.nom }}</span>
+          <span class="muted" *ngIf="p.citations">{{ p.citations }} citation(s)</span>
         </div>
       </div>
       <div class="side">
@@ -87,7 +88,7 @@
     </li>
   </ul>
 
-  <p class="empty-note" *ngIf="!isLoading && !failed && !filtered.length">Aucune publication ne correspond.</p>
+  <p class="empty-note" *ngIf="!isLoading && !failed && !count">Aucune publication ne correspond.</p>
 
   <nav class="pager" *ngIf="pages > 1" aria-label="Pagination">
     <button type="button" class="btn-secondary-modern" (click)="go(page - 1)" [disabled]="page === 1">← Précédent</button>

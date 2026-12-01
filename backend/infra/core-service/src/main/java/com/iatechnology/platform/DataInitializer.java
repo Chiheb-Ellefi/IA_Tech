@@ -55,7 +55,14 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        createUserIfMissing(adminUsername, adminEmail, adminPassword, "Admin", "Plateforme", Role.ADMIN);
+        createUserIfMissing(adminUsername, adminEmail, adminPassword, "Admin", "Plateforme", Role.SUPER_ADMIN);
+        // Installations existantes : le compte admin initial devient super-administrateur s'il n'y en a aucun.
+        if (userRepository.findAll().stream().noneMatch(u -> u.getRole() == Role.SUPER_ADMIN)) {
+            userRepository.findByEmail(adminEmail).ifPresent(u -> {
+                u.setRole(Role.SUPER_ADMIN);
+                userRepository.save(u);
+            });
+        }
         createUserIfMissing(moderatorUsername, moderatorEmail, moderatorPassword, "Modérateur", "Plateforme", Role.MODERATEUR);
 
         if (actualiteRepository.count() == 0) {

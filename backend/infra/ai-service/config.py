@@ -9,8 +9,11 @@ class Settings(BaseSettings):
     APP_NAME: str = "ai-service"
     PORT: int = 8085
 
-    # Groq (LLM used for PDF summarisation + autocomplete). Optional.
+    # Groq : résumé génératif optionnel des PDF de publications publiques (activé par le super-administrateur).
     GROQ_API_KEY: str = ""
+    # Groq a retiré les modèles Llama 3.x le 16 août 2026 : modèles modifiables sans toucher au code.
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+    GROQ_FALLBACK_MODEL: str = "openai/gpt-oss-20b"
 
     # Vector store + embedding model. The path is anchored to this folder so the
     # same database is used no matter where uvicorn is launched from.

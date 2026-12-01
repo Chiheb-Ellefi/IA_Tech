@@ -1,3 +1,4 @@
+import { ChercheurService } from '../../../services/chercheur.service';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -12,6 +13,7 @@ import { DomaineService } from '../../../services/domaine.service';
   styleUrls: ['./form-domaine.component.scss']
 })
 export class FormDomaineComponent implements OnInit {
+  chercheurs: any[] = [];
   domaineForm: FormGroup;
   isEditMode = false;
   domaineId?: number;
@@ -23,15 +25,18 @@ export class FormDomaineComponent implements OnInit {
     private fb: FormBuilder,
     private domaineService: DomaineService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private chercheurService: ChercheurService
   ) {
     this.domaineForm = this.fb.group({
       nom: ['', Validators.required],
-      description: ['']
+      description: [''],
+      responsableIds: [[] as number[]]
     });
   }
 
   ngOnInit(): void {
+    this.chercheurService.getAll().subscribe(c => this.chercheurs = c);
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam) {
       this.isEditMode = true;
@@ -46,7 +51,8 @@ export class FormDomaineComponent implements OnInit {
       next: (dom) => {
         this.domaineForm.patchValue({
           nom: dom.nom,
-          description: dom.description
+          description: dom.description,
+          responsableIds: (dom.responsables || []).map((c: any) => c.id)
         });
         this.isLoading = false;
       },

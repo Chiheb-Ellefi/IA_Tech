@@ -39,6 +39,7 @@
     </div>
 
     <section *ngIf="tab === 'publications'">
+      <p class="muted" *ngIf="citations.total">{{ citations.total }} citation(s) au total · indice h : {{ citations.h }}</p>
       <div class="filters" *ngIf="publications.length">
         <label>Type
           <select class="form-select" [(ngModel)]="type"><option value="">Tous</option><option *ngFor="let t of usedTypes" [value]="t">{{ types[t] || t }}</option></select>
@@ -56,6 +57,7 @@
             <div class="badges">
               <span class="badge-modern badge-article">{{ types[p.type] || p.type }}</span>
               <span *ngIf="p.classement" [ngClass]="rankClass(p.classement)">{{ p.classement }}</span>
+              <span class="muted" *ngIf="p.citations">{{ p.citations }} citation(s)</span>
             </div>
           </div>
           <div class="side">

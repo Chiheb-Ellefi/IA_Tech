@@ -35,6 +35,14 @@
             placeholder="Décrivez brièvement ce domaine de recherche..."></textarea>
         </div>
 
+        <div class="form-group-field">
+          <label class="form-label" for="form-domaine-resp">Responsable(s) de l'axe</label>
+          <select id="form-domaine-resp" class="form-select" multiple size="6" formControlName="responsableIds">
+            <option *ngFor="let c of chercheurs" [ngValue]="c.id">{{ c.nom }} {{ c.prenom }}</option>
+          </select>
+          <span class="form-hint">Ctrl + clic pour en choisir plusieurs.</span>
+        </div>
+
         <div class="form-actions">
           <a routerLink="/admin/domaines" class="btn-secondary-modern">Annuler</a>
           <button type="submit" class="btn-primary-modern" [disabled]="domaineForm.invalid || isSaving">
