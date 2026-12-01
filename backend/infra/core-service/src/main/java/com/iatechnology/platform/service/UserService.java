@@ -19,6 +19,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final AuditLogService auditLogService;
+    private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
     @Transactional(readOnly = true)
     public List<UserDTO> getAllUsers() {
@@ -56,6 +57,20 @@ public class UserService {
         }
         user.setRole(role);
         return mapToDTO(userRepository.save(user));
+    }
+
+    public void changePassword(String email, String current, String next) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new EntityNotFoundException("User not found"));
+        if (current == null || !passwordEncoder.matches(current, user.getPassword())) {
+            throw new IllegalArgumentException("Mot de passe actuel incorrect.");
+        }
+        if (next == null || next.length() < 8) {
+            throw new IllegalArgumentException("Le nouveau mot de passe doit contenir au moins 8 caractères.");
+        }
+        user.setPassword(passwordEncoder.encode(next));
+        userRepository.save(user);
+        auditLogService.logAction("MOT_DE_PASSE", "User#" + user.getId(), user.getUsername());
     }
 
     public UserDTO setActive(Long id, boolean actif) {

@@ -1,5 +1,9 @@
 # IA-Technology (monolith)
 
+**Documentation (français)** : [guide d'administration](docs/guide_administration.md) ·
+[documentation technique et déploiement](docs/documentation_technique.md) · [conception (UML, données)](docs/conception.md) ·
+[rapport de tests](docs/rapport_tests.md) · [guide du rapport d'activité](docs/B_guide_utilisation.md)
+
 ```
 Angular (4200) ──► Spring Boot core-service (8082) ──► PostgreSQL (5432)
       └──────────► FastAPI ai-service (8085) ──► ChromaDB (local) ; pulls publications from 8082

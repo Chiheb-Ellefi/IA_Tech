@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserService } from '../../services/user.service';
 import { User } from '../../models/user.model';
@@ -7,7 +8,7 @@ import { User } from '../../models/user.model';
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
@@ -49,6 +50,19 @@ export class ProfileComponent implements OnInit {
         this.errorMessage = 'Impossible de charger le profil.';
         this.isLoading = false;
       }
+    });
+  }
+
+  pw = { ancien: '', nouveau: '', confirmation: '' };
+  pwMessage = '';
+  pwError = '';
+
+  changePassword(): void {
+    this.pwMessage = this.pwError = '';
+    if (this.pw.nouveau !== this.pw.confirmation) { this.pwError = 'Les deux nouveaux mots de passe sont différents.'; return; }
+    this.userService.changePassword(this.pw.ancien, this.pw.nouveau).subscribe({
+      next: r => { this.pwMessage = r.message; this.pw = { ancien: '', nouveau: '', confirmation: '' }; },
+      error: err => this.pwError = err.error?.message || 'Modification impossible.'
     });
   }
 

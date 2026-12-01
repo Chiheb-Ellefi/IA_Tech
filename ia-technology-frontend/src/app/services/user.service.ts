@@ -19,6 +19,10 @@ export class UserService {
     return this.http.put<User>(`${BASE}/user/profile`, data);
   }
 
+  changePassword(ancien: string, nouveau: string): Observable<{ message: string }> {
+    return this.http.put<{ message: string }>(`${BASE}/user/password`, { ancien, nouveau });
+  }
+
   // ─── Admin ──────────────────────────────────────────────────────────────
 
   getAllUsers(): Observable<User[]> {

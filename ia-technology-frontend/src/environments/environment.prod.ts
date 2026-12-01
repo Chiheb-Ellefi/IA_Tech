@@ -1,8 +1,8 @@
 export const environment = {
   production: true,
-  // Adjust to your deployment
-  apiUrl: 'https://api.ia-technology.com/api',
-  authUrl: 'https://api.ia-technology.com/api/v1/auth',
-  aiUrl: 'https://ai.ia-technology.com/ai',
-  searchUrl: 'https://api.ia-technology.com/search/api'
+  // Production : tout est servi par le même domaine derrière Nginx (voir docs/documentation_technique.md).
+  apiUrl: '/api',
+  authUrl: '/api/v1/auth',
+  aiUrl: '/ai',
+  searchUrl: '/search/api'
 };

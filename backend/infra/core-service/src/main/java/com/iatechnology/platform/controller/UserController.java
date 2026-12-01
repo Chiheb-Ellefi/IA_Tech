@@ -33,6 +33,18 @@ public class UserController {
         return ResponseEntity.ok(userService.updateProfile(user.getEmail(), dto));
     }
 
+    public record PasswordChange(String ancien, String nouveau) {}
+
+    /** Changement de son propre mot de passe : l'ancien est exigé. */
+    @PutMapping("/user/password")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<java.util.Map<String, String>> changePassword(Authentication authentication,
+                                                                        @RequestBody PasswordChange body) {
+        com.iatechnology.platform.entity.User user = (com.iatechnology.platform.entity.User) authentication.getPrincipal();
+        userService.changePassword(user.getEmail(), body.ancien(), body.nouveau());
+        return ResponseEntity.ok(java.util.Map.of("message", "Mot de passe modifié."));
+    }
+
     // ─── ADMIN ──────────────────────────────────────────────────────────────
 
     @GetMapping("/admin/users")
