@@ -6,16 +6,19 @@ import time
 from collections import Counter
 from typing import Annotated
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import FileResponse, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import db, search
-from .api_common import current_user, load
+from .api_common import current_user, load, require_user
+from .pipeline import FICHE_RESOURCE
 from .textutil import fold, words
 
 router = APIRouter(prefix="/api")
 User = Annotated[dict | None, Depends(current_user)]
+AuthUser = Annotated[dict, Depends(require_user)]
 Multi = Annotated[list[str] | None, Query()]
 
 
@@ -113,10 +116,23 @@ def visible_or_404(con, doc_id, user, settings):
     """Un document non autorise repond comme un document inexistant."""
     doc = load(con, doc_id)
     admin = bool(user and user["role"] == "ADMIN")
+    owner = bool(user and user.get("email") and doc.get("cree_par") == user["email"])
     if not admin and (doc["statut"] != "PUBLIE"
-                      or search.effective_visibility(doc) not in search.allowed_levels(user, settings)):
+                      or (not owner and search.effective_visibility(doc) not in search.allowed_levels(user, settings))):
         raise HTTPException(404, "Document introuvable.")
     return doc
+
+
+@router.get("/documents/by-fiche/{fiche_type}/{fiche_id}")
+def by_fiche(request: Request, user: User, fiche_type: str, fiche_id: int):
+    state = request.app.state
+    clause, params = search.visible_clause(user, state.settings)
+    with state.database.connect() as con:
+        rows = con.execute(
+            f"SELECT d.* FROM documents d WHERE d.fiche_type = :ft AND d.fiche_id = :fid AND {clause} ORDER BY d.id DESC",
+            params | {"ft": fiche_type, "fid": fiche_id},
+        ).fetchall()
+    return [search.summary_row(db.decode(r), user, state.settings) for r in rows]
 
 
 @router.get("/documents/{doc_id}")
@@ -125,6 +141,9 @@ def detail(request: Request, user: User, doc_id: int):
     with state.database.connect() as con:
         doc = visible_or_404(con, doc_id, user, state.settings)
         con.execute("UPDATE documents SET consultations=consultations+1 WHERE id=?", (doc_id,))
+        annexes = ([dict(r) for r in con.execute(
+            "SELECT id, nom_origine, taille FROM annexes WHERE document_id=? ORDER BY id", (doc_id,))]
+            if search.can_download(doc, user, state.settings) else [])
     resumes = [{"langue": lang, "origine": "Résumé de l'auteur", "texte": doc[f"resume_{lang}"]}
                for lang in ("fr", "en") if doc[f"resume_{lang}"]]
     if not resumes and doc["resume_auto"]:
@@ -132,7 +151,7 @@ def detail(request: Request, user: User, doc_id: int):
     full = search.snippets_allowed(doc, user, state.settings)
     return search.summary_row(doc, user, state.settings) | {
         "resumes": resumes, "mots_cles": doc["mots_cles"], "sommaire": doc["sommaire"] if full else [],
-        "nb_pages": doc["nb_pages"], "bibtex": bibtex([doc])}
+        "nb_pages": doc["nb_pages"], "bibtex": bibtex([doc]), "annexes": annexes}
 
 
 @router.get("/documents/{doc_id}/similar")
@@ -174,6 +193,19 @@ def file(request: Request, user: User, doc_id: int, exp: int = 0, sig: str = "",
                         headers={"X-Content-Type-Options": "nosniff"})
 
 
+@router.get("/documents/{doc_id}/annexes/{annexe_id}")
+def download_annexe(request: Request, user: User, doc_id: int, annexe_id: int):
+    state = request.app.state
+    with state.database.connect() as con:
+        downloadable(con, doc_id, user, state.settings)
+        row = con.execute("SELECT nom_origine, chemin FROM annexes WHERE id=? AND document_id=?",
+                          (annexe_id, doc_id)).fetchone()
+        if not row:
+            raise HTTPException(404, "Annexe introuvable.")
+    return FileResponse(state.settings.files_dir / row["chemin"], filename=row["nom_origine"],
+                        content_disposition_type="attachment", headers={"X-Content-Type-Options": "nosniff"})
+
+
 @router.get("/themes")
 def themes(request: Request, user: User):
     state = request.app.state
@@ -200,3 +232,147 @@ def themes(request: Request, user: User):
                 out_themes.append({"nom": entry["terme"], "variantes": entry["variantes"], "axe": entry["axe"],
                                    "nombre": len(found), "recents": recent(found)})
     return {"axes": out_axes, "themes": sorted(out_themes, key=lambda t: -t["nombre"])}
+
+
+@router.get("/themes/carte")
+def thematic_map(request: Request, user: User):
+    """Carte thématique interactive (RS-27, §26.6) : regroupements par axe/thème et évolution par année."""
+    state = request.app.state
+    with state.database.connect() as con:
+        docs = search.visible_documents(con, user, state.settings)
+        lexicon = search.load_lexicon(con)
+    groups = {}
+    for d in docs:
+        axe_names = [a["nom"] for a in d["axes"] if a.get("valide")] or (
+            [e["terme"] for e in lexicon if any(k.lower() == e["terme"].lower() for k in d["mots_cles"])][:1]
+        ) or ["Non classé"]
+        for name in axe_names:
+            bucket = groups.setdefault(name, {"docs": [], "years": Counter(), "keywords": Counter()})
+            bucket["docs"].append(d)
+            if d.get("annee"):
+                bucket["years"][int(d["annee"])] += 1
+            for kw in (d["mots_cles"] or d["mots_cles_auto"]):
+                bucket["keywords"][kw] += 1
+    max_n = max((len(b["docs"]) for b in groups.values()), default=1)
+    clusters = []
+    for name, b in sorted(groups.items(), key=lambda kv: -len(kv[1]["docs"])):
+        count = len(b["docs"])
+        clusters.append({
+            "nom": name,
+            "nombre": count,
+            "poids": round(count / max_n, 2),
+            "mots_cles": [k for k, _ in b["keywords"].most_common(6)],
+            "evolution": [{"annee": y, "nombre": n} for y, n in sorted(b["years"].items())],
+            "exemples": [{"id": d["id"], "titre": d["titre"], "annee": d["annee"]} for d in b["docs"][:3]],
+        })
+    return {"total_documents": len(docs), "clusters": clusters}
+
+
+class AskBody(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+def _ollama_answer(settings, question: str, sources: list[dict]) -> str | None:
+    if not settings.ollama_model:
+        return None
+    context = "\n\n".join(
+        f"[Doc #{s['document_id']}{', p. ' + str(s['page']) if s['page'] else ''}] {s['titre']}\n{s['extrait']}"
+        for s in sources
+    )
+    prompt = (
+        "Réponds en français uniquement à partir des extraits suivants, de façon concise, "
+        "en citant systématiquement tes sources sous la forme [Doc #ID, p. X]. "
+        "Si les extraits ne suffisent pas, indique-le clairement.\n\n"
+        f"Question : {question}\n\nSources :\n{context}"
+    )
+    try:
+        r = httpx.post(
+            f"{settings.ollama_url}/api/generate",
+            json={"model": settings.ollama_model, "prompt": prompt, "stream": False},
+            timeout=20,
+        )
+        if r.status_code == 200:
+            txt = (r.json().get("response") or "").strip()
+            if txt:
+                return txt
+    except httpx.HTTPError:
+        return None
+    return None
+
+
+@router.post("/search/ask")
+def ask_corpus(request: Request, user: User, body: AskBody):
+    """Questions-réponses sur les documents accessibles, avec citations obligatoires (RS-28, §26.7)."""
+    state = request.app.state
+    warning = "Réponse générée automatiquement : vérifier dans les sources."
+    with state.database.connect() as con:
+        res = search.search(con, user, state.settings, body.question, mode=None, size=5, snippets=True)
+    sources = []
+    for row in res.get("resultats", []):
+        ext = row.get("extrait")
+        if not ext:
+            continue
+        text = "".join(seg["t"] for seg in ext.get("segments", [])).strip()
+        if not text:
+            continue
+        sources.append({
+            "document_id": row["id"],
+            "titre": row["titre"],
+            "page": ext.get("page"),
+            "source": ext.get("source"),
+            "extrait": text,
+        })
+    if not sources:
+        return {
+            "reponse": "Aucune source suffisante trouvée dans les documents accessibles pour répondre à cette question.",
+            "citations": [],
+            "avertissement": warning,
+            "mode": "refus",
+        }
+    llm_answer = _ollama_answer(state.settings, body.question, sources)
+    if llm_answer:
+        return {"reponse": llm_answer, "citations": sources, "avertissement": warning, "mode": "ollama"}
+    bullets = "\n".join(
+        f"• {s['titre']} ({'p. ' + str(s['page']) if s['page'] else 'résumé'}) : {s['extrait']}"
+        for s in sources[:3]
+    )
+    return {
+        "reponse": f"Synthèse extractive issue des passages les plus pertinents :\n{bullets}",
+        "citations": sources,
+        "avertissement": warning,
+        "mode": "extractif",
+    }
+
+
+class AlerteBody(BaseModel):
+    requete: str = Field(min_length=2, max_length=200)
+    mode: str | None = None
+    frequence: str = "HEBDO"
+
+
+@router.get("/alertes")
+def list_alertes(request: Request, user: AuthUser):
+    with request.app.state.database.connect() as con:
+        return [dict(r) for r in con.execute(
+            "SELECT id, requete, mode, frequence, derniere_execution, cree_le FROM alertes WHERE utilisateur=? ORDER BY id DESC",
+            (user["email"],),
+        )]
+
+
+@router.post("/alertes", status_code=201)
+def create_alerte(request: Request, user: AuthUser, body: AlerteBody):
+    freq = body.frequence.upper() if body.frequence.upper() in ("HEBDO", "QUOTIDIEN") else "HEBDO"
+    with request.app.state.database.connect() as con:
+        alerte_id = con.execute(
+            "INSERT INTO alertes(utilisateur, role, requete, mode, frequence, cree_le) VALUES (?,?,?,?,?,?)",
+            (user["email"], user["role"], body.requete.strip(), body.mode or None, freq, db.now()),
+        ).lastrowid
+    return {"id": alerte_id, "requete": body.requete.strip(), "mode": body.mode, "frequence": freq}
+
+
+@router.delete("/alertes/{alerte_id}", status_code=204)
+def delete_alerte(request: Request, user: AuthUser, alerte_id: int):
+    with request.app.state.database.connect() as con:
+        deleted = con.execute("DELETE FROM alertes WHERE id=? AND utilisateur=?", (alerte_id, user["email"])).rowcount
+    if not deleted:
+        raise HTTPException(404, "Alerte introuvable.")

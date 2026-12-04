@@ -78,15 +78,24 @@ def process(database, settings, core, doc_id):
         doc = db.decode(con.execute("SELECT * FROM documents WHERE id=?", (doc_id,)).fetchone())
         file = con.execute("SELECT chemin FROM fichiers WHERE document_id=? AND courant=1", (doc_id,)).fetchone()
     try:
-        result = run_extraction(settings.files_dir / file["chemin"], doc["type"], settings.extract_timeout)
-        if not result["ok"]:
-            fail(database, doc_id, result["message"], doc["tentatives"], result["permanent"], started)
-            notify.processing_finished(database, settings, doc_id)
-            return
-        store(database, settings, core, doc, result["data"])
+        resumed = doc.get("etape") == "EXTRACTION" and bool(doc.get("extraction_json"))
+        if resumed:
+            data = json.loads(doc["extraction_json"])
+        else:
+            result = run_extraction(settings.files_dir / file["chemin"], doc["type"], settings.extract_timeout)
+            if not result["ok"]:
+                fail(database, doc_id, result["message"], doc["tentatives"], result["permanent"], started)
+                notify.processing_finished(database, settings, doc_id)
+                return
+            data = result["data"]
+            with database.connect() as con:
+                db.update(con, doc_id, etape="EXTRACTION", extraction_json=json.dumps(data, ensure_ascii=False))
+        store(database, settings, core, doc, data)
         with database.connect() as con:
-            db.log(con, "TRAITEMENT", doc_id, duree_ms=int((time.time() - started) * 1000),
-                   message="; ".join(result["data"]["avertissements"]) or None)
+            msg = "; ".join(data["avertissements"]) or None
+            if resumed:
+                msg = f"Reprise depuis enrichissement{(' — ' + msg) if msg else ''}"
+            db.log(con, "TRAITEMENT", doc_id, duree_ms=int((time.time() - started) * 1000), message=msg)
     except Exception as exc:                                    # erreur temporaire ou imprevue
         log.exception("Traitement du document %s", doc_id)
         fail(database, doc_id, f"{type(exc).__name__}: {exc}", doc["tentatives"], False, started)
@@ -130,8 +139,8 @@ def store(database, settings, core, doc, data):
     values.update(
         mots_cles_auto=enrich.auto_keywords(title, f"{abstract or ''} {body}", lang, df, n_docs),
         nb_pages=data["nb_pages"], ocr=int(data["ocr"]), confiance=data["confiance"], ecarts=gaps,
-        sommaire=data["sommaire"], statut="A_VERIFIER", version_pipeline=PIPELINE_VERSION,
-        message="; ".join(data["avertissements"]) or None,
+        sommaire=data["sommaire"], statut="A_VERIFIER", etape="TERMINE", extraction_json=None,
+        version_pipeline=PIPELINE_VERSION, message="; ".join(data["avertissements"]) or None,
     )
     if "axes" not in doc["champs_manuels"]:
         values["axes"] = enrich.propose_axes(f"{title} {abstract or body[:5000]} {keywords_text}",
@@ -153,6 +162,7 @@ class Worker(threading.Thread):
         super().__init__(daemon=True, name="search-worker")
         self.database, self.settings, self.core = database, settings, core
         self.wake, self.stopping = threading.Event(), False
+        self._last_alerts = 0.0
 
     def run(self):
         with self.database.connect() as con:          # reprise apres un arret brutal
@@ -164,6 +174,9 @@ class Worker(threading.Thread):
                 if row:
                     process(self.database, self.settings, self.core, row["id"])
                     continue
+                if time.monotonic() - self._last_alerts >= 3600:
+                    notify.run_alerts(self.database, self.settings)
+                    self._last_alerts = time.monotonic()
             except Exception:
                 log.exception("File de traitement")
             self.wake.wait(2)

@@ -22,6 +22,7 @@ export interface Suggestion { texte: string; type: string; }
 export interface DocumentDetail extends DocumentRow {
   resumes: { langue: string; origine: string; texte: string }[];
   mots_cles: string[]; sommaire: { titre: string; page: number }[]; nb_pages: number; bibtex: string;
+  annexes?: { id: number; nom_origine: string; taille: number }[];
 }
 
 export interface AdminDocument {
@@ -36,6 +37,7 @@ export interface AdminDocument {
   versions: { version: number; nom_origine: string; courant: number; antivirus: string; televerse_le: string }[];
   journal: { date: string; action: string; statut: string; message: string | null }[];
   doublons_possibles: { id: number; titre: string }[];
+  annexes?: { id: number; nom_origine: string; taille: number; cree_le: string }[];
 }
 
 export interface LexiqueTerme { id?: number; terme: string; variantes: string[]; axe: string | null; }

@@ -98,6 +98,12 @@ export class RapportService {
   getVersions(annee: number): Observable<RapportVersion[]> {
     return this.http.get<RapportVersion[]>(`${BASE}/${annee}/versions`);
   }
+  getDownloads(annee: number): Observable<Array<{
+    id: number; rapportId: number; version: number; nomFichier: string;
+    utilisateur: string; format: string; telechargeLe: string; ip: string | null;
+  }>> {
+    return this.http.get<any[]>(`${BASE}/${annee}/downloads`);
+  }
   downloadVersionBlob(versionId: number, format?: 'docx' | 'pdf' | 'xlsx' | 'zip'): Observable<Blob> {
     let params = new HttpParams();
     if (format) params = params.set('format', format);

@@ -37,6 +37,40 @@
     <p class="meta">"expression exacte" · mot1 OU mot2 · mot1 SAUF mot2 · début* · auteur:Nom · annee:2025</p>
   </details>
 
+  <details class="card" style="margin-bottom:16px">
+    <summary style="cursor:pointer;font-weight:600">Poser une question sur les documents (Q&amp;A avec citations)</summary>
+    <form (ngSubmit)="ask()" style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+      <input name="askQuestion" class="input-modern" style="flex:1;min-width:240px" [(ngModel)]="askQuestion"
+             placeholder="Ex. : Quelles méthodes sont utilisées pour le tatouage vidéo ?">
+      <button type="submit" class="btn-primary-modern" [disabled]="askLoading || askQuestion.trim().length < 3">
+        {{ askLoading ? 'Analyse…' : 'Interroger' }}
+      </button>
+    </form>
+    <div *ngIf="askResult as ar" style="margin-top:12px">
+      <div class="meta"><em>{{ ar.avertissement }}</em></div>
+      <p style="white-space:pre-line;margin:8px 0">{{ ar.reponse }}</p>
+      <div *ngIf="ar.citations.length" class="meta">
+        <strong>Sources :</strong>
+        <span *ngFor="let c of ar.citations; let last = last">
+          <a [routerLink]="['/documents', c.document_id]">{{ c.titre }}</a><span *ngIf="c.page"> (p. {{ c.page }})</span><span *ngIf="!last"> · </span>
+        </span>
+      </div>
+    </div>
+  </details>
+
+  <div *ngIf="auth.isLoggedIn()" style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button type="button" class="btn-secondary-modern" *ngIf="q.trim().length >= 2" (click)="saveAlert()">
+      <i class="fas fa-bell"></i> Créer une alerte pour « {{ q }} »
+    </button>
+    <span class="meta" *ngIf="alerteMsg">{{ alerteMsg }}</span>
+    <span class="meta" *ngIf="alertes.length">Mes alertes :
+      <span *ngFor="let a of alertes" class="pill gray" style="margin-right:6px">
+        <a routerLink="/recherche" [queryParams]="{ q: a.requete, mode: a.mode || null }">{{ a.requete }}</a>
+        <button type="button" class="linklike" aria-label="Supprimer l'alerte" (click)="removeAlert(a.id)" style="margin-left:4px">×</button>
+      </span>
+    </span>
+  </div>
+
   <div class="alert-form error" *ngIf="indisponible" role="alert">
     Le moteur de recherche est indisponible. Vérifiez que search-service est démarré (port 8086).
   </div>

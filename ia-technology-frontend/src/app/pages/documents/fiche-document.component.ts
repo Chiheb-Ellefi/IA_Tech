@@ -42,6 +42,22 @@ export class FicheDocumentComponent implements OnInit {
     this.service.fileLink(this.doc!.id).subscribe(r => window.location.assign(this.service.absolute(r.url)));
   }
 
+  openPage(page: number): void {
+    this.service.fileLink(this.doc!.id).subscribe(r => {
+      window.open(`${this.service.absolute(r.url)}&apercu=true#page=${page}`, '_blank', 'noopener');
+    });
+  }
+
+  downloadAnnexe(annexe: { id: number; nom_origine: string }): void {
+    this.service.downloadAnnexe(this.doc!.id, annexe.id).subscribe(blob => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = annexe.nom_origine;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  }
+
   copier(): void {
     const d = this.doc!;
     const ref = `${d.auteurs.filter(a => a.role === 'auteur').map(a => a.nom).join(', ')} (${d.annee ?? 's.d.'}). ${d.titre}.`

@@ -43,9 +43,29 @@ class Links:
         return hmac.new(self.secret, f"{doc_id}:{expires}".encode(), hashlib.sha256).hexdigest()
 
 
+def load_engine_settings(database, settings):
+    with database.connect() as con:
+        rows = {r["cle"]: r["valeur"] for r in con.execute("SELECT cle, valeur FROM parametres_moteur")}
+    if "weights" in rows:
+        vals = json.loads(rows["weights"])
+        if len(vals) == 6:
+            settings.weights = tuple(float(x) for x in vals)
+    if "semantic_threshold" in rows:
+        settings.semantic_threshold = float(rows["semantic_threshold"])
+    if "rrf_k" in rows:
+        settings.rrf_k = int(rows["rrf_k"])
+    if "semantic_model" in rows:
+        settings.semantic_model = rows["semantic_model"]
+    if "recency_bonus" in rows:
+        settings.recency_bonus = float(rows["recency_bonus"])
+    if "cross_encoder_model" in rows:
+        settings.cross_encoder_model = rows["cross_encoder_model"]
+
+
 def create_app(settings=None, core=None):
     settings = settings or Settings()
     database = db.Database(settings.db_path)
+    load_engine_settings(database, settings)
     seed_lexicon(database)
     core = core or CoreClient(settings.core_url)
     worker = Worker(database, settings, core)

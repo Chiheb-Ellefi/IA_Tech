@@ -5,6 +5,7 @@ import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 import { Subject, Subscription, of } from 'rxjs';
 import { catchError, debounceTime, switchMap } from 'rxjs/operators';
 import { DocumentSearchService } from '../../services/document-search.service';
+import { AuthService } from '../../services/auth.service';
 import { DocumentRow, SearchResponse, Suggestion, TYPES_DOCUMENT } from '../../models/document.model';
 
 const FACETS: [string, string][] = [['type', 'Type'], ['annee', 'Année'], ['axe', 'Axe de recherche'], ['langue', 'Langue'],
@@ -32,14 +33,20 @@ export class RechercheComponent implements OnInit, OnDestroy {
   loading = false;
   indisponible = false;
   filtresOuverts = window.innerWidth > 900;
+  askQuestion = '';
+  askLoading = false;
+  askResult: { reponse: string; citations: { document_id: number; titre: string; page: number | null; extrait: string }[]; avertissement: string; mode: string } | null = null;
+  alertes: { id: number; requete: string; mode: string | null; frequence: string }[] = [];
+  alerteMsg = '';
 
   private typing = new Subject<string>();
   private searching = new Subject<Record<string, any>>();
   private subs = new Subscription();
 
-  constructor(private service: DocumentSearchService, private route: ActivatedRoute, private router: Router) {}
+  constructor(private service: DocumentSearchService, private route: ActivatedRoute, private router: Router, public auth: AuthService) {}
 
   ngOnInit(): void {
+    if (this.auth.isLoggedIn()) this.loadAlerts();
     this.subs.add(this.typing.pipe(
       debounceTime(150),
       switchMap(q => q.length < 2 ? of({ suggestions: [] }) : this.service.suggest(q).pipe(catchError(() => of({ suggestions: [] }))))
@@ -120,5 +127,32 @@ export class RechercheComponent implements OnInit, OnDestroy {
       link.click();
       URL.revokeObjectURL(link.href);
     });
+  }
+
+  ask(): void {
+    const q = this.askQuestion.trim();
+    if (q.length < 3) return;
+    this.askLoading = true;
+    this.service.ask(q).subscribe({
+      next: r => { this.askResult = r; this.askLoading = false; },
+      error: () => { this.askLoading = false; }
+    });
+  }
+
+  loadAlerts(): void {
+    this.service.alerts().subscribe({ next: a => this.alertes = a, error: () => {} });
+  }
+
+  saveAlert(): void {
+    const q = this.q.trim();
+    if (q.length < 2) return;
+    this.service.saveAlert(q, this.mode).subscribe({
+      next: () => { this.alerteMsg = `Alerte enregistrée pour « ${q} ».`; this.loadAlerts(); },
+      error: () => {}
+    });
+  }
+
+  removeAlert(id: number): void {
+    this.service.deleteAlert(id).subscribe({ next: () => this.loadAlerts(), error: () => {} });
   }
 }

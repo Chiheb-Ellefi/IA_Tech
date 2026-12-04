@@ -24,6 +24,7 @@ public class PublicationDTO {
     private String doi;
     private Integer citations;
     private String fichierUrl;
+    private Long documentId;
     private String motsCles;
 
     // ─── cahier des charges §3.7 / F7 ───

@@ -9,3 +9,21 @@
     &[aria-selected="true"] { color: var(--color-primary-dark); border-bottom-color: var(--color-primary); } } }
 h2 { font-size: 18px; margin: 20px 0 10px; }
 .bio { white-space: pre-line; }
+
+.scholar-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .scholar-layout { grid-template-columns: 1fr; } }
+.scholar-aside { display: flex; flex-direction: column; gap: 16px; }
+.scholar-card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 16px; }
+.scholar-title { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+.metrics-table { width: 100%; border-collapse: collapse; font-size: 14px;
+  th { text-align: left; font-weight: 500; color: var(--color-text-secondary); padding: 5px 0; border-bottom: 1px solid var(--color-border); }
+  td { text-align: right; font-weight: 700; padding: 5px 0; border-bottom: 1px solid var(--color-border); } }
+.hist-wrap { margin-top: 14px; }
+.hist-caption { font-size: 12px; margin-bottom: 8px; }
+.hist { display: flex; align-items: flex-end; gap: 8px; height: 96px; padding-top: 18px; }
+.hist-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.hist-val { font-size: 11px; color: var(--color-text-secondary); }
+.hist-bar-bg { width: 100%; max-width: 24px; height: 54px; display: flex; align-items: flex-end; background: #f1f5f9; border-radius: 4px; overflow: hidden; }
+.hist-bar { width: 100%; background: var(--color-primary); border-radius: 4px 4px 0 0; }
+.hist-yr { font-size: 11px; color: var(--color-text-secondary); }
+.coauthor-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }

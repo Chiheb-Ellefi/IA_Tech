@@ -33,6 +33,11 @@ class Settings:
         self.antivirus_cmd = env("ANTIVIRUS_CMD", "")          # ex. "clamdscan --no-summary"
         self.semantic_model = env("SEMANTIC_MODEL", "")        # ex. "intfloat/multilingual-e5-small"
         self.semantic_threshold = float(env("SEMANTIC_THRESHOLD", "0.80"))
+        self.rrf_k = int(env("RRF_K", "60"))
+        self.recency_bonus = float(env("RECENCY_BONUS", "0.0"))
+        self.cross_encoder_model = env("CROSS_ENCODER_MODEL", "")
+        self.ollama_url = env("OLLAMA_URL", "http://localhost:11434").rstrip("/")
+        self.ollama_model = env("OLLAMA_MODEL", "")
         self.run_worker = env("RUN_WORKER", "1") == "1"
         # Ponderation des champs (cahier 26.2) : titre, mots-cles, resume, auteurs, texte, bibliographie
         self.weights = tuple(float(x) for x in env("FIELD_WEIGHTS", "3,2.5,2,2,1,0.2").split(","))

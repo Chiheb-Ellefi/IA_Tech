@@ -14,6 +14,13 @@
       <button *ngIf="publication.fichierUrl" (click)="downloadPdf(publication)" class="btn-primary-modern">
         <i class="fas fa-cloud-arrow-down"></i> Télécharger le PDF
       </button>
+      <a *ngIf="linkedDocuments.length" [routerLink]="['/documents', linkedDocuments[0].id]" class="btn-secondary-modern">
+        <i class="fas fa-magnifying-glass"></i> Fiche documentaire
+      </a>
+      <button *ngIf="!publication.fichierUrl && linkedDocuments.length && linkedDocuments[0].telechargeable"
+              (click)="downloadDocument(linkedDocuments[0])" class="btn-primary-modern">
+        <i class="fas fa-cloud-arrow-down"></i> Télécharger le PDF
+      </button>
     </div>
 
     <!-- Main Card -->
@@ -85,6 +92,26 @@
           </div>
           <i class="fas fa-chevron-right author-arrow"></i>
         </a>
+      </div>
+    </div>
+
+    <!-- Document(s) indexé(s) -->
+    <div class="pub-section-block" *ngIf="linkedDocuments.length > 0">
+      <h3 class="pub-section-heading">
+        <i class="fas fa-file-pdf"></i> Document indexé dans le moteur ({{ linkedDocuments.length }})
+      </h3>
+      <div class="rec-grid">
+        <div *ngFor="let doc of linkedDocuments" class="rec-card">
+          <div class="rec-title">
+            <a [routerLink]="['/documents', doc.id]">{{ doc.titre }}</a>
+          </div>
+          <div class="rec-meta" style="display:flex;gap:12px;align-items:center;margin-top:6px">
+            <span>{{ doc.type }}</span>
+            <button *ngIf="doc.telechargeable" type="button" class="btn-secondary-modern" (click)="downloadDocument(doc)">
+              Télécharger le PDF
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 

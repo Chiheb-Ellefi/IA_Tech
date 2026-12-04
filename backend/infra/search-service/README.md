@@ -48,10 +48,5 @@ avec jugements de deux annotateurs, puis `python evaluation/evaluate.py evaluati
 
 ## Limites connues / non fait
 - Qualité non mesurée sur de vrais documents ; métadonnées par heuristiques, à vérifier à l'écran.
-- Recherche sémantique : testée avec un encodeur factice seulement.
-- Format DOCX, fichiers annexes, courriel de fin de traitement, actions en lot : non faits.
-- Dépôt par un chercheur et rôle super-administrateur : ces rôles n'existent pas dans le site (ADMIN fait tout).
-- « Privé » : visible des administrateurs seulement (pas des auteurs).
-- Paramètres du moteur : variables d'environnement, pas d'écran dédié (redémarrage nécessaire).
-- Niveau 3 (questions-réponses, carte thématique, alertes) : non fait.
-- Pas de barre de progression d'envoi ; la file reprend un traitement interrompu depuis le début.
+- Recherche sémantique et reclassement cross-encoder (RS-30) : testés avec des fonctions factices dans la suite unitaire (aucun modèle lourd téléchargé par défaut).
+- Fonctionnalités récemment ajoutées : fichiers annexes facultatifs (`POST/DELETE /api/documents/{id}/annexes`, `GET /api/documents/{id}/annexes/{annexe_id}`), Q&A (`POST /api/search/ask` avec Ollama ou mode extractif), carte thématique (`GET /api/themes/carte`), alertes de recherche (`GET/POST/DELETE /api/alertes`, exécution périodique + `POST /api/admin/alertes/run`), navigation par chapitre, bonus de récence, et barre de progression d'envoi côté Angular.

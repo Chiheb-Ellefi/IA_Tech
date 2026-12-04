@@ -40,11 +40,23 @@
         <button type="button" class="btn-secondary-modern" (click)="copier()">{{ copie ? 'Référence copiée' : 'Copier la référence' }}</button>
         <a class="btn-secondary-modern" *ngIf="d.fiche_type === 'publication'" [routerLink]="['/publications', d.fiche_id]">Fiche publication</a>
       </div>
+
+      <div *ngIf="d.annexes?.length" style="margin-top:12px">
+        <strong>Fichiers annexes :</strong>
+        <button *ngFor="let ax of d.annexes" type="button" class="linklike" style="margin-left:8px" (click)="downloadAnnexe(ax)">
+          <i class="fas fa-paperclip"></i> {{ ax.nom_origine }}
+        </button>
+      </div>
     </article>
 
     <article class="card" *ngIf="d.sommaire.length">
       <h2>Table des matières</h2>
-      <div *ngFor="let s of d.sommaire">{{ s.titre }} <span class="meta">— p. {{ s.page }}</span></div>
+      <div *ngFor="let s of d.sommaire">
+        <button *ngIf="d.telechargeable; else plainChap" type="button" class="linklike" (click)="openPage(s.page)">
+          {{ s.titre }} <span class="meta">— p. {{ s.page }}</span>
+        </button>
+        <ng-template #plainChap>{{ s.titre }} <span class="meta">— p. {{ s.page }}</span></ng-template>
+      </div>
     </article>
 
     <h2 *ngIf="similaires.length">Documents similaires</h2>

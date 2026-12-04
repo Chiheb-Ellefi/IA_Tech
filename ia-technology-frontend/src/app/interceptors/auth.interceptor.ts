@@ -67,7 +67,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           break;
         default:
           if (err.status >= 400) {
-            const msg = err.error?.message || err.message || 'Une erreur est survenue';
+            const detail = Array.isArray(err.error?.detail)
+              ? err.error.detail.map((d: { msg?: string }) => d.msg).filter(Boolean).join(', ')
+              : err.error?.detail;
+            const msg = detail || err.error?.message || err.message || 'Une erreur est survenue';
             toast.showError(msg);
           }
       }

@@ -83,6 +83,10 @@ public class Publication {
     @Column(name = "fichier_url", length = 500)
     private String fichierUrl;
 
+    /** Identifiant du document indexé dans search-service (§28). */
+    @Column(name = "document_id")
+    private Long documentId;
+
     @Column(name = "mots_cles", length = 500)
     private String motsCles;
 

@@ -86,17 +86,21 @@
       <thead>
         <tr>
           <th>Rubrique</th>
-          <th class="num-col">Nombre</th>
+          <th class="num-col">{{ year }}</th>
+          <th class="num-col" *ngIf="prevSummary">{{ year - 1 }}</th>
+          <th class="num-col" *ngIf="prevSummary">Évolution</th>
         </tr>
       </thead>
       <tbody>
-        <ng-container *ngFor="let rub of summary.rubriques">
+        <ng-container *ngFor="let rub of summary.rubriques; let ri = index">
           <tr class="rub-header">
-            <td colspan="2"><strong>{{ rub.numero }}. {{ rub.titre }}</strong></td>
+            <td [attr.colspan]="prevSummary ? 4 : 2"><strong>{{ rub.numero }}. {{ rub.titre }}</strong></td>
           </tr>
-          <tr *ngFor="let l of rub.lignes">
+          <tr *ngFor="let l of rub.lignes; let li = index">
             <td>{{ l.libelle }}</td>
             <td class="num-col"><strong>{{ l.valeur }}</strong></td>
+            <td class="num-col" *ngIf="prevSummary">{{ prevValue(ri, li) }}</td>
+            <td class="num-col" *ngIf="prevSummary">{{ deltaLabel(ri, li, l.valeur) }}</td>
           </tr>
         </ng-container>
       </tbody>

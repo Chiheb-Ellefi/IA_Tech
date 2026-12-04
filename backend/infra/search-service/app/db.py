@@ -37,6 +37,8 @@ CREATE TABLE IF NOT EXISTS documents (
   ocr INTEGER NOT NULL DEFAULT 0,
   version_pipeline TEXT,
   tentatives INTEGER NOT NULL DEFAULT 0,
+  etape TEXT,
+  extraction_json TEXT,
   message TEXT,
   consultations INTEGER NOT NULL DEFAULT 0,
   cree_par TEXT,
@@ -97,6 +99,29 @@ CREATE TABLE IF NOT EXISTS requetes (
   duree_ms INTEGER NOT NULL,
   clic INTEGER
 );
+CREATE TABLE IF NOT EXISTS parametres_moteur (
+  cle TEXT PRIMARY KEY,
+  valeur TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS alertes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  utilisateur TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'UTILISATEUR',
+  requete TEXT NOT NULL,
+  mode TEXT,
+  frequence TEXT NOT NULL DEFAULT 'HEBDO',
+  derniere_execution TEXT,
+  cree_le TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS annexes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  document_id INTEGER NOT NULL REFERENCES documents(id),
+  nom_origine TEXT NOT NULL,
+  chemin TEXT NOT NULL,
+  taille INTEGER NOT NULL,
+  cree_le TEXT NOT NULL,
+  cree_par TEXT
+);
 """
 
 JSON_FIELDS = ("auteurs", "mots_cles", "mots_cles_auto", "axes", "sommaire", "confiance", "ecarts", "champs_manuels")
@@ -112,6 +137,15 @@ class Database:
         with self.connect() as con:
             con.execute("PRAGMA journal_mode=WAL")
             con.executescript(SCHEMA)
+            cols = {r[1] for r in con.execute("PRAGMA table_info(documents)")}
+            for col in ("etape", "extraction_json"):
+                if col not in cols:
+                    con.execute(f"ALTER TABLE documents ADD COLUMN {col} TEXT")
+            alert_cols = {r[1] for r in con.execute("PRAGMA table_info(alertes)")}
+            if "derniere_execution" not in alert_cols:
+                con.execute("ALTER TABLE alertes ADD COLUMN derniere_execution TEXT")
+            if "role" not in alert_cols:
+                con.execute("ALTER TABLE alertes ADD COLUMN role TEXT NOT NULL DEFAULT 'UTILISATEUR'")
 
     @contextmanager
     def connect(self):

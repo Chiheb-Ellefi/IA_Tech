@@ -37,7 +37,11 @@ def effective_visibility(doc, today=None):
 def visible_clause(user, settings):
     levels = allowed_levels(user, settings)          # constantes du code, jamais des saisies
     quoted = ",".join(f"'{v}'" for v in levels)
-    return f"d.statut = 'PUBLIE' AND {EFFECTIVE} IN ({quoted})", {"today": date.today().isoformat()}
+    params = {"today": date.today().isoformat()}
+    if user and user.get("email") and "PRIVE" not in levels:
+        params["viewer_email"] = user["email"]
+        return f"d.statut = 'PUBLIE' AND ({EFFECTIVE} IN ({quoted}) OR d.cree_par = :viewer_email)", params
+    return f"d.statut = 'PUBLIE' AND {EFFECTIVE} IN ({quoted})", params
 
 
 def snippets_allowed(doc, user, settings):
@@ -51,6 +55,8 @@ def can_download(doc, user, settings):
         return True
     if doc["statut"] != "PUBLIE":
         return False
+    if user and user.get("email") and doc.get("cree_par") == user["email"]:
+        return True
     return level == "PUBLIC" or (level == "INTERNE" and "INTERNE" in allowed_levels(user, settings))
 
 
@@ -398,9 +404,10 @@ def search(con, user, settings, q="", mode=None, filters=None, sort="pertinence"
                 bad = {r[0] for r in con.execute("SELECT rowid FROM doc_fts WHERE doc_fts MATCH ?", (banned,))}
                 order = [i for i in order if i not in bad]
             fused = Counter()
+            rrf_k = getattr(settings, "rrf_k", RRF_K)
             for ids in ([d["id"] for d in lexical], order):
                 for rank_, doc_id in enumerate(ids, 1):
-                    fused[doc_id] += 1 / (RRF_K + rank_)
+                    fused[doc_id] += 1 / (rrf_k + rank_)
             ranked = []
             for doc_id, score in fused.most_common():
                 ranked.append(documents[doc_id] | {"score": score})
@@ -413,6 +420,29 @@ def search(con, user, settings, q="", mode=None, filters=None, sort="pertinence"
                            snippets, correction=False)
             if retry["total"]:
                 return retry | {"requete": q, "corrigee": did_you_mean}
+
+    if ranked and expression is not None and semantic.rerank_available(settings):
+        top_docs = ranked[:50]
+        plain_q = " ".join(w for g in parse_query(q)[0] for w in g[0]["words"]) or q
+        candidates = [(d["id"], f"{d['titre']} {d['resume_fr'] or d['resume_en'] or d['resume_auto'] or ''}") for d in top_docs]
+        reranked = semantic.rerank(settings, plain_q, candidates)
+        if reranked:
+            for d in top_docs:
+                if d["id"] in reranked:
+                    d["score"] = reranked[d["id"]]
+                    contributions.setdefault(d["id"], {})["reclassement"] = round(reranked[d["id"]], 3)
+            ranked = sorted(top_docs, key=lambda d: -d["score"]) + ranked[50:]
+
+    recency_bonus = float(getattr(settings, "recency_bonus", 0.0) or 0.0)
+    if ranked and expression is not None and recency_bonus > 0 and sort == "pertinence":
+        current_year = date.today().year
+        for d in ranked:
+            if d.get("annee"):
+                decay = max(0.0, 1.0 - max(0, current_year - int(d["annee"])) / 10.0)
+                bonus = recency_bonus * decay
+                d["score"] += bonus
+                contributions.setdefault(d["id"], {})["recence"] = round(bonus, 3)
+        ranked.sort(key=lambda d: -d["score"])
 
     facets = {}
     for name in FACETS:                       # chaque facette ignore son propre filtre

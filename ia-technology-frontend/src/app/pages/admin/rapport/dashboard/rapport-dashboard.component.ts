@@ -19,6 +19,7 @@ export class RapportDashboardComponent implements OnInit {
 
   campagne: Campagne | null = null;
   summary: ReportSummary | null = null;
+  prevSummary: ReportSummary | null = null;
   checks: ReportChecks | null = null;
   regles: RegleRapport[] = [];
 
@@ -59,6 +60,12 @@ export class RapportDashboardComponent implements OnInit {
         this.loading = false;
         this.toast.showError('Erreur lors du chargement du récapitulatif');
       }
+    });
+
+    this.prevSummary = null;
+    this.rapportService.getSummary(this.year - 1).subscribe({
+      next: prev => (this.prevSummary = prev),
+      error: () => (this.prevSummary = null)
     });
 
     this.rapportService.getChecks(this.year).subscribe({
@@ -120,5 +127,20 @@ export class RapportDashboardComponent implements OnInit {
       case 'SAISIE_OUVERTE': return 'pill';
       default: return 'pill gray';
     }
+  }
+
+  prevValue(rubIdx: number, ligneIdx: number): string {
+    return this.prevSummary?.rubriques?.[rubIdx]?.lignes?.[ligneIdx]?.valeur ?? '—';
+  }
+
+  deltaLabel(rubIdx: number, ligneIdx: number, currentStr: string): string {
+    const prevStr = this.prevSummary?.rubriques?.[rubIdx]?.lignes?.[ligneIdx]?.valeur;
+    if (prevStr == null) return '—';
+    const cur = Number(String(currentStr).replace(',', '.'));
+    const prev = Number(String(prevStr).replace(',', '.'));
+    if (Number.isNaN(cur) || Number.isNaN(prev)) return '—';
+    const diff = cur - prev;
+    if (diff === 0) return '0';
+    return diff > 0 ? `+${diff}` : `${diff}`;
   }
 }

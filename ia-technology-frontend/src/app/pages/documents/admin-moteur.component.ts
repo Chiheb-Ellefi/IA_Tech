@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { DocumentSearchService } from '../../services/document-search.service';
 import { ToastService } from '../../services/toast.service';
 import { LexiqueTerme } from '../../models/document.model';
@@ -58,6 +59,28 @@ import { LexiqueTerme } from '../../models/document.model';
       </tbody>
     </table>
   </div>
+
+  <ng-container *ngIf="auth.isSuperAdmin() && engine">
+    <h2 style="margin-top:24px">Paramètres du moteur (super-administrateur)</h2>
+    <form class="card" (ngSubmit)="saveEngine()">
+      <div class="form-row-3">
+        <label class="meta">Poids Titre <input name="w0" type="number" step="0.1" min="0" class="input-modern" [(ngModel)]="engine.weights[0]"></label>
+        <label class="meta">Poids Mots-clés <input name="w1" type="number" step="0.1" min="0" class="input-modern" [(ngModel)]="engine.weights[1]"></label>
+        <label class="meta">Poids Résumé <input name="w2" type="number" step="0.1" min="0" class="input-modern" [(ngModel)]="engine.weights[2]"></label>
+        <label class="meta">Poids Auteurs <input name="w3" type="number" step="0.1" min="0" class="input-modern" [(ngModel)]="engine.weights[3]"></label>
+        <label class="meta">Poids Texte <input name="w4" type="number" step="0.1" min="0" class="input-modern" [(ngModel)]="engine.weights[4]"></label>
+        <label class="meta">Poids Bibliographie <input name="w5" type="number" step="0.1" min="0" class="input-modern" [(ngModel)]="engine.weights[5]"></label>
+      </div>
+      <div class="form-row-3" style="margin-top:10px">
+        <label class="meta">Seuil sémantique (0–1) <input name="st" type="number" step="0.01" min="0" max="1" class="input-modern" [(ngModel)]="engine.semantic_threshold"></label>
+        <label class="meta">Fusion RRF (k) <input name="rk" type="number" min="1" max="500" class="input-modern" [(ngModel)]="engine.rrf_k"></label>
+        <label class="meta">Modèle sémantique <input name="sm" class="input-modern" [(ngModel)]="engine.semantic_model" placeholder="intfloat/multilingual-e5-small"></label>
+        <label class="meta">Bonus récence <input name="rb" type="number" step="0.1" min="0" max="10" class="input-modern" [(ngModel)]="engine.recency_bonus"></label>
+        <label class="meta">Cross-encoder (RS-30) <input name="ce" class="input-modern" [(ngModel)]="engine.cross_encoder_model" placeholder="cross-encoder/ms-marco-MiniLM-L-6-v2"></label>
+      </div>
+      <div class="actions"><button type="submit" class="btn-primary-modern">Enregistrer les paramètres</button></div>
+    </form>
+  </ng-container>
 </div>`,
   styleUrls: ['./documents.scss']
 })
@@ -68,8 +91,9 @@ export class AdminMoteurComponent implements OnInit {
   terme = '';
   variantes = '';
   axe = '';
+  engine: { weights: number[]; semantic_threshold: number; rrf_k: number; semantic_model: string; recency_bonus: number; cross_encoder_model: string } | null = null;
 
-  constructor(private service: DocumentSearchService, private toast: ToastService) {}
+  constructor(private service: DocumentSearchService, private toast: ToastService, public auth: AuthService) {}
 
   ngOnInit(): void { this.load(); }
 
@@ -77,6 +101,17 @@ export class AdminMoteurComponent implements OnInit {
     this.service.indexStatus().subscribe(r => this.index = r);
     this.service.stats().subscribe(r => this.stats = r);
     this.service.lexique().subscribe(r => this.lexique = r);
+    if (this.auth.isSuperAdmin()) {
+      this.service.engineSettings().subscribe(r => this.engine = r);
+    }
+  }
+
+  saveEngine(): void {
+    if (!this.engine) return;
+    this.service.saveEngineSettings(this.engine).subscribe({
+      next: r => { this.engine = r; this.toast.showSuccess('Paramètres du moteur enregistrés'); },
+      error: err => this.toast.showError(err?.error?.detail || 'Enregistrement impossible')
+    });
   }
 
   rebuild(): void {

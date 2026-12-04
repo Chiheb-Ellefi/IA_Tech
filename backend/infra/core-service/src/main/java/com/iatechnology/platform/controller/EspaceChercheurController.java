@@ -1,15 +1,26 @@
 package com.iatechnology.platform.controller;
 
+import com.iatechnology.platform.dto.EtudiantDTO;
 import com.iatechnology.platform.dto.PublicationDTO;
 import com.iatechnology.platform.entity.Chercheur;
+import com.iatechnology.platform.entity.Doctorant;
+import com.iatechnology.platform.entity.Masterien;
 import com.iatechnology.platform.entity.Publication;
 import com.iatechnology.platform.entity.StatutPublication;
 import com.iatechnology.platform.entity.User;
 import com.iatechnology.platform.repository.ChercheurRepository;
+import com.iatechnology.platform.repository.DoctorantRepository;
+import com.iatechnology.platform.repository.MasterienRepository;
 import com.iatechnology.platform.repository.PublicationRepository;
+import com.iatechnology.platform.service.ChercheurActivityService;
+import com.iatechnology.platform.service.EtudiantService;
 import com.iatechnology.platform.service.PublicationService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -18,6 +29,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -34,6 +46,10 @@ public class EspaceChercheurController {
     private final ChercheurRepository chercheurs;
     private final PublicationRepository publications;
     private final PublicationService publicationService;
+    private final DoctorantRepository doctorants;
+    private final MasterienRepository masteriens;
+    private final EtudiantService etudiantService;
+    private final ChercheurActivityService activityService;
 
     public record Fiche(String telephone, String bureau, String specialite, String biographie, String photo,
                         String orcid, String googleScholarUrl, String researchGateUrl, String linkedinUrl) {}
@@ -85,6 +101,73 @@ public class EspaceChercheurController {
         return publicationService.updatePublication(id, prepare(dto, me));
     }
 
+    @GetMapping("/activity")
+    @Transactional(readOnly = true)
+    public ResponseEntity<byte[]> maFicheActivite(
+            @RequestParam(name = "year", defaultValue = "2025") int year,
+            @RequestParam(name = "format", defaultValue = "pdf") String format,
+            Authentication auth) {
+        Chercheur me = fiche(auth);
+        ChercheurActivityService.ActivityFile file = activityService.generate(me, year, format);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.parseMediaType(file.contentType()));
+        headers.setContentDisposition(ContentDisposition.attachment().filename(file.filename()).build());
+        return ResponseEntity.ok().headers(headers).body(file.bytes());
+    }
+
+    // ─── Encadrements (doctorants et mastériens, §7.3) ──────────────────────
+
+    @GetMapping("/encadrements")
+    @Transactional(readOnly = true)
+    public Map<String, Object> mesEncadrements(Authentication auth) {
+        Long meId = fiche(auth).getId();
+        return Map.of(
+                "doctorants", doctorants.findByDirecteurs_Id(meId),
+                "masteriens", masteriens.findByEncadrants_Id(meId)
+        );
+    }
+
+    @PostMapping("/doctorants")
+    public Doctorant ajouterDoctorant(@RequestBody EtudiantDTO dto, Authentication auth) {
+        return etudiantService.createDoctorant(prepareEtudiant(dto, fiche(auth)));
+    }
+
+    @PutMapping("/doctorants/{id}")
+    public Doctorant modifierDoctorant(@PathVariable("id") Long id, @RequestBody EtudiantDTO dto,
+                                       Authentication auth) {
+        Chercheur me = fiche(auth);
+        Doctorant existing = etudiantService.getDoctorantById(id);
+        if (existing.getDirecteurs().stream().noneMatch(c -> c.getId().equals(me.getId()))) {
+            throw new AccessDeniedException("Vous n'encadrez pas ce doctorant.");
+        }
+        return etudiantService.updateDoctorant(id, prepareEtudiant(dto, me));
+    }
+
+    @PostMapping("/masteriens")
+    public Masterien ajouterMasterien(@RequestBody EtudiantDTO dto, Authentication auth) {
+        return etudiantService.createMasterien(prepareEtudiant(dto, fiche(auth)));
+    }
+
+    @PutMapping("/masteriens/{id}")
+    public Masterien modifierMasterien(@PathVariable("id") Long id, @RequestBody EtudiantDTO dto,
+                                       Authentication auth) {
+        Chercheur me = fiche(auth);
+        Masterien existing = etudiantService.getMasterienById(id);
+        if (existing.getEncadrants().stream().noneMatch(c -> c.getId().equals(me.getId()))) {
+            throw new AccessDeniedException("Vous n'encadrez pas cet étudiant.");
+        }
+        return etudiantService.updateMasterien(id, prepareEtudiant(dto, me));
+    }
+
+    private static EtudiantDTO prepareEtudiant(EtudiantDTO dto, Chercheur me) {
+        Set<Long> ids = dto.getEncadrantIds() == null ? new HashSet<>() : new HashSet<>(dto.getEncadrantIds());
+        ids.add(me.getId());
+        dto.setEncadrantIds(ids);
+        // Le CIN reste géré exclusivement par l'administration (§18).
+        dto.setCin(null);
+        return dto;
+    }
+
     private static PublicationDTO prepare(PublicationDTO dto, Chercheur me) {
         dto.setStatut("BROUILLON".equals(dto.getStatut()) ? StatutPublication.BROUILLON.name() : StatutPublication.SOUMIS.name());
         Set<Long> ids = dto.getChercheurIds() == null ? new HashSet<>() : new HashSet<>(dto.getChercheurIds());
@@ -98,9 +181,7 @@ public class EspaceChercheurController {
 
     private Chercheur fiche(Authentication auth) {
         String email = ((User) auth.getPrincipal()).getEmail();
-        return chercheurs.findAll().stream()
-                .filter(c -> c.getEmail() != null && c.getEmail().equalsIgnoreCase(email))
-                .findFirst()
+        return chercheurs.findFirstByEmailIgnoreCase(email)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Aucune fiche chercheur avec l'adresse " + email + ". Demandez à l'administration de la renseigner."));
     }

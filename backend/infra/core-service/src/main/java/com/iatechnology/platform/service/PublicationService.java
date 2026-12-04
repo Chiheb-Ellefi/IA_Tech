@@ -193,6 +193,9 @@ public class PublicationService {
         publication.setDoi(dto.getDoi());
         publication.setCitations(dto.getCitations() == null || dto.getCitations() < 0 ? null : dto.getCitations());
         publication.setFichierUrl(dto.getFichierUrl());
+        if (dto.getDocumentId() != null) {
+            publication.setDocumentId(dto.getDocumentId());
+        }
         publication.setMotsCles(dto.getMotsCles());
         publication.setVenue(dto.getVenue());
         publication.setAnnee(dto.getAnnee());

@@ -75,6 +75,9 @@
             <select id="apr" name="apres" class="form-select" [(ngModel)]="d.visibilite_apres"><option [ngValue]="null">—</option><option *ngFor="let v of visibilites | keyvalue" [value]="v.key">{{ v.value }}</option></select></div>
         </div>
         <label class="form-check-line"><input type="checkbox" name="attestation" [(ngModel)]="d.attestation"> J'ai le droit de diffuser ce fichier</label>
+        <p class="warn" *ngIf="(d.visibilite === 'PUBLIC' || d.visibilite_apres === 'PUBLIC') && !d.attestation">
+          Obligatoire pour la diffusion publique du fichier complet : cochez « J'ai le droit de diffuser ce fichier » ou choisissez « Public – résumé seul » ou « Interne ».
+        </p>
 
         <div class="form-actions">
           <button type="button" class="btn-secondary-modern" (click)="reprocess()">Relancer le traitement</button>
@@ -82,6 +85,14 @@
           <button type="submit" class="btn-secondary-modern">Enregistrer le brouillon</button>
           <button type="button" class="btn-primary-modern" [disabled]="d.statut === 'ECHEC' || d.statut === 'EN_TRAITEMENT' || d.statut === 'TELEVERSE'" (click)="publish()">Publier</button>
         </div>
+
+        <details><summary>Fichiers annexes ({{ d.annexes?.length || 0 }})</summary>
+        <div class="gallery-edit" *ngFor="let ax of d.annexes || []">
+          <span>{{ ax.nom_origine }} <span class="meta">({{ (ax.taille / 1024) | number:'1.0-1' }} Ko)</span></span>
+          <button type="button" class="linklike" (click)="removeAnnexe(ax.id)">Supprimer</button>
+        </div>
+        <label class="form-label">Ajouter une annexe <input type="file" (change)="addAnnexe($any($event.target).files)"></label>
+        </details>
 
         <details><summary>Versions et journal</summary>
         <div class="meta" *ngFor="let v of d.versions">v{{ v.version }} — {{ v.nom_origine }} {{ v.courant ? '(courante)' : '' }} · antivirus : {{ v.antivirus === 'SAIN' ? 'sain' : 'non analysé' }}</div>

@@ -31,7 +31,7 @@
           <option [ngValue]="true">Final (campagne clôturée & 0 bloquant)</option>
         </select>
       </div>
-      <div class="form-group-field">
+      <div class="form-group-field" *ngIf="auth.isSuperAdmin()">
         <label>Confidentialité CIN</label>
         <label class="form-check-line mt-2">
           <input type="checkbox" [(ngModel)]="withCin" />
@@ -81,9 +81,14 @@
             <td>{{ formatSize(v.taille) }}</td>
             <td><code class="sha-code" [title]="v.sha256">{{ v.sha256.slice(0, 12) }}…</code></td>
             <td class="row-actions">
-              <button type="button" class="btn-outline-sm" (click)="download(v, 'docx')">DOCX</button>
-              <button type="button" class="btn-outline-sm" (click)="download(v, 'pdf')">PDF</button>
-              <button type="button" class="btn-outline-sm" (click)="download(v, 'zip')">ZIP</button>
+              <ng-container *ngIf="!v.avecCin || auth.isSuperAdmin(); else cinRestricted">
+                <button type="button" class="btn-outline-sm" (click)="download(v, 'docx')">DOCX</button>
+                <button type="button" class="btn-outline-sm" (click)="download(v, 'pdf')">PDF</button>
+                <button type="button" class="btn-outline-sm" (click)="download(v, 'zip')">ZIP</button>
+              </ng-container>
+              <ng-template #cinRestricted>
+                <span class="cell-sub">Réservé super-admin</span>
+              </ng-template>
             </td>
           </tr>
         </tbody>
@@ -103,13 +108,14 @@
     </div>
 
     <div class="form-card wide-card">
-      <h3 class="chart-title">Historique des téléchargements (session)</h3>
-      <p class="cell-sub">Chaque téléchargement est également journalisé côté serveur.</p>
+      <h3 class="chart-title">{{ auth.isSuperAdmin() ? 'Historique des téléchargements' : 'Historique des téléchargements (session)' }}</h3>
+      <p class="cell-sub">Chaque téléchargement est journalisé côté serveur.</p>
       <div class="empty-state" *ngIf="downloadHistory.length === 0">Aucun téléchargement effectué.</div>
       <ul class="history-list" *ngIf="downloadHistory.length > 0">
         <li *ngFor="let h of downloadHistory">
           <span class="pill">{{ h.format }}</span>
           <span>{{ h.fichier }}</span>
+          <span class="cell-sub" *ngIf="h.utilisateur">{{ h.utilisateur }} · </span>
           <span class="cell-sub">{{ h.date }}</span>
         </li>
       </ul>

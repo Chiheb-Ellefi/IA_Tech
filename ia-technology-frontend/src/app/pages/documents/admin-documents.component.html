@@ -36,6 +36,10 @@
       <button type="button" class="btn-primary-modern" [disabled]="!fichiers.length || envoi" (click)="upload()">
         <i class="fas fa-upload"></i> {{ envoi ? 'Envoi…' : 'Envoyer' }}
       </button>
+      <div *ngIf="envoi && progress !== null" style="display:flex;align-items:center;gap:8px;min-width:180px">
+        <progress [value]="progress" max="100" aria-label="Progression du téléversement"></progress>
+        <span class="meta">{{ progress }} %</span>
+      </div>
     </div>
     <div class="alert-form" *ngFor="let r of resultats" [class.error]="r.erreur" [class.success]="!r.erreur">
       {{ r.fichier }} : {{ r.erreur || 'reçu, traitement en file (document n° ' + r.id + ')' }}
@@ -47,11 +51,26 @@
     <button type="button" class="chip" *ngFor="let s of statuts | keyvalue" [class.active]="statut === s.key" (click)="statut = s.key; load()">{{ s.value }}</button>
   </div>
 
+  <div class="card" *ngIf="selected.size" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+    <strong>{{ selected.size }} sélectionné(s) :</strong>
+    <button type="button" class="btn-secondary-modern" (click)="runBatch('publish')">Publier</button>
+    <button type="button" class="btn-secondary-modern" (click)="runBatch('reprocess')">Relancer</button>
+    <button type="button" class="btn-secondary-modern" (click)="runBatch('withdraw')">Retirer</button>
+    <select class="form-select" style="width:auto" aria-label="Visibilité du lot" [(ngModel)]="batchVisibility">
+      <option *ngFor="let v of visibilites | keyvalue" [value]="v.key">{{ v.value }}</option>
+    </select>
+    <button type="button" class="btn-secondary-modern" (click)="runBatch('visibility')">Appliquer visibilité</button>
+  </div>
+
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Titre</th><th>Type</th><th>Année</th><th>Statut</th><th>Visibilité</th><th></th></tr></thead>
+      <thead><tr>
+        <th><input type="checkbox" aria-label="Tout sélectionner" [checked]="documents.length > 0 && selected.size === documents.length" (change)="toggleAll($any($event.target).checked)"></th>
+        <th>Titre</th><th>Type</th><th>Année</th><th>Statut</th><th>Visibilité</th><th></th>
+      </tr></thead>
       <tbody>
         <tr *ngFor="let d of documents">
+          <td><input type="checkbox" [attr.aria-label]="'Sélectionner ' + d.titre" [checked]="selected.has(d.id)" (change)="toggleOne(d.id, $any($event.target).checked)"></td>
           <td>{{ d.titre }}<span class="cell-sub" *ngIf="d.message">{{ d.message }}</span></td>
           <td>{{ types[d.type] }}</td>
           <td>{{ d.annee }}</td>

@@ -46,6 +46,9 @@ public class SignedReportController {
         if (!FORMATS.contains(format)) {
             throw new IllegalArgumentException("Format inconnu : " + format);
         }
+        boolean superAdmin = auth != null && auth.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_SUPER_ADMIN".equals(a.getAuthority()));
+        reports.assertCanAccessVersion(versionId, superAdmin);
         long expiresAt = Instant.now().getEpochSecond() + TTL_SECONDS;
         String email = ((User) auth.getPrincipal()).getEmail();
         String token = links.sign(new SignedLink.Claims(versionId, format, email, expiresAt));
@@ -62,7 +65,8 @@ public class SignedReportController {
                 .orElseThrow(() -> new AccessDeniedException("Accès refusé."));
 
         ReportGenerationService.DownloadResult res = reports.download(
-                claims.versionId(), claims.format(), user.getUsername(), request.getRemoteAddr());
+                claims.versionId(), claims.format(), user.getUsername(), request.getRemoteAddr(),
+                user.getRole() == Role.SUPER_ADMIN);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.parseMediaType(res.contentType()));

@@ -19,6 +19,7 @@ import com.iatechnology.platform.repository.RapportGenereRepository;
 import com.iatechnology.platform.repository.TelechargementRapportRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,6 +51,9 @@ public class ReportGenerationService {
     private String storageDir;
 
     public record DownloadResult(byte[] bytes, String filename, String contentType) {}
+
+    public record TelechargementDTO(Long id, Long rapportId, Integer version, String nomFichier,
+                                    String utilisateur, String format, java.time.LocalDateTime telechargeLe, String ip) {}
 
     @Transactional
     public RapportVersionDTO generate(int year, String formatStr, boolean isFinal, boolean withCin, String username) {
@@ -130,6 +134,23 @@ public class ReportGenerationService {
     }
 
     @Transactional(readOnly = true)
+    public List<TelechargementDTO> listDownloads(int year) {
+        return telechargementRapportRepository.findByRapportGenereCampagneAnneeOrderByTelechargeLeDesc(year)
+                .stream()
+                .map(t -> new TelechargementDTO(
+                        t.getId(),
+                        t.getRapportGenere().getId(),
+                        t.getRapportGenere().getVersion(),
+                        t.getRapportGenere().getNomFichier(),
+                        t.getUtilisateur(),
+                        t.getFormat(),
+                        t.getTelechargeLe(),
+                        t.getIp()
+                ))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public List<RapportVersionDTO> listVersions(int year) {
         return rapportGenereRepository.findByCampagneAnneeOrderByVersionDescGenereLeDesc(year)
                 .stream()
@@ -137,10 +158,27 @@ public class ReportGenerationService {
                 .toList();
     }
 
-    @Transactional
-    public DownloadResult download(Long versionId, String requestedFormatStr, String username, String ip) {
+    @Transactional(readOnly = true)
+    public void assertCanAccessVersion(Long versionId, boolean superAdmin) {
         RapportGenere rg = rapportGenereRepository.findById(versionId)
                 .orElseThrow(() -> new EntityNotFoundException("Version de rapport introuvable : " + versionId));
+        if (rg.isAvecCin() && !superAdmin) {
+            throw new AccessDeniedException("La version complète avec numéros de CIN est réservée au super-administrateur.");
+        }
+    }
+
+    @Transactional
+    public DownloadResult download(Long versionId, String requestedFormatStr, String username, String ip) {
+        return download(versionId, requestedFormatStr, username, ip, true);
+    }
+
+    @Transactional
+    public DownloadResult download(Long versionId, String requestedFormatStr, String username, String ip, boolean superAdmin) {
+        RapportGenere rg = rapportGenereRepository.findById(versionId)
+                .orElseThrow(() -> new EntityNotFoundException("Version de rapport introuvable : " + versionId));
+        if (rg.isAvecCin() && !superAdmin) {
+            throw new AccessDeniedException("La version complète avec numéros de CIN est réservée au super-administrateur.");
+        }
 
         FormatRapport reqFormat = (requestedFormatStr == null || requestedFormatStr.isBlank())
                 ? rg.getFormat()

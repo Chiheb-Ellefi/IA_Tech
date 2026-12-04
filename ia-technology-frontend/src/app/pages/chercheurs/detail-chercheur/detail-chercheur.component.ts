@@ -85,10 +85,47 @@ export class DetailChercheurComponent implements OnInit {
     });
   }
 
-  /** Total des citations saisies et indice h (h publications citées au moins h fois). */
-  get citations(): { total: number; h: number } {
+  /** Total des citations saisies, indice h et indice i10 (style Google Scholar, p. 57). */
+  get citations(): { total: number; h: number; i10: number } {
     const counts = this.publications.map(p => p.citations || 0).sort((a, b) => b - a);
-    return { total: counts.reduce((a, b) => a + b, 0), h: counts.filter((c, i) => c >= i + 1).length };
+    return {
+      total: counts.reduce((a, b) => a + b, 0),
+      h: counts.filter((c, i) => c >= i + 1).length,
+      i10: counts.filter(c => c >= 10).length
+    };
+  }
+
+  get scholarHistogram(): { year: number; value: number; pct: number; label: string }[] {
+    const byYear = new Map<number, { cit: number; pubs: number }>();
+    for (const p of this.publications) {
+      const y = yearOf(p);
+      if (!y) continue;
+      const cur = byYear.get(y) ?? { cit: 0, pubs: 0 };
+      cur.cit += p.citations || 0;
+      cur.pubs += 1;
+      byYear.set(y, cur);
+    }
+    const useCitations = this.citations.total > 0;
+    const entries = [...byYear.entries()].sort((a, b) => a[0] - b[0]).slice(-8);
+    const max = Math.max(1, ...entries.map(([, v]) => (useCitations ? v.cit : v.pubs)));
+    return entries.map(([year, v]) => {
+      const value = useCitations ? v.cit : v.pubs;
+      return { year, value, pct: Math.round((value / max) * 100), label: useCitations ? 'citations' : 'publications' };
+    });
+  }
+
+  get coauthors(): { id: number; nom: string; grade?: string; count: number }[] {
+    const meId = this.chercheur?.id;
+    const map = new Map<number, { id: number; nom: string; grade?: string; count: number }>();
+    for (const p of this.publications) {
+      for (const c of p.chercheurs || []) {
+        if (!c.id || c.id === meId) continue;
+        const cur = map.get(c.id) ?? { id: c.id, nom: `${c.prenom} ${c.nom}`, grade: c.grade, count: 0 };
+        cur.count += 1;
+        map.set(c.id, cur);
+      }
+    }
+    return [...map.values()].sort((a, b) => b.count - a.count).slice(0, 8);
   }
 
   get years(): number[] { return [...new Set(this.publications.map(yearOf).filter(Boolean))]; }

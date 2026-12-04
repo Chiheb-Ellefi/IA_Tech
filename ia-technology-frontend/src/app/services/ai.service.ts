@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { AuthService } from './auth.service';
 
 const AI_BASE = environment.aiUrl;
 
@@ -33,7 +34,12 @@ export interface AiAutocompleteResponse {
 @Injectable({ providedIn: 'root' })
 export class AiService {
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private auth: AuthService) {}
+
+  private authHeaders(): { headers?: Record<string, string> } {
+    const token = this.auth.getToken();
+    return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+  }
 
   searchSemantic(query: string): Observable<AiSearchResponse> {
     return this.http.get<AiSearchResponse>(`${AI_BASE}/search?q=${encodeURIComponent(query)}`);
@@ -53,7 +59,7 @@ export class AiService {
       title,
       abstract: abstractText,
       keywords
-    });
+    }, this.authHeaders());
   }
 
   summarizeConfig(): Observable<{ provider: 'ollama' | 'groq' | 'aucun'; modele: string | null; externe: boolean }> {
@@ -70,6 +76,6 @@ export class AiService {
   }
 
   removeFromIndex(id: number): Observable<any> {
-    return this.http.delete(`${AI_BASE}/index/${id}`);
+    return this.http.delete(`${AI_BASE}/index/${id}`, this.authHeaders());
   }
 }

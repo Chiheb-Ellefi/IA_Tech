@@ -8,11 +8,18 @@ from array import array
 log = logging.getLogger("search.semantic")
 _model = None
 _encoder = None          # remplacable dans les tests : callable(list[str]) -> list[list[float]]
+_cross_model = None
+_reranker = None         # remplacable dans les tests : callable(str, list[str]) -> list[float]
 
 
 def set_encoder(function):
     global _encoder
     _encoder = function
+
+
+def set_reranker(function):
+    global _reranker
+    _reranker = function
 
 
 def _encode(settings, texts, prefix):
@@ -65,3 +72,35 @@ def rank(settings, con, query, doc_ids):
         if score >= settings.semantic_threshold and score > best.get(row["document_id"], (-1,))[0]:
             best[row["document_id"]] = (score, row["id"])
     return best
+
+
+def rerank_available(settings):
+    if _reranker:
+        return True
+    if not getattr(settings, "cross_encoder_model", ""):
+        return False
+    try:
+        from sentence_transformers import CrossEncoder  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def rerank(settings, query: str, candidates: list[tuple[int, str]]) -> dict[int, float]:
+    """Reclasse les meilleurs candidats par cross-encoder (RS-30). Retourne {doc_id: score}."""
+    global _cross_model
+    if not candidates or not rerank_available(settings):
+        return {}
+    texts = [text for _, text in candidates]
+    try:
+        if _reranker:
+            scores = _reranker(query, texts)
+        else:
+            if _cross_model is None:
+                from sentence_transformers import CrossEncoder
+                _cross_model = CrossEncoder(settings.cross_encoder_model)
+            scores = _cross_model.predict([(query, t) for t in texts]).tolist()
+        return {doc_id: float(sc) for (doc_id, _), sc in zip(candidates, scores)}
+    except Exception as exc:
+        log.warning("Reclassement cross-encoder indisponible : %s", exc)
+        return {}

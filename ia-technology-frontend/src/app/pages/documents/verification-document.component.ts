@@ -85,4 +85,12 @@ export class VerificationDocumentComponent implements OnInit, OnDestroy {
   newVersion(files: FileList | null): void {
     if (files?.length) this.run(this.service.newVersion(this.id, files[0]), 'Nouvelle version déposée');
   }
+
+  addAnnexe(files: FileList | null): void {
+    if (files?.length) this.run(this.service.addAnnexe(this.id, files[0]), 'Fichier annexe ajouté');
+  }
+
+  removeAnnexe(annexeId: number): void {
+    this.run(this.service.deleteAnnexe(this.id, annexeId), 'Annexe supprimée');
+  }
 }

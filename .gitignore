@@ -17,3 +17,4 @@ backend/infra/search-service/data/
 backend/infra/search-service/evaluation/corpus/
 backend/infra/search-service/evaluation/queries.json
 .pytest_cache/
+.coverage

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AuthService } from '../../../../services/auth.service';
 import { RapportService } from '../../../../services/rapport.service';
 import { ToastService } from '../../../../services/toast.service';
 import { ReportPreview } from '../../../../models/rapport.model';
@@ -23,7 +24,8 @@ export class RapportApercuComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private rapportService: RapportService,
-    private toast: ToastService
+    private toast: ToastService,
+    public auth: AuthService
   ) {}
 
   ngOnInit(): void {

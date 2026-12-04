@@ -16,6 +16,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -67,7 +68,9 @@ public class ReportController {
     @GetMapping("/{year}/preview")
     public ResponseEntity<ReportPreviewDTO> getPreview(
             @PathVariable("year") int year,
-            @RequestParam(name = "withCin", defaultValue = "false") boolean withCin) {
+            @RequestParam(name = "withCin", defaultValue = "false") boolean withCin,
+            Authentication auth) {
+        requireSuperAdminForCin(withCin, auth);
         return ResponseEntity.ok(reportPreviewService.buildPreview(year, withCin));
     }
 
@@ -325,6 +328,7 @@ public class ReportController {
             @RequestParam(name = "final", defaultValue = "false") boolean isFinal,
             @RequestParam(name = "withCin", defaultValue = "false") boolean withCin,
             Authentication auth) {
+        requireSuperAdminForCin(withCin, auth);
         String user = auth != null ? auth.getName() : "admin";
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(reportGenerationService.generate(year, format, isFinal, withCin, user));
@@ -335,6 +339,12 @@ public class ReportController {
         return ResponseEntity.ok(reportGenerationService.listVersions(year));
     }
 
+    @GetMapping("/{year}/downloads")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<List<ReportGenerationService.TelechargementDTO>> listDownloads(@PathVariable("year") int year) {
+        return ResponseEntity.ok(reportGenerationService.listDownloads(year));
+    }
+
     @GetMapping("/files/{versionId}/download")
     public ResponseEntity<byte[]> downloadReport(
             @PathVariable("versionId") Long versionId,
@@ -343,7 +353,7 @@ public class ReportController {
             HttpServletRequest request) {
         String user = auth != null ? auth.getName() : "admin";
         String ip = request != null ? request.getRemoteAddr() : null;
-        DownloadResult res = reportGenerationService.download(versionId, format, user, ip);
+        DownloadResult res = reportGenerationService.download(versionId, format, user, ip, isSuperAdmin(auth));
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.parseMediaType(res.contentType()));
@@ -355,7 +365,9 @@ public class ReportController {
     public ResponseEntity<byte[]> exportTableCsv(
             @PathVariable("year") int year,
             @PathVariable("code") String code,
-            @RequestParam(name = "withCin", defaultValue = "false") boolean withCin) {
+            @RequestParam(name = "withCin", defaultValue = "false") boolean withCin,
+            Authentication auth) {
+        requireSuperAdminForCin(withCin, auth);
         byte[] csv = reportGenerationService.exportTableCsv(year, code, withCin);
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.parseMediaType("text/csv; charset=UTF-8"));
@@ -379,5 +391,16 @@ public class ReportController {
             throw new com.iatechnology.platform.exception.ValidationException("Statut invalide : " + statutStr);
         }
         return ResponseEntity.ok(reportGenerationService.updateCampagneStatus(year, statut));
+    }
+
+    private static boolean isSuperAdmin(Authentication auth) {
+        return auth != null && auth.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_SUPER_ADMIN".equals(a.getAuthority()));
+    }
+
+    private static void requireSuperAdminForCin(boolean withCin, Authentication auth) {
+        if (withCin && !isSuperAdmin(auth)) {
+            throw new AccessDeniedException("La version contenant les numéros de CIN est réservée au super-administrateur.");
+        }
     }
 }
