@@ -124,14 +124,44 @@ def _guess_title(page) -> str:
         return ""
     biggest = max(s for s, _, _ in lines)
     chosen = [t for s, y, t in sorted(lines, key=lambda x: x[1]) if s >= biggest - 0.5]
-    return _normalize(" ".join(chosen[:4]))[:400]
+    title = _normalize(" ".join(chosen[:4]))[:400]
+    if _real_words(title) >= 2:
+        return title
+    # Plus grand texte = débris (tampon, cote manuscrite « * J ») : plus grandes lignes de vrai texte
+    good = [(s, y, t) for s, y, t in lines if _real_words(t) >= 2 and not AFFILIATION_RE.search(t)
+            and not FIRST_LAST_RE.match(t.strip())
+            and not re.fullmatch(r"(th[èe]se|docteur|m[ée]moire|rapport)", t.strip(), re.I)]
+    if not good:
+        return title
+    top = max(s for s, _, _ in good)
+    ordered = sorted(good, key=lambda x: x[1])
+    first = next(i for i, (s, _, _) in enumerate(ordered) if s >= top - 0.5)
+    block, last_y = [], None
+    for s, y, t in ordered[first:]:              # bloc du titre : à partir de la plus grande ligne, lignes voisines
+        if s >= top - 2.5 and (last_y is None or y - last_y < top * 3):
+            block.append(t)
+            last_y = y
+        else:
+            break
+    title = _normalize(" ".join(block[:4]))[:400]
+    if title.isupper():                                   # « SEGMENTATION D'IMAGES » → « Segmentation d'images »
+        title = title[0] + title[1:].lower()
+    return title
+
+
+def _real_words(text):
+    """Mots d'au moins 3 lettres, sur une ligne surtout alphabétique."""
+    letters = sum(c.isalpha() for c in text)
+    if not text or letters < 0.6 * len(text.replace(" ", "")):
+        return 0
+    return sum(1 for w in re.findall(r"[^\W\d_]+", text) if len(w) >= 3)
 
 
 AFFILIATION_RE = re.compile(
     r"univ|institut|laborat|labo\b|lab\b|d[ée]part|school|[ée]cole|facult|research|recherche|\binc\b|ltd|corp|"
     r"@|https?:|www\.|\d{3,}|campus|cedex|street|road|\brue\b|avenue|e-?mail|microsoft|google|ieee|acm|"
     r"journal|proceedings|conference|th[èe]se|docteur|doctorat|pr[ée]sent[ée]e|soutenue|sp[ée]cialit|jury|"
-    r"directeur|director|supervis|mention|copyright|licen[cs]e|arxiv|abstract|r[ée]sum[ée]|introduction", re.I)
+    r"directeur|director|supervis|mention|obtenir|obtention|grade de|en vue d|in partial|submitted|copyright|licen[cs]e|arxiv|abstract|r[ée]sum[ée]|introduction", re.I)
 TITLE_WORDS = {"a", "an", "the", "of", "for", "and", "in", "on", "to", "with", "from", "at", "into", "towards",
                "des", "les", "pour", "sur", "dans", "avec", "une", "un", "aux", "au", "en", "ou", "par", "vers"}
 PARTICLES = {"de", "del", "della", "di", "da", "dos", "du", "la", "le", "van", "von", "der", "den", "ben", "bin",
@@ -154,54 +184,88 @@ def _clean_name(raw):
     return " ".join(t.capitalize() if t.isupper() and len(t) > 2 else t for t in tokens)
 
 
+def _chunks(ws):
+    """Morceaux d'une ligne séparés par un grand espace (« Kaiming He     Jian Sun », nom puis tampon)."""
+    ws = sorted(ws, key=lambda w: w[0])
+    groups, current = [], [ws[0]]
+    for prev, w in zip(ws, ws[1:]):
+        if w[0] - prev[1] > (w[3] - w[2]) * 1.1:
+            groups.append(current)
+            current = []
+        current.append(w)
+    groups.append(current)
+    return [" ".join(w[4] for w in g) for g in groups]
+
+
+FIRST_LAST_RE = re.compile(r"^[A-ZÀ-Ý][a-zà-ÿ'’\-]+(?: [A-ZÀ-Ý][a-zà-ÿ'’\-]+)? [A-ZÀ-Ý][A-ZÀ-Ý'’\-]+(?: [A-ZÀ-Ý][A-ZÀ-Ý'’\-]+)?$")
+
+
+def _rows(page):
+    lines = {}
+    for x0, y0, x1, y1, word, block, line, _ in page.get_text("words"):
+        lines.setdefault((block, line), []).append((x0, x1, y0, y1, word))
+    return sorted(lines.values(), key=lambda ws: (round(ws[0][2]), ws[0][0]))
+
+
+def _cover_authors(rows):
+    """Page de garde de thèse : nom annoncé par « par », sinon forme « Prénom NOM »."""
+    names = []
+    for i, ws in enumerate(rows):
+        if not re.fullmatch(r"(presentee |presente |soutenue )?(par|by)", fold(" ".join(w[4] for w in ws))):
+            continue
+        # Le nom suit « par », éventuellement après une ligne parasite (tampon de bibliothèque…) ;
+        # un texte tout en majuscules (« SECTION DE SCIENCES ») n'est retenu qu'en dernier recours.
+        chunks = [c for nxt in rows[i + 1:i + 4] for c in _chunks(nxt)]
+        found = [n for c in chunks if (n := _clean_name(c)) and not c.isupper()] or \
+                [n for c in chunks if (n := _clean_name(c))]
+        if found:
+            names.append(found[0])
+    if names:
+        return names[:3]
+    for ws in rows[:40]:
+        for chunk in _chunks(ws):
+            if FIRST_LAST_RE.match(chunk) and not AFFILIATION_RE.search(chunk) and (name := _clean_name(chunk)):
+                return [name]
+    return []
+
+
 def guess_authors(page, title):
     """Auteurs : noms sur les lignes qui suivent le titre en première page (cahier §24.5), avant le résumé."""
-    words = page.get_text("words")
-    if not words or not title:
+    rows = _rows(page)
+    if not rows or not title:
         return []
-    lines = {}
-    for x0, y0, x1, y1, word, block, line, _ in words:
-        lines.setdefault((block, line), []).append((x0, x1, y0, y1, word))
-    rows = sorted(lines.values(), key=lambda ws: (round(ws[0][2]), ws[0][0]))
-    title_key = fold(title)[:40]
-    if len(title.split()) < 3:
-        # Titre non reconnu (page de garde de thèse) : seuls les noms annoncés par « par » / « by » sont fiables.
-        names = []
-        for prev, ws in zip(rows, rows[1:]):
-            before = fold(" ".join(w[4] for w in prev))
-            if re.fullmatch(r"(presentee |presente |soutenue )?(par|by)", before):
-                name = _clean_name(" ".join(w[4] for w in ws))
-                if name:
-                    names.append(name)
-        return names[:3]
-    start = next((i for i, ws in enumerate(rows) if title_key and fold(" ".join(w[4] for w in ws))[:20]
+    page_text = fold(" ".join(w[4] for ws in rows for w in ws))
+    if _real_words(title) < 2:                    # titre illisible (débris de tampon…)
+        return _cover_authors(rows)
+    if re.search(r"\b(these|thesis|docteur|doctorat|dissertation|memoire)\b", page_text):
+        # Page de garde de thèse : « par Prénom NOM » ; la liste du jury n'est jamais lue comme auteurs
+        cover = _cover_authors(rows)
+        if cover:
+            return cover
+    title_key = fold(title)
+    start = next((i for i, ws in enumerate(rows) if fold(" ".join(w[4] for w in ws))[:20]
                   and title_key.startswith(fold(" ".join(w[4] for w in ws))[:20])), None)
     if start is None:
-        return []
+        return _cover_authors(rows)
     names = []
     for ws in rows[start + 1:start + 14]:
         text = " ".join(w[4] for w in ws)
         if ABSTRACT_RE.match(text) or KEYWORDS_RE.match(text) or HEADING_RE.match(text) or len(text) > 160:
             break
-        if fold(text) and title_key.find(fold(text)[:25]) >= 0:
+        if re.search(r"\b(soutenue|jury|messieurs|mesdames|devant|commission|rapporteurs?|examinateurs?|defended|committee)\b",
+                     fold(text)):
+            break                                      # composition du jury : ce ne sont pas des auteurs
+        if fold(text) and fold(text)[:25] in title_key:
             continue                                   # suite du titre sur plusieurs lignes
-        # Noms séparés par un grand espace sur une même ligne (« Kaiming He     Jian Sun »)
-        groups, current = [], [ws[0]]
-        for prev, w in zip(ws, ws[1:]):
-            if w[0] - prev[1] > (w[3] - w[2]) * 1.1:
-                groups.append(current)
-                current = []
-            current.append(w)
-        groups.append(current)
-        for group in groups:
-            chunk = " ".join(w[4] for w in group)
+        for chunk in _chunks(ws):
             if AFFILIATION_RE.search(chunk):
                 continue
             for part in re.split(r",|;|\band\b|\bet\b|&|·|\s{2,}", chunk):
                 name = _clean_name(part)
                 if name and fold(name) not in map(fold, names):
                     names.append(name)
-    return names[:15]
+    # Thèse : le nom est souvent avant le titre (« par Christian ROBE », puis le titre)
+    return names[:15] or _cover_authors(rows)
 
 
 def _normalize(text: str) -> str:

@@ -4,7 +4,7 @@
 
 Commande : `cd backend/infra/search-service && venv/bin/python -m pytest -q --cov=app`
 
-Résultat : **24 tests réussis**, couverture des lignes **87 %**.
+Résultat : **26 tests réussis**, couverture des lignes **87 %**.
 
 | Cas de test | Fichier | Résultat |
 |---|---|---|
@@ -29,6 +29,7 @@ Résultat : **24 tests réussis**, couverture des lignes **87 %**.
 | Texte de figure retiré avant le résumé de l'auteur | test_long_documents.py | Réussi |
 | Auteurs lus sous le titre (grands espaces, appels de note, majuscules, sous-titre écarté), DOI arXiv, revue ou conférence | test_long_documents.py | Réussi |
 | Page de garde de thèse sans titre lisible : seul l'auteur après « par » ; légendes de figures exclues du résumé | test_long_documents.py | Réussi |
+| Page de garde scannée : débris du tampon écartés, vrai titre et auteur « Prénom NOM » retrouvés | test_long_documents.py | Réussi |
 
 Modules les moins couverts : `core_client.py` (24 %, remplacé par un faux service), `semantic.py` (67 %, aucun vrai modèle), `extraction.py` (74 %).
 

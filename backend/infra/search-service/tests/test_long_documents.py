@@ -108,10 +108,11 @@ def test_thesis_cover_without_title_only_trusts_par(tmp_path):
     page = doc.new_page()
     y = 60
     for text, size in [("* J", 30), ("THESE", 16), ("présentée à", 10), ("L'UNIVERSITE DES SCIENCES DE LILLE", 12),
-                       ("par", 10), ("Christian ROBE", 12), ("SEGMENTATION D'IMAGES PAR", 12),
+                       ("par", 10), ("BIBLIOTHEQUE", 6), ("Christian ROBE", 12), ("SEGMENTATION D'IMAGES PAR", 12),
                        ("ANALYSE DE CONNEXITE", 12), ("APPLICATION AU CONTROLE QUALITE EN", 11), ("PRODUCTION HORTICOLE", 11)]:
         page.insert_text((60, y), text, fontsize=size)
         y += 30
+    page.insert_text((300, 60 + 30 * 5 + 2), "SECTION DE SCIENCES", fontsize=6)   # tampon sur la ligne du nom
     page.insert_textbox((60, y, 540, 800), "Les images sont segmentées par seuillage. " * 30, fontsize=10)
     path = tmp_path / "t.pdf"
     path.write_bytes(doc.tobytes())
@@ -124,3 +125,39 @@ def test_figure_captions_are_not_summary_sentences():
                     "La figure montre le résultat 73 2.9 Exemple d'une image utilisée dans l'article de référence."]:
         assert not enrich.usable_sentence(caption), caption
     assert enrich.usable_sentence("Le seuillage est efficace si une seule image est à traiter dans la chaîne.")
+
+
+def test_thesis_cover_without_par_uses_firstname_SURNAME(tmp_path):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    y = 60
+    for text, size in [("* J", 30), ("THESE", 16), ("présentée à", 10), ("L'UNIVERSITE DES SCIENCES ET TECHNIQUES DE LILLE", 12),
+                       ("pour obtenir le titre de", 10), ("DOCTEUR", 12), ("Spécialité : Automatique", 11),
+                       ("Christian ROBE", 12), ("SEGMENTATION D'IMAGES PAR", 12), ("ANALYSE DE CONNEXITE", 12)]:
+        page.insert_text((60, y), text, fontsize=size)
+        y += 30
+    page.insert_textbox((60, y, 540, 800), "Les images sont segmentées par seuillage. " * 30, fontsize=10)
+    path = tmp_path / "t2.pdf"
+    path.write_bytes(doc.tobytes())
+    assert extraction.extract(path, "THESE")["auteurs_texte"] == ["Christian Robe"]
+
+
+def test_cover_debris_is_not_the_title(tmp_path):
+    doc = pymupdf.open()
+    page = doc.new_page()
+    y = 60
+    for text, size in [("* J", 30), ("50 3F6", 22), ("THESE", 18), ("présentée à", 10), ("pour obtenir le titre de", 10),
+                       ("DOCTEUR", 12),
+                       ("L'UNIVERSITE DES SCIENCES ET TECHNIQUES DE LILLE", 12), ("Christian ROBE", 12),
+                       ("SEGMENTATION D'IMAGES PAR", 15), ("ANALYSE DE CONNEXITE", 15),
+                       ("APPLICATION AU CONTROLE QUALITE EN", 13), ("PRODUCTION HORTICOLE", 13),
+                       ("Soutenue publiquement le 7 octobre 1991 devant la commission d'examen :", 10),
+                       ("Messieurs P. VIDAL Président", 10), ("P. BAYLOU Rapporteur", 10), ("J. LUCAS Rapporteur", 10)]:
+        page.insert_text((60, y), text, fontsize=size)
+        y += 30
+    page.insert_textbox((60, y, 540, 800), "Les images sont segmentées par seuillage. " * 30, fontsize=10)
+    path = tmp_path / "t3.pdf"
+    path.write_bytes(doc.tobytes())
+    data = extraction.extract(path, "THESE")
+    assert data["titre"].startswith("Segmentation d'images par analyse de connexite")
+    assert data["auteurs_texte"] == ["Christian Robe"]
