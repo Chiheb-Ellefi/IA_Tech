@@ -126,8 +126,11 @@
         </div>
         <textarea rows="5" class="form-control" formControlName="resume" aria-label="Résumé"
           placeholder="Présentez brièvement les objectifs, la méthode et les résultats..."></textarea>
-        <span class="form-hint" *ngIf="!iaExterne">Génération par IA externe désactivée (Paramètres du site, super-administrateur).</span>
-        <span class="form-hint" *ngIf="iaExterne && pubForm.value.statut !== 'PUBLIE'">Génération réservée aux publications au statut « Publié » : le PDF est envoyé à un service externe.</span>
+        <span class="form-hint" *ngIf="llm.provider === 'ollama'">Résumé par IA locale ({{ llm.modele }}) : le PDF ne quitte pas le serveur. Comptez 1 à 2 minutes.</span>
+        <span class="form-hint" *ngIf="llm.provider === 'aucun'">Résumé génératif indisponible sur ce serveur.</span>
+        <span class="form-hint" *ngIf="llm.provider === 'groq' && !iaExterne">Génération par IA externe désactivée (Paramètres du site, super-administrateur).</span>
+        <span class="form-hint" *ngIf="llm.provider === 'groq' && iaExterne && pubForm.value.statut !== 'PUBLIE'">Génération réservée aux publications au statut « Publié » : le PDF est envoyé à un service externe.</span>
+        <span class="form-hint" role="status" *ngIf="isGeneratingResume">Génération en cours… ne quittez pas la page.</span>
         <ng-container *ngIf="pubForm.value.resumeGenere">
           <span class="form-hint"><strong>Résumé automatique (génératif)</strong> : il sera affiché avec cette mention sur le site.</span>
           <label class="form-check-line"><input type="checkbox" [checked]="resumeRelu" (change)="resumeRelu = $any($event.target).checked"> J'ai relu et validé ce résumé</label>

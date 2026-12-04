@@ -20,9 +20,14 @@ from .textutil import detect_language, fold
 OCR_MIN_CHARS = 200      # moyenne par page en dessous de laquelle on tente l'OCR
 PASSAGE_WORDS, OVERLAP = 250, 45
 
+ARXIV_RE = re.compile(r"arXiv:\s?(\d{4}\.\d{4,5})", re.I)
+VENUE_RE = re.compile(r"\b(proceedings of|in proc\.|conference on|journal of|transactions on|symposium on|workshop on|"
+                      r"actes d[eu]|revue|conf[ée]rence)\b", re.I)
 DOI_RE = re.compile(r"\b10\.\d{4,9}/[^\s\"<>]+", re.I)
 YEAR_RE = re.compile(r"\b(?:19[89]\d|20[0-4]\d)\b")
 BIBLIO_RE = re.compile(r"^(?:[\dIVX]+[.\s]\s*)?(references?|bibliograph(?:y|ie)|r[ée]f[ée]rences(?: bibliographiques)?)\s*:?$", re.I)
+# Ligne de sommaire ou de liste des figures : points de conduite « . . . . 64 ».
+TOC_RE = re.compile(r"(?:\.\s?){5,}|(?:…\s?){2,}|(?:_\s?){5,}")
 ABSTRACT_RE = re.compile(r"^(r[ée]sum[ée]|abstract|summary)\b\s*[:.\-—–]*\s*", re.I)
 KEYWORDS_RE = re.compile(r"^(keywords?|key words|mots[\s\-]*cl[ée]s?|index terms)\b\s*[:.\-—–]*\s*", re.I)
 HEADING_RE = re.compile(
@@ -99,7 +104,9 @@ def read_pages(path):
             else:
                 warnings.append("Document numérisé et Tesseract absent : texte quasi vide.")
         title = "" if ocr else _guess_title(pdf[0])
+        authors = [] if ocr else guess_authors(pdf[0], title)
         meta = dict(pdf.metadata or {})
+        meta["auteurs_devines"] = authors
     if not any(t for p in pages for _, t in p):
         raise PermanentError("Aucun texte extractible (document numérisé illisible ou vide).")
     return pages, meta, title, ocr, warnings
@@ -120,6 +127,83 @@ def _guess_title(page) -> str:
     return _normalize(" ".join(chosen[:4]))[:400]
 
 
+AFFILIATION_RE = re.compile(
+    r"univ|institut|laborat|labo\b|lab\b|d[ée]part|school|[ée]cole|facult|research|recherche|\binc\b|ltd|corp|"
+    r"@|https?:|www\.|\d{3,}|campus|cedex|street|road|\brue\b|avenue|e-?mail|microsoft|google|ieee|acm|"
+    r"journal|proceedings|conference|th[èe]se|docteur|doctorat|pr[ée]sent[ée]e|soutenue|sp[ée]cialit|jury|"
+    r"directeur|director|supervis|mention|copyright|licen[cs]e|arxiv|abstract|r[ée]sum[ée]|introduction", re.I)
+TITLE_WORDS = {"a", "an", "the", "of", "for", "and", "in", "on", "to", "with", "from", "at", "into", "towards",
+               "des", "les", "pour", "sur", "dans", "avec", "une", "un", "aux", "au", "en", "ou", "par", "vers"}
+PARTICLES = {"de", "del", "della", "di", "da", "dos", "du", "la", "le", "van", "von", "der", "den", "ben", "bin",
+             "el", "al", "ibn", "abu"}
+NAME_TOKEN = re.compile(r"^(?:[A-ZÀ-Ý][a-zà-ÿ'’\-]+|[A-ZÀ-Ý][A-ZÀ-Ý'’\-]+|[A-Z]\.(?:-?[A-Z]\.)?)$")
+
+
+def _clean_name(raw):
+    """« Smith1,2* » → « Smith » ; « Christian ROBE » → « Christian Robe » ; None si ce n'est pas un nom."""
+    text = re.sub(r"^(par|by|and|et)\s+", "", raw.strip(), flags=re.I)
+    text = re.sub(r"[\d*†‡§¶⋆∗♯#,;:()]+", " ", text)
+    tokens = [t for t in text.split() if t]
+    if not 2 <= len(tokens) <= 5:
+        return None
+    core_tokens = [t for t in tokens if t.lower() not in PARTICLES]
+    if len(core_tokens) < 2 or not all(NAME_TOKEN.match(t) for t in core_tokens):
+        return None
+    if any(fold(t) in TITLE_WORDS for t in core_tokens):        # « An Overview For Enthusiasts » n'est pas un nom
+        return None
+    return " ".join(t.capitalize() if t.isupper() and len(t) > 2 else t for t in tokens)
+
+
+def guess_authors(page, title):
+    """Auteurs : noms sur les lignes qui suivent le titre en première page (cahier §24.5), avant le résumé."""
+    words = page.get_text("words")
+    if not words or not title:
+        return []
+    lines = {}
+    for x0, y0, x1, y1, word, block, line, _ in words:
+        lines.setdefault((block, line), []).append((x0, x1, y0, y1, word))
+    rows = sorted(lines.values(), key=lambda ws: (round(ws[0][2]), ws[0][0]))
+    title_key = fold(title)[:40]
+    if len(title.split()) < 3:
+        # Titre non reconnu (page de garde de thèse) : seuls les noms annoncés par « par » / « by » sont fiables.
+        names = []
+        for prev, ws in zip(rows, rows[1:]):
+            before = fold(" ".join(w[4] for w in prev))
+            if re.fullmatch(r"(presentee |presente |soutenue )?(par|by)", before):
+                name = _clean_name(" ".join(w[4] for w in ws))
+                if name:
+                    names.append(name)
+        return names[:3]
+    start = next((i for i, ws in enumerate(rows) if title_key and fold(" ".join(w[4] for w in ws))[:20]
+                  and title_key.startswith(fold(" ".join(w[4] for w in ws))[:20])), None)
+    if start is None:
+        return []
+    names = []
+    for ws in rows[start + 1:start + 14]:
+        text = " ".join(w[4] for w in ws)
+        if ABSTRACT_RE.match(text) or KEYWORDS_RE.match(text) or HEADING_RE.match(text) or len(text) > 160:
+            break
+        if fold(text) and title_key.find(fold(text)[:25]) >= 0:
+            continue                                   # suite du titre sur plusieurs lignes
+        # Noms séparés par un grand espace sur une même ligne (« Kaiming He     Jian Sun »)
+        groups, current = [], [ws[0]]
+        for prev, w in zip(ws, ws[1:]):
+            if w[0] - prev[1] > (w[3] - w[2]) * 1.1:
+                groups.append(current)
+                current = []
+            current.append(w)
+        groups.append(current)
+        for group in groups:
+            chunk = " ".join(w[4] for w in group)
+            if AFFILIATION_RE.search(chunk):
+                continue
+            for part in re.split(r",|;|\band\b|\bet\b|&|·|\s{2,}", chunk):
+                name = _clean_name(part)
+                if name and fold(name) not in map(fold, names):
+                    names.append(name)
+    return names[:15]
+
+
 def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip()
 
@@ -135,8 +219,15 @@ def clean_pages(pages):
     threshold = max(2, len(pages) // 3)
     cleaned = []
     for page in pages:
+        # Page de sommaire ou de liste des figures : ignorée en entier (résumé, mots-clés et index en seraient pollués).
+        toc_lines = sum(1 for _, t in page if TOC_RE.search(t))
+        if toc_lines >= max(4, len(page) * 0.25):
+            cleaned.append([])
+            continue
         kept = []
         for zone, text in page:
+            if TOC_RE.search(text):
+                continue
             if zone != "body" and (repeated[key(text)] >= threshold or re.fullmatch(r"[\s\-–]*(\d+|[ivxl]+)[\s\-–]*", text, re.I)):
                 continue
             text = unicodedata.normalize("NFKC", text).replace("­", "-").replace("\x00", "")
@@ -171,7 +262,11 @@ def find_abstracts(pages, limit):
             if count > 600:
                 break
         text = _normalize(" ".join(body))
-        if len(text.split()) >= 15:
+        # Texte de figure glissé avant le résumé (mise en page sur deux colonnes) : « training error (%) Deeper… »
+        lead = re.match(r"^([a-zà-ÿ(][^.!?]{0,60}?)\s+(?=[A-ZÀ-Ý][a-zà-ÿ])", text)
+        if lead and len(lead.group(1).split()) <= 6:
+            text = text[lead.end():]
+        if len(text.split()) >= 15 and not TOC_RE.search(text):
             found.setdefault(detect_language(text), text)
     return found
 
@@ -260,6 +355,9 @@ def extract(path, doc_type="ARTICLE"):
         confidence["titre"] = "orange" if title else "rouge"
 
     doi = DOI_RE.search(first) or DOI_RE.search(full_head)
+    arxiv = None if doi else ARXIV_RE.search(first)
+    venue = next((_normalize(ln)[:200] for ln in [ln for p in pages[:1] for ln in p][:60]
+                  if VENUE_RE.search(ln) and len(ln) <= 200 and not ABSTRACT_RE.match(ln)), None)
     years = YEAR_RE.findall(first)
     year = int(max(years)) if years else None
     confidence["annee"] = "vert" if len(set(years)) == 1 else "orange"
@@ -281,7 +379,10 @@ def extract(path, doc_type="ARTICLE"):
 
     return {
         "nb_pages": len(pages), "ocr": ocr, "avertissements": warnings,
-        "titre": title[:500], "doi": doi.group(0).rstrip(".,;)") if doi else None, "annee": year,
+        "titre": title[:500], "annee": year, "venue": venue,
+        # Les prépublications arXiv ont un DOI officiel : 10.48550/arXiv.<identifiant>
+        "doi": doi.group(0).rstrip(".,;)") if doi else f"10.48550/arXiv.{arxiv.group(1)}" if arxiv else None,
+        "auteurs_texte": meta.get("auteurs_devines") or [],
         "langue": detect_language(full), "resume_fr": abstracts.get("fr"), "resume_en": abstracts.get("en"),
         "mots_cles": keywords, "confiance": confidence, "sommaire": toc[:200],
         "tete": "\n".join("\n".join(p) for p in pages[:2])[:6000],

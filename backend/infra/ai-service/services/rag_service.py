@@ -7,6 +7,8 @@ a concise academic abstract.
 
 import sys
 
+import re
+
 import httpx
 
 from config import settings
@@ -135,13 +137,13 @@ async def call_groq(context: str, api_key: str, kind: str = "") -> str:
 
 # ─── Public entry-point ───────────────────────────────────────────────────────
 
-def build_context(text: str) -> str:
+def build_context(text: str, head_chars: int = HEAD_CHARS, sections: int = SECTIONS) -> str:
     """Début du document + le passage le plus informatif de chaque portion : l'IA voit tout le document."""
-    head, rest = text[:HEAD_CHARS], text[HEAD_CHARS:]
+    head, rest = text[:head_chars], text[head_chars:]
     chunks = chunk_text(rest)
     parts = [head]
     if chunks:
-        size = max(1, -(-len(chunks) // SECTIONS))
+        size = max(1, -(-len(chunks) // sections))
         for start in range(0, len(chunks), size):
             parts += retrieve_top_chunks(chunks[start:start + size],
                                          query="main topic objectives methods contributions conclusion", top_k=1)
@@ -156,7 +158,41 @@ def limit_words(text: str, limit: int = 250) -> str:
     return cut[: cut.rfind(".") + 1] if "." in cut else cut
 
 
-async def summarize_pdf(file_bytes: bytes, api_key: str) -> str:
+async def call_ollama(context: str, kind: str = "") -> str:
+    """Modèle local servi par Ollama : aucune donnée ne quitte le serveur (§23.3)."""
+    url = settings.OLLAMA_URL.rstrip("/") + "/api/chat"
+    payload = {
+        "model": settings.OLLAMA_MODEL,
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": f"{kind}Source material:\n\"\"\"\n{context}\n\"\"\"\n\nWrite the abstract now."},
+        ],
+        "stream": False,
+        "think": False,   # pas de raisonnement : bien plus rapide sur processeur
+        "options": {"temperature": 0.3, "num_ctx": 8192, "num_predict": 700},
+    }
+    try:
+        async with httpx.AsyncClient(timeout=settings.OLLAMA_TIMEOUT) as client:
+            resp = await client.post(url, json=payload)
+            if resp.status_code == 400 and "think" in resp.text.lower():
+                payload.pop("think")   # modèle sans mode de raisonnement
+                resp = await client.post(url, json=payload)
+    except httpx.ConnectError:
+        raise RuntimeError("Ollama ne répond pas : vérifiez « systemctl status ollama ».")
+    except httpx.TimeoutException:
+        raise RuntimeError(f"Ollama n'a pas répondu en {settings.OLLAMA_TIMEOUT} s (machine trop chargée ?).")
+    if resp.status_code == 404:
+        raise RuntimeError(f"Modèle {settings.OLLAMA_MODEL} absent : lancez « ollama pull {settings.OLLAMA_MODEL} ».")
+    if resp.status_code >= 400:
+        raise RuntimeError(f"Ollama error {resp.status_code}: {resp.text[:200]}")
+    content = resp.json().get("message", {}).get("content") or ""
+    content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+    if not content:
+        raise RuntimeError("Réponse vide du modèle local.")
+    return content
+
+
+async def summarize_pdf(file_bytes: bytes, api_key: str = "") -> str:
     import fitz  # pymupdf
     pages = fitz.open(stream=file_bytes, filetype="pdf").page_count
     text = extract_text_from_pdf(file_bytes)
@@ -164,4 +200,7 @@ async def summarize_pdf(file_bytes: bytes, api_key: str) -> str:
         raise ValueError("Aucun texte lisible dans le PDF.")
     kind = (f"Note: this document has {pages} pages; it is probably a book, a thesis or a long report, "
             "not a single research article.\n\n" if pages > 40 else f"Note: this document has {pages} pages.\n\n")
+    if settings.LLM_PROVIDER == "ollama":
+        # Contexte plus court : un petit modèle sur processeur traite environ 4 000 jetons en une minute.
+        return limit_words(await call_ollama(build_context(text, 4000, 5), kind))
     return limit_words(await call_groq(build_context(text), api_key, kind))

@@ -14,6 +14,7 @@ flowchart LR
   S -->|identité, fiches| C
   I -->|publications publiées| C
   I --> V[(ChromaDB local)]
+  I --> O[Ollama : modèle local qwen3.5:2b]
   I -.->|option, documents publics| G[Groq, en ligne]
 ```
 
@@ -21,7 +22,8 @@ flowchart LR
 |---|---|---|
 | core-service | API REST, authentification JWT, membres, publications, événements, rapport d'activité, paramètres, e-mails | `backend/infra/core-service` |
 | search-service | Moteur de recherche documentaire : dépôt, extraction, OCR, index plein texte, visibilité | `backend/infra/search-service` |
-| ai-service | Recherche par le sens des publications (modèle local), mots-clés, recommandations, résumé génératif optionnel | `backend/infra/ai-service` |
+| ai-service | Recherche par le sens des publications, mots-clés et recommandations (modèle local `multilingual-e5-small`), résumé génératif optionnel (Ollama local par défaut) | `backend/infra/ai-service` |
+| Ollama | Petit modèle de langage local pour le résumé génératif (RS-31) | service système `ollama` |
 | Frontend | Angular 17 (composants autonomes) | `ia-technology-frontend` |
 | Base | PostgreSQL 16 (Docker en développement) | `docker-compose.yml` |
 
@@ -100,11 +102,19 @@ Toutes les valeurs se règlent par variables d'environnement. **Les valeurs par 
 
 | Variable | Rôle | Défaut |
 |---|---|---|
-| `GROQ_API_KEY` | Clé Groq pour le résumé génératif (facultatif) | vide |
+| `LLM_PROVIDER` | Résumé génératif : `ollama` (local), `groq` (en ligne) ou `aucun` | `ollama` |
+| `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_TIMEOUT` | Serveur Ollama, modèle, délai maximal | `http://localhost:11434`, `qwen3.5:2b`, 300 s |
+| `MODEL_NAME` | Modèle de représentation (recherche, mots-clés, recommandations) | `intfloat/multilingual-e5-small` |
+| `SEARCH_MAX_DISTANCE` | Seuil de pertinence sémantique (à régler avec l'évaluation) | 0,45 pour E5 |
+| `GROQ_API_KEY` | Clé Groq, seulement si `LLM_PROVIDER=groq` | vide |
 | `GROQ_MODEL`, `GROQ_FALLBACK_MODEL` | Modèles Groq | `openai/gpt-oss-120b`, `openai/gpt-oss-20b` |
 | `CORE_SERVICE_URL`, `SYNC_ON_STARTUP`, `CORS_ORIGINS` | Liaison au core-service, indexation au démarrage | localhost |
 
-Le résumé génératif ne fonctionne que si le super-administrateur l'active dans Paramètres du site (§23.3 du cahier des charges).
+Résumé génératif (§23.3) : avec Ollama, rien ne quitte le serveur ; avec Groq, il faut l'activation par le
+super-administrateur (Paramètres du site) et seules les publications publiques sont envoyées.
+
+Installation d'Ollama : `curl -fsSL https://ollama.com/install.sh | sh` puis `ollama pull qwen3.5:2b`
+(environ 2 Go de mémoire pendant la génération ; conseillé pour une machine de 8 Go).
 
 ## 4. Mise en production
 
@@ -502,7 +512,8 @@ Les rôles suivent la hiérarchie SUPER_ADMIN > ADMIN > MODERATEUR > UTILISATEUR
 | GET | `/ai/recommend/{id}` | Publications proches |
 | POST | `/ai/keywords` | Mots-clés extraits localement |
 | POST / DELETE | `/ai/index`, `/ai/index/{id}`, POST `/ai/sync` | Mise à jour de l'index |
-| POST | `/ai/summarize` | Résumé génératif Groq : administrateur, IA externe activée, publication publique |
+| GET | `/ai/summarize/config` | Mode du résumé génératif (ollama, groq ou aucun) |
+| POST | `/ai/summarize` | Résumé génératif : administrateur ; avec Groq, IA externe activée et publication publique |
 
 ## 6. Dépannage
 
@@ -512,6 +523,7 @@ Les rôles suivent la hiérarchie SUPER_ADMIN > ADMIN > MODERATEUR > UTILISATEUR
 | Port déjà utilisé | `./stop.sh` |
 | La recherche IA ne renvoie rien | `curl -X POST localhost:8085/ai/sync` |
 | `model_not_found` de Groq | Modèle retiré par Groq : changer `GROQ_MODEL` dans `.env` |
+| « Ollama ne répond pas » | `systemctl status ollama`, puis `ollama pull qwen3.5:2b` |
 | Nouveau rôle sans effet | Se déconnecter puis se reconnecter |
 | Les e-mails ne partent pas | Paramètres du site > « Envoyer un e-mail de test », puis `logs/core-service.log` |
 | DOCX refusé | Installer LibreOffice (`soffice`) |

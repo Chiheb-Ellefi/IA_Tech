@@ -56,6 +56,10 @@ export class AiService {
     });
   }
 
+  summarizeConfig(): Observable<{ provider: 'ollama' | 'groq' | 'aucun'; modele: string | null; externe: boolean }> {
+    return this.http.get<{ provider: 'ollama' | 'groq' | 'aucun'; modele: string | null; externe: boolean }>(`${AI_BASE}/summarize/config`);
+  }
+
   /** Résumé génératif par l'IA externe : le serveur vérifie le rôle et l'activation (jeton envoyé ici seulement). */
   summarizePublicationPdf(file: File, token: string | null): Observable<AiSummarizeResponse> {
     const formData = new FormData();

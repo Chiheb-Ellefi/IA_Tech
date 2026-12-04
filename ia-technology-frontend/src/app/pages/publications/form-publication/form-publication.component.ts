@@ -39,8 +39,15 @@ export class FormPublicationComponent implements OnInit, OnDestroy {
   /** §30.3 : un résumé généré doit être relu avant l'enregistrement. */
   resumeRelu = true;
 
+  /** Mode du résumé génératif : modèle local (Ollama), service en ligne (Groq) ou aucun. */
+  llm: { provider: 'ollama' | 'groq' | 'aucun'; modele: string | null } = { provider: 'aucun', modele: null };
+
   get iaExterne(): boolean { return !!this.settings.current.iaExterneActive; }
-  get canGenerate(): boolean { return !!this.selectedFile && this.iaExterne && this.pubForm.value.statut === 'PUBLIE'; }
+  get canGenerate(): boolean {
+    if (!this.selectedFile) return false;
+    if (this.llm.provider === 'ollama') return true;   // local : rien ne quitte le serveur (§23.3)
+    return this.llm.provider === 'groq' && this.iaExterne && this.pubForm.value.statut === 'PUBLIE';
+  }
   errorMessage = '';
 
   constructor(
@@ -85,6 +92,7 @@ export class FormPublicationComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.aiService.summarizeConfig().subscribe({ next: c => this.llm = c, error: () => {} });
     const idParam = this.route.snapshot.paramMap.get('id');
     
     // Charger dépendances : domaines et chercheurs

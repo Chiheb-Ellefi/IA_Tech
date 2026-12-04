@@ -1,3 +1,5 @@
+import re
+
 import chromadb
 
 from config import settings
@@ -7,7 +9,9 @@ from services.embedding_service import embedding_service
 class VectorStore:
     def __init__(self):
         self.client = chromadb.PersistentClient(path=settings.CHROMA_DB_DIR)
-        self.collection = self.client.get_or_create_collection(name="publications")
+        # Un index par modèle : des vecteurs de modèles différents ne sont pas comparables.
+        slug = re.sub(r"[^a-zA-Z0-9]+", "-", settings.MODEL_NAME).strip("-")[:48]
+        self.collection = self.client.get_or_create_collection(name=f"publications-{slug}")
 
     # ── write ────────────────────────────────────────────────────────────────
     def index_publication(self, publication_id: str, text: str):
@@ -41,7 +45,7 @@ class VectorStore:
             return {}
 
     def search(self, query: str, n_results: int = 20):
-        embedding = embedding_service.encode(query)
+        embedding = embedding_service.encode(query, kind="query")
         try:
             count = self.collection.count()
             if count == 0:

@@ -4,7 +4,7 @@
 
 Commande : `cd backend/infra/search-service && venv/bin/python -m pytest -q --cov=app`
 
-Résultat : **17 tests réussis**, couverture des lignes **87 %**.
+Résultat : **24 tests réussis**, couverture des lignes **87 %**.
 
 | Cas de test | Fichier | Résultat |
 |---|---|---|
@@ -25,6 +25,10 @@ Résultat : **17 tests réussis**, couverture des lignes **87 %**.
 | DOCX converti par LibreOffice puis traité | test_docx_mail.py | Réussi |
 | E-mail de fin de traitement ; panne SMTP sans effet | test_docx_mail.py | Réussi |
 | Super-administrateur = administrateur ; le chercheur voit les documents internes | test_roles.py | Réussi |
+| Thèses : sommaire, liste des figures et page HAL ignorés ; résumé sans titres ni doublons ; mots génériques exclus | test_long_documents.py | Réussi |
+| Texte de figure retiré avant le résumé de l'auteur | test_long_documents.py | Réussi |
+| Auteurs lus sous le titre (grands espaces, appels de note, majuscules, sous-titre écarté), DOI arXiv, revue ou conférence | test_long_documents.py | Réussi |
+| Page de garde de thèse sans titre lisible : seul l'auteur après « par » ; légendes de figures exclues du résumé | test_long_documents.py | Réussi |
 
 Modules les moins couverts : `core_client.py` (24 %, remplacé par un faux service), `semantic.py` (67 %, aucun vrai modèle), `extraction.py` (74 %).
 

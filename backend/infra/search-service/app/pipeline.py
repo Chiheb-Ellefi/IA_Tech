@@ -114,8 +114,9 @@ def store(database, settings, core, doc, data):
     extracted = {
         "titre": data["titre"], "annee": data["annee"], "doi": data["doi"], "langue": lang,
         "resume_fr": data["resume_fr"], "resume_en": data["resume_en"],
-        "mots_cles": data["mots_cles"], "auteurs": enrich.match_authors(data["tete"], researchers),
-        "resume_auto": enrich.extractive_summary(data["passages"], lang),
+        "mots_cles": data["mots_cles"], "auteurs": enrich.authors_from(data["auteurs_texte"], data["tete"], researchers),
+        "venue": data["venue"],
+        "resume_auto": enrich.extractive_summary(data["passages"], lang, title=data["titre"]),
     }
     fiche = fiche_values(core, doc["fiche_type"], doc["fiche_id"])
     gaps = {k: {"fiche": v, "extrait": extracted.get(k)} for k, v in fiche.items()

@@ -94,11 +94,10 @@ Administration > « Ajouter une publication », ou « Modifier » dans la liste 
 - Le tableau de bord signale les publications en attente de validation.
 
 ### Résumé généré par IA (option)
-Le bouton « Générer via PDF » propose un résumé rédigé par Groq, un service d'IA en ligne. Il n'est actif que si :
+Le bouton « Générer via PDF » propose un résumé rédigé par une IA :
 
-1. le super-administrateur a autorisé l'IA externe (Paramètres du site) ;
-2. la publication a le statut « Publié » : un document non public n'est jamais envoyé à l'extérieur ;
-3. un PDF est choisi.
+- **par défaut, une IA locale** (Ollama, modèle `qwen3.5:2b`) : le PDF ne quitte pas le serveur. Elle est donc utilisable pour tout document. Comptez 1 à 2 minutes ;
+- **si le serveur est configuré pour Groq** (service en ligne), le bouton n'est actif que si le super-administrateur a autorisé l'IA externe (Paramètres du site) **et** si la publication a le statut « Publié ». Un document non public n'est jamais envoyé à l'extérieur.
 
 **Le résumé doit être relu** : cochez « J'ai relu et validé ce résumé » pour pouvoir enregistrer.
 Sur le site, il est affiché avec la mention « Résumé automatique (génératif) ».
