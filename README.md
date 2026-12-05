@@ -25,6 +25,10 @@ Open http://localhost:4200. Logs are in `logs/`. First start is slow (Maven + ~9
 Without Docker: create database `iatech_core` (user `postgres`, password `password`) or set
 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`.
 
+## Données de démonstration
+
+`python3 tools/seed_demo/seed_demo.py` remplit le site avec des données fictives (voir `tools/seed_demo/README.md`).
+
 ## Default accounts (created on first start)
 | Role | Email | Password |
 |---|---|---|
