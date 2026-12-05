@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { GRADES } from '../../../models/referentiels';
+import { matches } from '../../../shared/public.util';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -25,6 +27,9 @@ export class ListChercheurComponent implements OnInit, OnDestroy {
   
   searchControl = new FormControl('');
   domaineFilterControl = new FormControl('');
+  gradeControl = new FormControl('');
+  statutControl = new FormControl('');
+  readonly grades = GRADES;
   
   isLoading = true;
   deleteModalOpen = false;
@@ -36,11 +41,25 @@ export class ListChercheurComponent implements OnInit, OnDestroy {
     private chercheurService: ChercheurService,
     private domaineService: DomaineService,
     public authService: AuthService,
-    private toast: ToastService
+    private toast: ToastService,
+    private route: ActivatedRoute,
+    private router: Router
   ) {}
 
+  /** routerLink sur un <div> ne réagit qu'au clic : la touche Entrée est gérée ici. */
+  open(id: number | undefined, event: Event): void {
+    if (event.target === event.currentTarget) this.router.navigate(['/chercheurs', id]);
+  }
+
   ngOnInit(): void {
+    // Lien « chercheurs de cet axe » depuis la page Axes
+    this.sub.add(this.route.queryParamMap.subscribe(p => {
+      this.domaineFilterControl.setValue(p.get('domaine') ?? '', { emitEvent: false });
+      this.applyFilters();
+    }));
     this.loadData();
+    this.sub.add(this.gradeControl.valueChanges.subscribe(() => this.applyFilters()));
+    this.sub.add(this.statutControl.valueChanges.subscribe(() => this.applyFilters()));
 
     // Barre de recherche avec Debounce (RxJS)
     this.sub.add(
@@ -76,19 +95,17 @@ export class ListChercheurComponent implements OnInit, OnDestroy {
   }
 
   applyFilters(): void {
-    let term = this.searchControl.value?.toLowerCase() || '';
-    let selectedDomaineId = this.domaineFilterControl.value;
+    const q = this.searchControl.value || '';
+    const axe = this.domaineFilterControl.value;
+    const grade = this.gradeControl.value;
+    const statut = this.statutControl.value;
 
-    this.filteredChercheurs = this.chercheurs.filter(ch => {
-      const matchName = ch.nom.toLowerCase().includes(term) || ch.prenom.toLowerCase().includes(term);
-      
-      let matchDomaine = true;
-      if (selectedDomaineId) {
-        matchDomaine = ch.domaines?.some(d => d.id?.toString() === selectedDomaineId) || false;
-      }
-      
-      return matchName && matchDomaine;
-    });
+    this.filteredChercheurs = this.chercheurs.filter(ch =>
+      (!q || matches(q, ch.prenom, ch.nom, ch.specialite)) &&
+      (!axe || !!ch.domaines?.some(d => String(d.id) === axe)) &&
+      (!grade || ch.grade === grade) &&
+      (!statut || ch.statut === statut)
+    ).sort((x, y) => x.nom.localeCompare(y.nom));
   }
 
   openDeleteModal(chercheur: Chercheur): void {

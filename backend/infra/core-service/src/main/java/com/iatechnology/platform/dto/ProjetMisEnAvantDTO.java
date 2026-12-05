@@ -12,6 +12,7 @@ public class ProjetMisEnAvantDTO {
     private String titre;
     private String description;
     private Long lienPublication;
+    private Long domaineId;
     private String imageUrl;
     private Integer ordre;
     private Boolean actif;

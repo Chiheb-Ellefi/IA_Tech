@@ -31,7 +31,8 @@ public class PublicStatsController {
         m.put("chercheurs", chercheurRepository.count());
         m.put("doctorants", doctorantRepository.count());
         m.put("masteriens", masterienRepository.count());
-        m.put("publications", publicationRepository.count());
+        m.put("publications", publicationRepository.countByStatutOrStatutIsNull(
+                com.iatechnology.platform.entity.StatutPublication.PUBLIE));
         m.put("evenements", evenementRepository.count());
         m.put("axes", domaineRepository.count());
         m.put("projets", projetRepository.count());

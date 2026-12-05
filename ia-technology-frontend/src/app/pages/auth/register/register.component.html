@@ -4,7 +4,7 @@
     <div class="auth-left-content">
       <div class="auth-brand">
         <div class="auth-brand-icon"><i class="fas fa-brain"></i></div>
-        <span class="auth-brand-name"><span style="color:rgba(255,255,255,0.7)">IA-</span>Technology</span>
+        <span class="auth-brand-name">LIMTIC</span>
       </div>
       <div class="auth-illustration">
         <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg" opacity="0.9">
@@ -21,8 +21,8 @@
         </svg>
       </div>
       <div class="auth-quote">
-        <blockquote>"Rejoignez la communauté de chercheurs en Intelligence Artificielle"</blockquote>
-        <cite>— Plateforme IA-Technology</cite>
+        <blockquote>"Rejoignez la communauté du laboratoire LIMTIC"</blockquote>
+        <cite>— ISI, Université de Tunis El Manar</cite>
       </div>
       <div class="auth-features">
         <div class="auth-feature"><i class="fas fa-check-circle"></i> Accès aux publications</div>
@@ -37,7 +37,7 @@
     <div class="auth-form-wrapper">
       <div class="auth-form-header">
         <h1 class="auth-title">Créer un compte ✨</h1>
-        <p class="auth-subtitle">Rejoignez notre plateforme de recherche en IA</p>
+        <p class="auth-subtitle">Créez votre compte sur le site du laboratoire</p>
       </div>
 
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
@@ -52,16 +52,16 @@
         <!-- Nom & Prénom — 2 col grid -->
         <div class="auth-row-2">
           <div class="form-group">
-            <label class="form-label">Nom</label>
-            <input type="text" class="form-control" placeholder="Dupont" formControlName="nom"
+            <label class="form-label" for="register-f1">Nom</label>
+            <input id="register-f1" type="text" class="form-control" placeholder="Dupont" formControlName="nom"
               [class.form-error]="registerForm.get('nom')?.touched && registerForm.get('nom')?.invalid">
             <span class="field-error" *ngIf="registerForm.get('nom')?.touched && registerForm.get('nom')?.errors?.['required']">
               Obligatoire
             </span>
           </div>
           <div class="form-group">
-            <label class="form-label">Prénom</label>
-            <input type="text" class="form-control" placeholder="Jean" formControlName="prenom"
+            <label class="form-label" for="register-f2">Prénom</label>
+            <input id="register-f2" type="text" class="form-control" placeholder="Jean" formControlName="prenom"
               [class.form-error]="registerForm.get('prenom')?.touched && registerForm.get('prenom')?.invalid">
             <span class="field-error" *ngIf="registerForm.get('prenom')?.touched && registerForm.get('prenom')?.errors?.['required']">
               Obligatoire
@@ -101,7 +101,7 @@
             <input [type]="showPassword ? 'text' : 'password'" class="form-control input-with-icon input-with-toggle"
               placeholder="Minimum 6 caractères" formControlName="password"
               [class.form-error]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
-            <button type="button" class="input-toggle-btn" (click)="showPassword = !showPassword">
+            <button type="button" class="input-toggle-btn" [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'" (click)="showPassword = !showPassword">
               <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
             </button>
           </div>

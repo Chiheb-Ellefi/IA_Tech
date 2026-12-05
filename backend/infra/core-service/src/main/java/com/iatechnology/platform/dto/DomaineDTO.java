@@ -15,4 +15,5 @@ public class DomaineDTO {
     private String nom;
     private String description;
     private LocalDate dateCreation;
+    private java.util.Set<Long> responsableIds;
 }

@@ -1,122 +1,154 @@
 <div class="container">
-  <!-- Loading -->
-  <div *ngIf="isLoading" style="padding: 48px 0;">
-    <div class="skeleton" style="height: 200px; border-radius: 16px; margin-bottom: 24px;"></div>
-    <div class="skeleton" style="height: 400px; border-radius: 16px;"></div>
-  </div>
+  <p *ngIf="isLoading" role="status">Chargement…</p>
 
-  <!-- Content -->
-  <div *ngIf="!isLoading && chercheur" class="detail-layout">
-
-    <!-- ── Sidebar ─────────────────────────────── -->
-    <aside class="detail-sidebar">
-      <div class="profile-card">
-        <div class="profile-avatar-lg">
-          <img *ngIf="chercheur.photo" [src]="chercheur.photo" [alt]="chercheur.nom" />
-          <span *ngIf="!chercheur.photo">{{ chercheur.prenom.charAt(0) }}{{ chercheur.nom.charAt(0) }}</span>
-        </div>
-        <h2 class="profile-name">{{ chercheur.prenom }} {{ chercheur.nom }}</h2>
-        <p class="profile-specialite">{{ chercheur.specialite }}</p>
-        <p class="profile-specialite" *ngIf="chercheur.grade">{{ chercheur.grade }}
-          <span class="badge-modern badge-nlp" *ngIf="chercheur.corps" style="margin-left:6px">Corps {{ chercheur.corps }}</span></p>
-        <p class="profile-specialite" *ngIf="chercheur.etablissement">{{ chercheur.etablissement.nom }}</p>
-
-        <div class="profile-divider"></div>
-
-        <div class="profile-info-list">
-          <div class="profile-info-item" *ngIf="chercheur.email">
-            <i class="fas fa-envelope"></i>
-            <span>{{ chercheur.email }}</span>
-          </div>
-          <div class="profile-info-item" *ngIf="chercheur.telephone">
-            <i class="fas fa-phone"></i>
-            <span>{{ chercheur.telephone }}</span>
-          </div>
-          <div class="profile-info-item" *ngIf="chercheur.bureau">
-            <i class="fas fa-door-open"></i>
-            <span>Bureau {{ chercheur.bureau }}</span>
-          </div>
-          <div class="profile-info-item" *ngIf="chercheur.googleScholarUrl">
-            <i class="fas fa-graduation-cap"></i>
-            <a [href]="chercheur.googleScholarUrl" target="_blank" rel="noopener">Google Scholar</a>
-          </div>
-          <div class="profile-info-item" *ngIf="chercheur.researchGateUrl">
-            <i class="fab fa-researchgate"></i>
-            <a [href]="chercheur.researchGateUrl" target="_blank" rel="noopener">ResearchGate</a>
-          </div>
-          <div class="profile-info-item" *ngIf="chercheur.orcid">
-            <i class="fab fa-orcid"></i>
-            <a [href]="chercheur.orcid.startsWith('http') ? chercheur.orcid : 'https://orcid.org/' + chercheur.orcid" target="_blank" rel="noopener">ORCID</a>
-          </div>
-          <div class="profile-info-item" *ngIf="chercheur.linkedinUrl">
-            <i class="fab fa-linkedin"></i>
-            <a [href]="chercheur.linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-        </div>
-
-        <div class="profile-domaines" *ngIf="chercheur.domaines && chercheur.domaines.length > 0">
-          <div class="profile-divider"></div>
-          <p class="profile-section-label">Domaines</p>
-          <div class="domaines-tags">
-            <span class="badge-modern badge-nlp" *ngFor="let dom of chercheur.domaines">{{ dom.nom }}</span>
-          </div>
-        </div>
-      </div>
-
-      <a routerLink="/chercheurs" class="btn-secondary-modern back-btn">
-        <i class="fas fa-arrow-left"></i> Retour à la liste
-      </a>
-    </aside>
-
-    <!-- ── Main Content ────────────────────────── -->
-    <main class="detail-main">
-      <!-- Biographie -->
-      <div class="detail-card">
-        <h3 class="detail-card-title">
-          <i class="fas fa-user-pen"></i> Biographie
-        </h3>
-        <p class="detail-bio">
-          {{ chercheur.biographie || 'Aucune biographie renseignée pour ce chercheur.' }}
-        </p>
-      </div>
-
-      <!-- Publications -->
-      <div class="detail-card">
-        <h3 class="detail-card-title">
-          <i class="fas fa-book-open"></i> Publications associées
-          <span class="count-badge">{{ publications.length }}</span>
-        </h3>
-
-        <div class="pub-items" *ngIf="publications.length > 0">
-          <a *ngFor="let pub of publications" [routerLink]="['/publications', pub.id]" class="pub-item">
-            <div class="pub-item-content">
-              <div class="pub-item-header">
-                <span class="badge-modern badge-article" *ngIf="pub.type === 'ARTICLE'">{{ pub.type }}</span>
-                <span class="badge-modern badge-these"   *ngIf="pub.type === 'THESE'">{{ pub.type }}</span>
-                <span class="badge-modern badge-rapport" *ngIf="pub.type === 'RAPPORT'">{{ pub.type }}</span>
-                <span class="badge-modern badge-conf"    *ngIf="pub.type === 'CONFERENCE'">{{ pub.type }}</span>
-                <span class="badge-modern"               *ngIf="!['ARTICLE','THESE','RAPPORT','CONFERENCE'].includes(pub.type)">{{ pub.type }}</span>
-                <span class="pub-year">{{ pub.datePublication | date:'yyyy' }}</span>
-              </div>
-              <div class="pub-item-title">{{ pub.titre }}</div>
-              <div class="pub-item-resume">{{ pub.resume | slice:0:120 }}...</div>
-            </div>
-            <i class="fas fa-chevron-right pub-item-arrow"></i>
-          </a>
-        </div>
-
-        <div class="empty-inline" *ngIf="publications.length === 0">
-          <i class="fas fa-file-slash"></i>
-          <span>Ce chercheur n'a aucune publication enregistrée.</span>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- Not found -->
-  <div *ngIf="!isLoading && !chercheur" class="not-found">
-    <i class="fas fa-user-slash"></i>
-    <h3>Chercheur introuvable</h3>
+  <div *ngIf="!isLoading && !chercheur">
+    <h1 class="page-title">Chercheur introuvable</h1>
     <a routerLink="/chercheurs" class="btn-primary-modern">Retour à la liste</a>
   </div>
+
+  <ng-container *ngIf="chercheur as c">
+    <header class="profile">
+      <div class="avatar">
+        <img *ngIf="c.photo; else initials" [src]="c.photo" [alt]="c.prenom + ' ' + c.nom">
+        <ng-template #initials>{{ c.prenom.charAt(0) }}{{ c.nom.charAt(0) }}</ng-template>
+      </div>
+      <div class="who">
+        <h1 class="page-title">{{ c.prenom }} {{ c.nom }}</h1>
+        <p *ngIf="c.grade">{{ c.grade }}<span *ngIf="c.etablissement"> · {{ c.etablissement.nom }}</span></p>
+        <p *ngIf="c.specialite">{{ c.specialite }}</p>
+        <p class="muted">
+          <a *ngIf="c.email" [href]="'mailto:' + c.email">{{ c.email }}</a>
+          <span *ngIf="c.telephone"> · {{ c.telephone }}</span>
+          <span *ngIf="c.bureau"> · Bureau {{ c.bureau }}</span>
+        </p>
+        <p class="links">
+          <a *ngIf="c.googleScholarUrl" [href]="c.googleScholarUrl" target="_blank" rel="noopener">Google Scholar</a>
+          <a *ngIf="c.researchGateUrl" [href]="c.researchGateUrl" target="_blank" rel="noopener">ResearchGate</a>
+          <a *ngIf="orcidUrl" [href]="orcidUrl" target="_blank" rel="noopener">ORCID</a>
+          <a *ngIf="c.linkedinUrl" [href]="c.linkedinUrl" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
+      </div>
+      <a *ngIf="auth.isAdmin()" [routerLink]="['/admin/chercheurs/editer', c.id]" class="btn-secondary-modern">Modifier</a>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" [attr.aria-selected]="tab === 'publications'" (click)="tab = 'publications'">Publications ({{ publications.length }})</button>
+      <button type="button" role="tab" [attr.aria-selected]="tab === 'encadrements'" (click)="tab = 'encadrements'">Encadrements ({{ doctorants.length + masteriens.length }})</button>
+      <button type="button" role="tab" [attr.aria-selected]="tab === 'documents'" (click)="tab = 'documents'">Documents ({{ documents.length }})</button>
+      <button type="button" role="tab" [attr.aria-selected]="tab === 'profil'" (click)="tab = 'profil'">Biographie et axes</button>
+    </div>
+
+    <section *ngIf="tab === 'publications'">
+      <div class="scholar-layout">
+        <div class="scholar-main">
+          <div class="filters" *ngIf="publications.length">
+            <label>Type
+              <select class="form-select" [(ngModel)]="type"><option value="">Tous</option><option *ngFor="let t of usedTypes" [value]="t">{{ types[t] || t }}</option></select>
+            </label>
+            <label>Année
+              <select class="form-select" [(ngModel)]="annee"><option value="">Toutes</option><option *ngFor="let y of years" [value]="'' + y">{{ y }}</option></select>
+            </label>
+          </div>
+          <ul class="cards">
+            <li *ngFor="let p of filtered">
+              <div class="main">
+                <a class="title" [routerLink]="['/publications', p.id]">{{ p.titre }}</a>
+                <div class="muted">{{ authorsOf(p) }}</div>
+                <div class="muted"><em *ngIf="p.venue">{{ p.venue }}</em><span *ngIf="p.venue && yearOf(p)"> · </span>{{ yearOf(p) || '' }}</div>
+                <div class="badges">
+                  <span class="badge-modern badge-article">{{ types[p.type] || p.type }}</span>
+                  <span *ngIf="p.classement" [ngClass]="rankClass(p.classement)">{{ p.classement }}</span>
+                  <span class="muted" *ngIf="p.citations">{{ p.citations }} citation(s)</span>
+                </div>
+              </div>
+              <div class="side">
+                <a *ngIf="p.fichierUrl" [href]="p.fichierUrl" target="_blank" rel="noopener">PDF</a>
+                <a *ngIf="p.doi" [href]="doiUrl(p.doi)" target="_blank" rel="noopener">DOI</a>
+              </div>
+            </li>
+          </ul>
+          <p class="empty-note" *ngIf="!filtered.length && !pubsError">Aucune publication à afficher.</p>
+          <p class="empty-note" role="alert" *ngIf="pubsError">Impossible de charger les publications. Rechargez la page.</p>
+        </div>
+
+        <aside class="scholar-aside" *ngIf="publications.length" aria-label="Indicateurs bibliométriques">
+          <div class="scholar-card">
+            <h2 class="scholar-title">Indicateurs</h2>
+            <table class="metrics-table">
+              <tbody>
+                <tr><th>Publications</th><td>{{ publications.length }}</td></tr>
+                <tr><th>Citations</th><td>{{ citations.total }}</td></tr>
+                <tr><th>Indice h</th><td>{{ citations.h }}</td></tr>
+                <tr><th>Indice i10</th><td>{{ citations.i10 }}</td></tr>
+              </tbody>
+            </table>
+            <div class="hist-wrap" *ngIf="scholarHistogram.length">
+              <div class="muted hist-caption">{{ citations.total ? 'Citations par année' : 'Publications par année' }}</div>
+              <div class="hist" role="img" [attr.aria-label]="citations.total ? 'Histogramme des citations par année' : 'Histogramme des publications par année'">
+                <div class="hist-col" *ngFor="let b of scholarHistogram" [title]="b.year + ' : ' + b.value + ' ' + b.label">
+                  <span class="hist-val">{{ b.value }}</span>
+                  <div class="hist-bar-bg"><div class="hist-bar" [style.height.%]="b.pct || 4"></div></div>
+                  <span class="hist-yr">{{ b.year }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scholar-card" *ngIf="coauthors.length">
+            <h2 class="scholar-title">Co-auteurs</h2>
+            <ul class="coauthor-list">
+              <li *ngFor="let ca of coauthors">
+                <a [routerLink]="['/chercheurs', ca.id]">{{ ca.nom }}</a>
+                <span class="muted" *ngIf="ca.grade"> · {{ ca.grade }}</span>
+                <span class="muted"> ({{ ca.count }})</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section *ngIf="tab === 'encadrements'">
+      <ng-container *ngIf="doctorants.length">
+        <h2>Doctorants</h2>
+        <ul class="cards">
+          <li *ngFor="let e of doctorants"><div class="main"><span class="title">{{ e.prenom }} {{ e.nom }}</span><div class="muted">{{ e.sujetThese }}</div></div><div class="side">{{ statuts[e.statut] || e.statut }}</div></li>
+        </ul>
+      </ng-container>
+      <ng-container *ngIf="masteriens.length">
+        <h2>Mastères</h2>
+        <ul class="cards">
+          <li *ngFor="let e of masteriens"><div class="main"><span class="title">{{ e.prenom }} {{ e.nom }}</span><div class="muted">{{ e.sujetMemoire }}<span *ngIf="e.promotion"> · {{ e.promotion }}</span></div></div><div class="side">{{ statuts[e.statut] || e.statut }}</div></li>
+        </ul>
+      </ng-container>
+      <p class="empty-note" *ngIf="!doctorants.length && !masteriens.length && !teamError">Aucun encadrement enregistré.</p>
+      <p class="empty-note" role="alert" *ngIf="teamError">Impossible de charger une partie des encadrements. Rechargez la page.</p>
+    </section>
+
+    <section *ngIf="tab === 'documents'">
+      <ul class="cards">
+        <li *ngFor="let d of documents">
+          <div class="main">
+            <a class="title" [routerLink]="['/documents', d.id]">{{ d.titre }}</a>
+            <div class="muted"><em *ngIf="d.venue">{{ d.venue }}</em><span *ngIf="d.venue && d.annee"> · </span>{{ d.annee || '' }}</div>
+            <div class="badges"><span class="badge-modern badge-article">{{ d.type }}</span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="empty-note" *ngIf="!documents.length && !documentsError">Aucun document consultable.</p>
+      <p class="empty-note" role="alert" *ngIf="documentsError">Le moteur de recherche ne répond pas.</p>
+    </section>
+
+    <section *ngIf="tab === 'profil'">
+      <p class="bio">{{ c.biographie || 'Aucune biographie renseignée.' }}</p>
+      <ng-container *ngIf="c.domaines?.length">
+        <h2>Axes de recherche</h2>
+        <ul class="cards">
+          <li *ngFor="let a of c.domaines"><div class="main"><span class="title">{{ a.nom }}</span><div class="muted">{{ a.description }}</div></div></li>
+        </ul>
+      </ng-container>
+    </section>
+
+    <p><a routerLink="/chercheurs">← Tous les chercheurs</a></p>
+  </ng-container>
 </div>

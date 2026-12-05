@@ -2,7 +2,7 @@
   <div class="page-header">
     <div>
       <h1 class="page-title"><i class="fas fa-users-gear"></i> Gestion des Utilisateurs</h1>
-      <p class="page-subtitle">Administration des comptes et des rôles</p>
+      <p class="page-subtitle">Administration des comptes et des rôles. Un compte « Chercheur » est relié à la fiche chercheur qui porte la même adresse e-mail.</p>
     </div>
   </div>
 
@@ -24,8 +24,7 @@
             <th>Nom &amp; Prénom</th>
             <th>Email</th>
             <th>Statut</th>
-            <th>Rôles</th>
-            <th>Changer Rôle</th>
+            <th>Rôle</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -41,32 +40,31 @@
             <td style="font-size:13px">{{ user.nom }} {{ user.prenom }}</td>
             <td style="font-size:13px;color:var(--text-secondary)">{{ user.email }}</td>
             <td>
-              <span class="badge-modern" [class]="user.enabled ? 'badge-success' : 'badge-rapport'">
-                {{ user.enabled ? 'Actif' : 'Désactivé' }}
+              <span class="badge-modern" [class]="user.actif !== false ? 'badge-success' : 'badge-rapport'">
+                {{ user.actif !== false ? 'Actif' : 'Désactivé' }}
               </span>
+              <button *ngIf="!isSelf(user)" type="button" class="link" (click)="toggleActif(user)">
+                {{ user.actif !== false ? 'Désactiver' : 'Activer' }}
+              </button>
             </td>
             <td>
-              <span *ngFor="let role of user.roles" class="badge-modern badge-nlp me-1" style="font-size:11px">
-                {{ role.name.replace('ROLE_', '') }}
-              </span>
-            </td>
-            <td>
-              <select class="form-control" style="width:140px;font-size:13px;padding:6px 10px"
-                      [ngModel]="user.roles && user.roles[0] ? user.roles[0].name : ''"
-                      (ngModelChange)="changeRole(user.id, $event)">
-                <option value="ROLE_USER">USER</option>
-                <option value="ROLE_MODERATEUR">MODÉRATEUR</option>
-                <option value="ROLE_ADMIN">ADMIN</option>
+              <select class="form-select" style="width:150px" [attr.aria-label]="'Rôle de ' + user.username"
+                      [ngModel]="user.role" (ngModelChange)="changeRole(user, $event)" [disabled]="isSelf(user)">
+                <option value="UTILISATEUR">Utilisateur</option>
+                <option value="CHERCHEUR">Chercheur</option>
+                <option value="MODERATEUR">Modérateur</option>
+                <option value="ADMIN">Administrateur</option>
+                <option value="SUPER_ADMIN">Super-administrateur</option>
               </select>
             </td>
             <td>
-              <button class="btn-icon btn-delete" (click)="openDeleteModal(user)" title="Supprimer">
+              <button *ngIf="!isSelf(user)" type="button" class="btn-icon btn-delete" (click)="openDeleteModal(user)" title="Supprimer" [attr.aria-label]="'Supprimer ' + user.username">
                 <i class="fas fa-trash"></i>
               </button>
             </td>
           </tr>
           <tr *ngIf="users.length === 0">
-            <td colspan="8" class="text-center py-4 text-muted">Aucun utilisateur enregistré.</td>
+            <td colspan="7" class="text-center py-4 text-muted">Aucun utilisateur enregistré.</td>
           </tr>
         </tbody>
       </table>

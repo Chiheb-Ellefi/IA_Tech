@@ -29,6 +29,10 @@ public class ProjetMisEnAvant {
     @Column(name = "lien_publication")
     private Long lienPublication;
 
+    /** Axe de recherche du projet (§3.6), facultatif. */
+    @Column(name = "domaine_id")
+    private Long domaineId;
+
     @Column(name = "image_url", length = 500)
     private String imageUrl;
 

@@ -5,7 +5,7 @@
       <p class="page-subtitle">Sections et numérotation générées dynamiquement depuis le gabarit actif</p>
     </div>
     <div class="header-actions rapport-actions">
-      <label class="cin-toggle">
+      <label class="cin-toggle" *ngIf="auth.isSuperAdmin()">
         <input type="checkbox" [(ngModel)]="withCin" (ngModelChange)="load()" />
         Afficher les N° CIN
       </label>

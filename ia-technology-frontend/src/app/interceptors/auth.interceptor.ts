@@ -14,7 +14,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = authService.getToken();
 
   // Only send the JWT to our own Spring backend (never to the AI service or third parties)
-  const isApiCall = req.url.startsWith(environment.apiUrl) || req.url.startsWith(environment.authUrl);
+  const isApiCall = req.url.startsWith(environment.apiUrl) || req.url.startsWith(environment.authUrl)
+    || req.url.startsWith(environment.searchUrl);
   const isAiCall  = req.url.startsWith(environment.aiUrl);
   const isAuthEndpoint = req.url.startsWith(environment.authUrl);
 
@@ -66,7 +67,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           break;
         default:
           if (err.status >= 400) {
-            const msg = err.error?.message || err.message || 'Une erreur est survenue';
+            const detail = Array.isArray(err.error?.detail)
+              ? err.error.detail.map((d: { msg?: string }) => d.msg).filter(Boolean).join(', ')
+              : err.error?.detail;
+            const msg = detail || err.error?.message || err.message || 'Une erreur est survenue';
             toast.showError(msg);
           }
       }

@@ -1,6 +1,10 @@
 from fastapi import APIRouter
 from models.schemas import SearchResponse, SearchResponseItem
+from config import settings
 from services.vector_store import vector_store
+
+# Seuil par défaut : environ cos > 0,78 pour E5 (scores serrés), très large pour les autres modèles.
+MAX_DISTANCE = settings.SEARCH_MAX_DISTANCE or (0.45 if "e5" in settings.MODEL_NAME.lower() else 1.65)
 
 router = APIRouter()
 
@@ -20,7 +24,7 @@ async def semantic_search(q: str):
             
             # Hybrid match: semantic similarity OR keyword match
             # For short queries, we relax the distance threshold slightly or rely on keyword
-            is_semantic_match = score < 1.65
+            is_semantic_match = score < MAX_DISTANCE
             
             q_clean = q.lower().strip()
             q_robust = q_clean.replace(" ", "").replace("-", "")

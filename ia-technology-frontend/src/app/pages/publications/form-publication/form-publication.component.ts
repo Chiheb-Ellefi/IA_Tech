@@ -1,4 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { SiteSettingsService } from '../../../services/site-settings.service';
+import { AuthService } from '../../../services/auth.service';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray, FormControl } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -19,7 +22,9 @@ import { of } from 'rxjs';
   templateUrl: './form-publication.component.html',
   styleUrls: ['./form-publication.component.scss']
 })
-export class FormPublicationComponent implements OnInit {
+export class FormPublicationComponent implements OnInit, OnDestroy {
+  apercu: SafeResourceUrl | null = null;
+  private objectUrl = '';
   pubForm: FormGroup;
   isEditMode = false;
   pubId?: number;
@@ -31,6 +36,18 @@ export class FormPublicationComponent implements OnInit {
   isLoading = false;
   isSaving = false;
   isGeneratingResume = false;
+  /** §30.3 : un résumé généré doit être relu avant l'enregistrement. */
+  resumeRelu = true;
+
+  /** Mode du résumé génératif : modèle local (Ollama), service en ligne (Groq) ou aucun. */
+  llm: { provider: 'ollama' | 'groq' | 'aucun'; modele: string | null } = { provider: 'aucun', modele: null };
+
+  get iaExterne(): boolean { return !!this.settings.current.iaExterneActive; }
+  get canGenerate(): boolean {
+    if (!this.selectedFile) return false;
+    if (this.llm.provider === 'ollama') return true;   // local : rien ne quitte le serveur (§23.3)
+    return this.llm.provider === 'groq' && this.iaExterne && this.pubForm.value.statut === 'PUBLIE';
+  }
   errorMessage = '';
 
   constructor(
@@ -41,15 +58,21 @@ export class FormPublicationComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private toast: ToastService,
-    private aiService: AiService
+    private aiService: AiService,
+    private sanitizer: DomSanitizer,
+    private settings: SiteSettingsService,
+    private auth: AuthService
   ) {
     this.pubForm = this.fb.group({
       titre: ['', Validators.required],
       // Facultatifs : les publications importées du rapport d'activité n'ont ni résumé ni axe
       resume: [''],
+      resumeGenere: [false],
       datePublication: ['', Validators.required],
       type: ['ARTICLE', Validators.required],
+      statut: ['BROUILLON'],
       doi: [''],
+      citations: [null, Validators.min(0)],
       fichierUrl: [''],
       motsCles: [''],
       // ─── cahier des charges §3.7 / F7 ───
@@ -69,6 +92,7 @@ export class FormPublicationComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.aiService.summarizeConfig().subscribe({ next: c => this.llm = c, error: () => {} });
     const idParam = this.route.snapshot.paramMap.get('id');
     
     // Charger dépendances : domaines et chercheurs
@@ -92,6 +116,7 @@ export class FormPublicationComponent implements OnInit {
     const file = event.target.files[0];
     if (file) {
       this.selectedFile = file;
+      this.showPdf(URL.createObjectURL(file));
       this.pubForm.patchValue({
         fichierUrl: file.name
       });
@@ -120,7 +145,7 @@ export class FormPublicationComponent implements OnInit {
 
   loadPublication(): void {
     this.isLoading = true;
-    this.publicationService.getById(this.pubId!).subscribe({
+    this.publicationService.adminGet(this.pubId!).subscribe({
       next: (pub) => {
         // Formatage de la date pour l'input type="date"
         const dateStr = new Date(pub.datePublication).toISOString().substring(0, 10);
@@ -128,9 +153,12 @@ export class FormPublicationComponent implements OnInit {
         this.pubForm.patchValue({
           titre: pub.titre,
           resume: pub.resume,
+          resumeGenere: !!pub.resumeGenere,
           datePublication: dateStr,
           type: pub.type,
+          statut: pub.statut || 'PUBLIE',
           doi: pub.doi,
+          citations: pub.citations ?? null,
           fichierUrl: pub.fichierUrl,
           motsCles: pub.motsCles,
           venue: pub.venue,
@@ -143,6 +171,7 @@ export class FormPublicationComponent implements OnInit {
           auteursTexte: pub.auteursTexte,
           domaine: { id: pub.domaine?.id }
         });
+        if (pub.fichierUrl) this.showPdf(pub.fichierUrl);
         
         if (pub.chercheurs) {
           pub.chercheurs.forEach(c => {
@@ -162,11 +191,12 @@ export class FormPublicationComponent implements OnInit {
   generateResume(): void {
     if (!this.selectedFile) return;
     this.isGeneratingResume = true;
-    this.aiService.summarizePublicationPdf(this.selectedFile).subscribe({
+    this.aiService.summarizePublicationPdf(this.selectedFile, this.auth.getToken()).subscribe({
       next: (res) => {
         if (res.resume) {
-          this.pubForm.patchValue({ resume: res.resume });
-          this.toast.showSuccess('Résumé généré avec succès par l\'IA !');
+          this.pubForm.patchValue({ resume: res.resume, resumeGenere: true });
+          this.resumeRelu = false;
+          this.toast.showSuccess('Résumé proposé par l\'IA : relisez-le avant d\'enregistrer.');
         }
         this.isGeneratingResume = false;
       },
@@ -178,7 +208,7 @@ export class FormPublicationComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if (this.pubForm.invalid) return;
+    if (this.pubForm.invalid || !this.resumeRelu) return;
 
     this.isSaving = true;
     this.errorMessage = '';
@@ -233,7 +263,7 @@ export class FormPublicationComponent implements OnInit {
       next: (res: any) => {
         this.isSaving = false;
         this.toast.showSuccess(
-          this.isEditMode ? 'Publication modifiée avec succès' : 'Publication créée avec succès. Veuillez vérifier les mots-clés générés par l\'IA.'
+          this.isEditMode ? 'Publication modifiée avec succès' : 'Publication enregistrée. Veuillez vérifier les mots-clés générés par l\'IA.'
         );
         
         if (res.motsCles) {
@@ -244,13 +274,11 @@ export class FormPublicationComponent implements OnInit {
           this.isEditMode = true;
           this.pubId = res.id;
           
-          // Index with AI Service
-          this.aiService.indexPublication(res.id, res.titre, res.resume || '', res.motsCles ? res.motsCles.split(', ') : []).subscribe();
+          this.syncAiIndex(res);
           
           this.router.navigate(['/admin/publications/editer', res.id], { replaceUrl: true });
         } else if (this.isEditMode && res.id) {
-          // Re-index with AI Service
-          this.aiService.indexPublication(res.id, res.titre, res.resume || '', res.motsCles ? res.motsCles.split(', ') : []).subscribe();
+          this.syncAiIndex(res);
         }
       },
       error: err => {
@@ -260,5 +288,24 @@ export class FormPublicationComponent implements OnInit {
         this.toast.showError(msg);
       }
     });
+  }
+
+  /** Seules les publications publiées sont dans l'index de la recherche IA. */
+  private syncAiIndex(pub: any): void {
+    const request$ = !pub.statut || pub.statut === 'PUBLIE'
+      ? this.aiService.indexPublication(pub.id, pub.titre, pub.resume || '', pub.motsCles ? pub.motsCles.split(', ') : [])
+      : this.aiService.removeFromIndex(pub.id);
+    request$.subscribe({ error: () => {} });
+  }
+
+  /** Seules les adresses blob: (fichier choisi) et http(s) sont affichées : jamais javascript: ou data:. */
+  private showPdf(url: string): void {
+    if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
+    this.objectUrl = url.startsWith('blob:') ? url : '';
+    this.apercu = /^(blob:|https?:\/\/)/i.test(url) ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : null;
+  }
+
+  ngOnDestroy(): void {
+    if (this.objectUrl) URL.revokeObjectURL(this.objectUrl);
   }
 }

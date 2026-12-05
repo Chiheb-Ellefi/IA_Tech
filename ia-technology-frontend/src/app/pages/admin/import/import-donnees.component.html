@@ -4,7 +4,7 @@
       <div class="page-header-icon"><i class="fas fa-file-import"></i></div>
       <div>
         <h1 class="page-title">Import des données</h1>
-        <p class="page-subtitle">Chargez les fichiers CSV extraits du rapport d'activité 2025. Réimporter un fichier met à jour sans créer de doublons.</p>
+        <p class="page-subtitle">Chargez les fichiers CSV ou Excel (.xlsx) extraits du rapport d'activité 2025. Réimporter un fichier met à jour sans créer de doublons.</p>
       </div>
     </div>
     <a routerLink="/admin/membres" class="btn-secondary-modern"><i class="fas fa-address-book"></i> Voir les membres</a>
@@ -20,7 +20,7 @@
     <div class="form-section-label" style="margin-top:0">{{ e.titre }} <span class="pill gray" style="margin-left:8px">{{ e.fichier }}</span></div>
     <p class="form-hint" style="margin-bottom: 12px">{{ e.description }}</p>
     <div class="d-flex gap-2 flex-wrap align-items-center">
-      <input type="file" class="form-control" style="max-width: 360px" accept=".csv,text/csv" (change)="onFile(e, $event)">
+      <input type="file" class="form-control" style="max-width: 360px" accept=".csv,text/csv,.xlsx,.xls" (change)="onFile(e, $event)">
       <button type="button" class="btn-primary-modern" [disabled]="!e.file || e.loading" (click)="importer(e)">
         <i class="fas fa-spinner fa-spin" *ngIf="e.loading"></i>
         <i class="fas fa-upload" *ngIf="!e.loading"></i>

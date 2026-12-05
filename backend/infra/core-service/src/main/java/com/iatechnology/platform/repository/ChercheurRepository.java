@@ -18,5 +18,7 @@ public interface ChercheurRepository extends JpaRepository<Chercheur, Long> {
 
     Optional<Chercheur> findByCinHash(String cinHash);
 
+    Optional<Chercheur> findFirstByEmailIgnoreCase(String email);
+
     List<Chercheur> findByDirecteurTrue();
 }

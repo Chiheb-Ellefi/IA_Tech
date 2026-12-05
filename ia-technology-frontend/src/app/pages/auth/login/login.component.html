@@ -4,7 +4,7 @@
     <div class="auth-left-content">
       <div class="auth-brand">
         <div class="auth-brand-icon"><i class="fas fa-brain"></i></div>
-        <span class="auth-brand-name"><span style="color:rgba(255,255,255,0.7)">IA-</span>Technology</span>
+        <span class="auth-brand-name">LIMTIC</span>
       </div>
 
       <!-- SVG illustration -->
@@ -26,9 +26,9 @@
 
       <div class="auth-quote">
         <blockquote>
-          "L'intelligence artificielle au service de la recherche scientifique"
+          "Informatique, Modélisation et Traitement de l'Information et de la Connaissance"
         </blockquote>
-        <cite>— Plateforme IA-Technology</cite>
+        <cite>— ISI, Université de Tunis El Manar</cite>
       </div>
 
       <!-- Features list -->
@@ -90,7 +90,7 @@
               formControlName="password"
               [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
             >
-            <button type="button" class="input-toggle-btn" (click)="showPassword = !showPassword">
+            <button type="button" class="input-toggle-btn" [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'" (click)="showPassword = !showPassword">
               <i class="fas" [class.fa-eye]="!showPassword" [class.fa-eye-slash]="showPassword"></i>
             </button>
           </div>
@@ -98,6 +98,8 @@
             Le mot de passe est obligatoire
           </div>
         </div>
+
+        <p class="auth-switch"><a routerLink="/forgot-password" class="auth-switch-link">Mot de passe oublié ?</a></p>
 
         <!-- Submit -->
         <button type="submit" class="btn-submit" [disabled]="isLoading">

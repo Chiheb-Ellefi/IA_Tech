@@ -21,7 +21,7 @@
 
         <div class="form-group-field">
           <label class="form-label">Nom du domaine <span class="required">*</span></label>
-          <input type="text" class="form-control" formControlName="nom"
+          <input aria-label="Nom du domaine" aria-required="true" type="text" class="form-control" formControlName="nom"
             [class.form-error]="domaineForm.get('nom')?.invalid && domaineForm.get('nom')?.touched"
             placeholder="Ex: Intelligence Artificielle">
           <span class="form-error-text" *ngIf="domaineForm.get('nom')?.invalid && domaineForm.get('nom')?.touched">
@@ -30,9 +30,17 @@
         </div>
 
         <div class="form-group-field">
-          <label class="form-label">Description</label>
-          <textarea rows="4" class="form-control" formControlName="description"
+          <label class="form-label" for="form-domaine-f1">Description</label>
+          <textarea id="form-domaine-f1" rows="4" class="form-control" formControlName="description"
             placeholder="Décrivez brièvement ce domaine de recherche..."></textarea>
+        </div>
+
+        <div class="form-group-field">
+          <label class="form-label" for="form-domaine-resp">Responsable(s) de l'axe</label>
+          <select id="form-domaine-resp" class="form-select" multiple size="6" formControlName="responsableIds">
+            <option *ngFor="let c of chercheurs" [ngValue]="c.id">{{ c.nom }} {{ c.prenom }}</option>
+          </select>
+          <span class="form-hint">Ctrl + clic pour en choisir plusieurs.</span>
         </div>
 
         <div class="form-actions">

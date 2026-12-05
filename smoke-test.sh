@@ -36,10 +36,12 @@ fi
 
 echo "AI service"
 check "health"                              $([ "$(code $AI/health)" = 200 ] && echo 0 || echo 1)
-curl -s -X POST $AI/ai/sync >/dev/null
+check "sync refused without token (401)"    $([ "$(code -X POST $AI/ai/sync)" = 401 ] && echo 0 || echo 1)
+curl -s -X POST $AI/ai/sync -H "Authorization: Bearer $TOKEN" >/dev/null
 check "search endpoint (200)"               $([ "$(code "$AI/ai/search?q=learning")" = 200 ] && echo 0 || echo 1)
+PUB_COUNT=$(curl -s $API/api/public/publications | python3 -c "import sys,json; print(len(json.load(sys.stdin)))" 2>/dev/null || echo 0)
 FIRST=$(curl -s $API/api/public/publications | sed -n 's/.*"id":\([0-9]*\).*/\1/p' | head -1)
-if [ -n "$FIRST" ]; then
+if [ -n "$FIRST" ] && [ "${PUB_COUNT:-0}" -ge 2 ]; then
   R=$(curl -s $AI/ai/recommend/$FIRST)
   check "recommend/$FIRST returns ids"      $(echo "$R" | grep -q '"recommendedIds":\["' && echo 0 || echo 1)
 fi

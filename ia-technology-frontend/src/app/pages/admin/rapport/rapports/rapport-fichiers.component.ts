@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { AuthService } from '../../../../services/auth.service';
 import { RapportService } from '../../../../services/rapport.service';
 import { ToastService } from '../../../../services/toast.service';
 import { RapportVersion } from '../../../../models/rapport.model';
@@ -10,6 +11,7 @@ interface DownloadHistoryEntry {
   fichier: string;
   format: string;
   date: string;
+  utilisateur?: string;
 }
 
 @Component({
@@ -50,7 +52,8 @@ export class RapportFichiersComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private rapportService: RapportService,
-    private toast: ToastService
+    private toast: ToastService,
+    public auth: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -65,6 +68,23 @@ export class RapportFichiersComponent implements OnInit {
     this.rapportService.getVersions(this.year).subscribe({
       next: v => (this.versions = v),
       error: () => this.toast.showError('Erreur chargement versions')
+    });
+    if (this.auth.isSuperAdmin()) {
+      this.loadDownloads();
+    }
+  }
+
+  loadDownloads(): void {
+    this.rapportService.getDownloads(this.year).subscribe({
+      next: rows => {
+        this.downloadHistory = rows.map(r => ({
+          fichier: r.nomFichier,
+          format: r.format,
+          date: new Date(r.telechargeLe).toLocaleString(),
+          utilisateur: r.utilisateur
+        }));
+      },
+      error: () => {}
     });
   }
 
@@ -89,11 +109,15 @@ export class RapportFichiersComponent implements OnInit {
         const base = v.nomFichier.replace(/\.[^.]+$/, '');
         const filename = `${base}.${fmt}`;
         this.triggerSave(blob, filename);
-        this.downloadHistory.unshift({
-          fichier: filename,
-          format: fmt.toUpperCase(),
-          date: new Date().toLocaleTimeString()
-        });
+        if (this.auth.isSuperAdmin()) {
+          this.loadDownloads();
+        } else {
+          this.downloadHistory.unshift({
+            fichier: filename,
+            format: fmt.toUpperCase(),
+            date: new Date().toLocaleTimeString()
+          });
+        }
       },
       error: () => this.toast.showError(`Échec téléchargement ${fmt.toUpperCase()}`)
     });

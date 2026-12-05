@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
+
+    boolean existsByActionAndEntityNameAndDetails(String action, String entityName, String details);
 }

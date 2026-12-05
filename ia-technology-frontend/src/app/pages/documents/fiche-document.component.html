@@ -1,0 +1,68 @@
+<div class="container">
+  <p><a routerLink="/recherche"><i class="fas fa-arrow-left"></i> Retour à la recherche</a></p>
+  <div class="empty-state" *ngIf="introuvable">Document introuvable ou non accessible.</div>
+
+  <ng-container *ngIf="doc as d">
+    <article class="card">
+      <h1 class="page-title">{{ d.titre }}</h1>
+      <p>
+        <ng-container *ngFor="let a of d.auteurs; let last = last">
+          <a *ngIf="a.chercheur_id" [routerLink]="['/chercheurs', a.chercheur_id]">{{ a.nom }}</a>
+          <span *ngIf="!a.chercheur_id">{{ a.nom }}</span>
+          <span class="meta" *ngIf="a.role !== 'auteur'"> ({{ a.role }})</span><span *ngIf="!last">, </span>
+        </ng-container>
+      </p>
+      <div class="meta">
+        {{ types[d.type] || d.type }}<span *ngIf="d.annee"> · {{ d.annee }}</span><span *ngIf="d.venue"> · {{ d.venue }}</span>
+        <span *ngIf="d.classement"> · {{ d.classement }}</span> · {{ d.langue === 'fr' ? 'Français' : 'Anglais' }} · {{ d.nb_pages }} page(s)
+      </div>
+      <p class="meta" *ngIf="d.doi">DOI : <a [href]="'https://doi.org/' + d.doi" target="_blank" rel="noopener">{{ d.doi }}</a></p>
+
+      <div class="chip-tabs" *ngIf="d.resumes.length > 1">
+        <button type="button" class="chip" *ngFor="let r of d.resumes; let i = index" [class.active]="i === resumeActif" (click)="resumeActif = i">
+          {{ r.langue === 'fr' ? 'Résumé' : 'Abstract' }}
+        </button>
+      </div>
+      <ng-container *ngIf="d.resumes[resumeActif] as r">
+        <span class="pill gray">{{ r.origine }}</span>
+        <p>{{ r.texte }}</p>
+      </ng-container>
+
+      <div class="tags">
+        <a class="chip" *ngFor="let k of d.mots_cles" routerLink="/recherche" [queryParams]="{ q: '&quot;' + k + '&quot;' }">{{ k }}</a>
+      </div>
+      <div class="tags"><span class="pill violet" *ngFor="let a of d.axes">{{ a }}</span></div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary-modern" *ngIf="d.telechargeable" (click)="download()"><i class="fas fa-file-pdf"></i> Télécharger le PDF</button>
+        <span class="meta" *ngIf="!d.telechargeable">PDF non diffusé : accès sur demande auprès du laboratoire.</span>
+        <button type="button" class="btn-secondary-modern" (click)="bibtex()">Export BibTeX</button>
+        <button type="button" class="btn-secondary-modern" (click)="copier()">{{ copie ? 'Référence copiée' : 'Copier la référence' }}</button>
+        <a class="btn-secondary-modern" *ngIf="d.fiche_type === 'publication'" [routerLink]="['/publications', d.fiche_id]">Fiche publication</a>
+      </div>
+
+      <div *ngIf="d.annexes?.length" style="margin-top:12px">
+        <strong>Fichiers annexes :</strong>
+        <button *ngFor="let ax of d.annexes" type="button" class="linklike" style="margin-left:8px" (click)="downloadAnnexe(ax)">
+          <i class="fas fa-paperclip"></i> {{ ax.nom_origine }}
+        </button>
+      </div>
+    </article>
+
+    <article class="card" *ngIf="d.sommaire.length">
+      <h2>Table des matières</h2>
+      <div *ngFor="let s of d.sommaire">
+        <button *ngIf="d.telechargeable; else plainChap" type="button" class="linklike" (click)="openPage(s.page)">
+          {{ s.titre }} <span class="meta">— p. {{ s.page }}</span>
+        </button>
+        <ng-template #plainChap>{{ s.titre }} <span class="meta">— p. {{ s.page }}</span></ng-template>
+      </div>
+    </article>
+
+    <h2 *ngIf="similaires.length">Documents similaires</h2>
+    <article class="card" *ngFor="let s of similaires">
+      <h3><a [routerLink]="['/documents', s.id]">{{ s.titre }}</a></h3>
+      <div class="meta">{{ types[s.type] || s.type }}<span *ngIf="s.annee"> · {{ s.annee }}</span></div>
+    </article>
+  </ng-container>
+</div>

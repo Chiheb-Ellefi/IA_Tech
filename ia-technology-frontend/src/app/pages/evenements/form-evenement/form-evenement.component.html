@@ -14,37 +14,39 @@
 
       <div class="form-section-label" style="margin-top:0">Informations générales</div>
       <div class="form-group-field"><label class="form-label">Titre <span class="required">*</span></label>
-        <input class="form-control" formControlName="titre"></div>
+        <input aria-label="Titre" aria-required="true" class="form-control" formControlName="titre"></div>
       <div class="form-row-2">
         <div class="form-group-field"><label class="form-label">Type <span class="required">*</span></label>
-          <select class="form-select" formControlName="type"><option *ngFor="let t of types" [value]="t">{{ labels[t] }}</option></select></div>
-        <div class="form-group-field"><label class="form-label">Lieu</label><input class="form-control" formControlName="lieu"></div>
+          <select aria-label="Type" aria-required="true" class="form-select" formControlName="type"><option *ngFor="let t of types" [value]="t">{{ labels[t] }}</option></select></div>
+        <div class="form-group-field"><label class="form-label">Lieu</label><input aria-label="Lieu" class="form-control" formControlName="lieu"></div>
       </div>
       <div class="form-row-3">
-        <div class="form-group-field"><label class="form-label">Date de début</label><input type="date" class="form-control" formControlName="dateDebut"></div>
-        <div class="form-group-field"><label class="form-label">Date de fin</label><input type="date" class="form-control" formControlName="dateFin"></div>
-        <div class="form-group-field"><label class="form-label">Année (si date inconnue)</label><input type="number" class="form-control" formControlName="annee"></div>
+        <div class="form-group-field"><label class="form-label">Date de début</label><input aria-label="Date de début" type="date" class="form-control" formControlName="dateDebut"></div>
+        <div class="form-group-field"><label class="form-label">Date de fin</label><input aria-label="Date de fin" type="date" class="form-control" formControlName="dateFin"></div>
+        <div class="form-group-field"><label class="form-label">Année (si date inconnue)</label><input aria-label="Année (si date inconnue)" type="number" class="form-control" formControlName="annee"></div>
       </div>
       <div class="form-row-2">
-        <div class="form-group-field"><label class="form-label">Organisateurs</label><input class="form-control" formControlName="organisateurs"></div>
+        <div class="form-group-field"><label class="form-label">Organisateurs</label><input aria-label="Organisateurs" class="form-control" formControlName="organisateurs"></div>
         <label class="form-check-line" style="align-self:end"><input type="checkbox" formControlName="organiseParLabo"> Organisé par le laboratoire (compte dans le rapport)</label>
       </div>
-      <div class="form-group-field"><label class="form-label">Description</label><textarea rows="5" class="form-control" formControlName="description"></textarea></div>
+      <div class="form-group-field"><span class="form-label">Description</span><app-rich-editor label="Description" formControlName="description"></app-rich-editor></div>
 
       <div class="form-section-label">Programme et intervenants</div>
-      <div class="form-group-field"><label class="form-label">Programme scientifique</label><textarea rows="4" class="form-control" formControlName="programme"></textarea></div>
+      <div class="form-group-field"><label class="form-label">Programme scientifique</label><textarea aria-label="Programme scientifique" rows="4" class="form-control" formControlName="programme"></textarea></div>
       <div class="form-group-field"><label class="form-label">Programme en PDF</label>
-        <input type="file" class="form-control" accept="application/pdf" (change)="onProgramme($event)">
+        <input aria-label="Programme en PDF" type="file" class="form-control" accept="application/pdf" (change)="onProgramme($event)">
         <span class="form-hint" *ngIf="form.value.programmeUrl">Fichier : {{ form.value.programmeUrl }}</span></div>
       <div class="form-group-field"><label class="form-label">Intervenants invités</label>
-        <textarea rows="3" class="form-control" formControlName="intervenants" placeholder="Nom, affiliation : titre de l'intervention (une ligne par intervenant)"></textarea></div>
+        <textarea aria-label="Intervenants invités" rows="3" class="form-control" formControlName="intervenants" placeholder="Nom, affiliation : titre de l'intervention (une ligne par intervenant)"></textarea></div>
 
       <div class="form-section-label">Galerie de photos ({{ photos.length }})</div>
       <div class="form-group-field">
-        <input type="file" class="form-control" accept="image/*" multiple (change)="onPhotos($event)" [disabled]="isUploading">
-        <span class="form-hint"><i class="fas fa-spinner fa-spin" *ngIf="isUploading"></i> Plusieurs images à la fois. Utilisez les flèches pour changer l'ordre d'affichage.</span>
+        <input aria-label="Photos de l'événement" type="file" class="form-control" accept="image/*" multiple (change)="onPhotos($event)" [disabled]="isUploading">
+        <span class="form-hint"><i class="fas fa-spinner fa-spin" *ngIf="isUploading"></i> Plusieurs images à la fois. Glissez-déposez les photos (ou utilisez les flèches) pour changer l'ordre.</span>
       </div>
-      <div class="gallery-edit" *ngFor="let p of photos; let i = index">
+      <div class="gallery-edit" *ngFor="let p of photos; let i = index" draggable="true" [class.drag-over]="dragOver === i"
+           (dragstart)="dragFrom = i" (dragover)="$event.preventDefault(); dragOver = i" (dragleave)="dragOver = -1"
+           (drop)="$event.preventDefault(); deposer(i)" (dragend)="dragFrom = dragOver = -1">
         <img [src]="p.url" alt="">
         <input class="form-control" [(ngModel)]="p.legende" [ngModelOptions]="{ standalone: true }" placeholder="Légende de la photo">
         <button type="button" class="btn-icon" title="Monter" (click)="monter(i)" [disabled]="i === 0"><i class="fas fa-arrow-up"></i></button>

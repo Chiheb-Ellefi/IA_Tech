@@ -7,12 +7,13 @@ import { EvenementService } from '../../../services/evenement.service';
 import { AuthService } from '../../../services/auth.service';
 import { ToastService } from '../../../services/toast.service';
 import { PhotoEvenement } from '../../../models/evenement.model';
+import { RichEditorComponent } from '../../../components/shared/rich-editor/rich-editor.component';
 import { LABEL_TYPE_EVENEMENT } from '../../../models/referentiels';
 
 @Component({
   selector: 'app-form-evenement',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink, RichEditorComponent],
   templateUrl: './form-evenement.component.html',
   styleUrls: ['./form-evenement.component.scss']
 })
@@ -84,6 +85,17 @@ export class FormEvenementComponent implements OnInit {
   monter(i: number): void { if (i > 0) [this.photos[i - 1], this.photos[i]] = [this.photos[i], this.photos[i - 1]]; }
   descendre(i: number): void { if (i < this.photos.length - 1) [this.photos[i + 1], this.photos[i]] = [this.photos[i], this.photos[i + 1]]; }
   retirer(i: number): void { this.photos.splice(i, 1); }
+
+  dragFrom = -1;
+  dragOver = -1;
+
+  deposer(to: number): void {
+    const from = this.dragFrom;
+    this.dragFrom = this.dragOver = -1;
+    if (from < 0 || from === to) return;
+    const [photo] = this.photos.splice(from, 1);
+    this.photos.splice(to, 0, photo);
+  }
 
   onProgramme(event: Event): void {
     const input = event.target as HTMLInputElement;

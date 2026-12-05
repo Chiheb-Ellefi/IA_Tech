@@ -18,6 +18,7 @@ public class UserDTO {
     private String prenom;
     private String avatar;
     private Role role;
+    private Boolean actif;
     // We can also include password if needed for creation, but usually it's omitted in responses
     private String password;
 }

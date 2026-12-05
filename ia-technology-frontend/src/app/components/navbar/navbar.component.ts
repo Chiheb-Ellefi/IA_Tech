@@ -1,3 +1,6 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
+import { TranslationService } from '../../i18n/translation.service';
+import { SiteSettingsService } from '../../services/site-settings.service';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
@@ -8,41 +11,46 @@ import { JwtResponse } from '../../models/auth.model';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, TranslatePipe],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent {
   currentUser$: Observable<JwtResponse | null>;
-  isScrolled = false;
   menuOpen = false;
-  dropdownOpen = false;
+  opened: 'labo' | 'admin' | 'user' | null = null;
 
-  constructor(private authService: AuthService, private router: Router) {
+  constructor(private authService: AuthService, private router: Router, public settings: SiteSettingsService, public i18n: TranslationService) {
     this.currentUser$ = this.authService.currentUser$;
-  }
-
-  @HostListener('window:scroll')
-  onScroll() {
-    this.isScrolled = window.scrollY > 10;
   }
 
   get isAdmin(): boolean { return this.authService.isAdmin(); }
   get isModerator(): boolean { return this.authService.isModerator(); }
+  get isSuperAdmin(): boolean { return this.authService.isSuperAdmin(); }
+  get isChercheur(): boolean { return this.authService.isChercheur(); }
 
   getInitials(username: string): string {
-    if (!username) return '?';
-    return username.substring(0, 2).toUpperCase();
+    return username ? username.substring(0, 2).toUpperCase() : '?';
   }
 
-  toggleMenu() { this.menuOpen = !this.menuOpen; }
-  closeMenu()  { this.menuOpen = false; }
-  toggleDropdown() { this.dropdownOpen = !this.dropdownOpen; }
-  closeDropdown()  { this.dropdownOpen = false; }
+  toggle(name: 'labo' | 'admin' | 'user', event: Event): void {
+    event.stopPropagation();
+    this.opened = this.opened === name ? null : name;
+  }
+
+  /** Un clic ailleurs ou la touche Échap referme les sous-menus. */
+  @HostListener('document:click')
+  @HostListener('document:keydown.escape')
+  closePanels(): void { this.opened = null; }
+
+  close(): void {
+    this.opened = null;
+    this.menuOpen = false;
+  }
 
   logout(): void {
-    this.closeDropdown();
+    this.close();
     this.authService.logout();
-    this.router.navigate(['/login']);
+    this.router.navigate(['/home']);
   }
 }

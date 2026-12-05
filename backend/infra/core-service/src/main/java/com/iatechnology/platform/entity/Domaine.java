@@ -43,11 +43,21 @@ public class Domaine {
     @JsonIgnoreProperties({"domaines", "publications"})
     private Set<Chercheur> chercheurs = new HashSet<>();
 
+    /** Responsable(s) de l'axe (§3.6). */
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "domaine_responsable",
+               joinColumns = @JoinColumn(name = "domaine_id"),
+               inverseJoinColumns = @JoinColumn(name = "chercheur_id"))
+    @Builder.Default
+    @JsonIgnoreProperties({"domaines", "publications", "biographie", "motDirecteur"})
+    private Set<Chercheur> responsables = new HashSet<>();
+
     /**
      * Relation OneToMany inverse avec les publications.
      */
     @OneToMany(mappedBy = "domaine", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @Builder.Default
     @JsonIgnoreProperties({"domaine", "chercheurs"})
+    @com.fasterxml.jackson.databind.annotation.JsonSerialize(converter = PublishedOnly.class)
     private Set<Publication> publications = new HashSet<>();
 }

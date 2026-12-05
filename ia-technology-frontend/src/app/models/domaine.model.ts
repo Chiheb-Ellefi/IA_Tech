@@ -4,4 +4,6 @@ export interface Domaine {
   description?: string;
   dateCreation?: string;
   chercheurs?: any[];
+  responsables?: any[];
+  responsableIds?: number[];
 }

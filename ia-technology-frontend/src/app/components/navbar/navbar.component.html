@@ -1,130 +1,79 @@
-<!-- ===========================
-     NAVBAR PREMIUM - IA-Technology
-     =========================== -->
-<nav class="navbar-modern" [class.scrolled]="isScrolled">
-  <div class="navbar-container">
-
-    <!-- Logo -->
-    <a routerLink="/home" class="nav-logo">
-      <div class="logo-icon">
-        <i class="fas fa-brain"></i>
-      </div>
-      <span class="logo-text">
-        <span class="accent">IA-</span><span class="normal">Technology</span>
-      </span>
+<header class="bar">
+  <div class="inner">
+    <a routerLink="/home" class="logo" (click)="close()">
+      <img [src]="(settings.settings$ | async)?.logoUrl || 'assets/logos/limtic.png'" [alt]="settings.name + ' — accueil'">
     </a>
+    <img class="isi" src="assets/logos/isi.png" alt="Institut Supérieur d'Informatique">
 
-    <!-- Navigation Links (Desktop) -->
-    <ul class="nav-links" [class.open]="menuOpen">
-      <li>
-        <a routerLink="/home" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-house"></i> Accueil
-        </a>
-      </li>
-      <li>
-        <a routerLink="/chercheurs" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-users"></i> Chercheurs
-        </a>
-      </li>
-      <li>
-        <a routerLink="/publications" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-book-open"></i> Publications
-        </a>
-      </li>
-      <li>
-        <a routerLink="/domaines" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-tag"></i> Domaines
-        </a>
-      </li>
-      <li>
-        <a routerLink="/doctorants" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-user-graduate"></i> Doctorants
-        </a>
-      </li>
-      <li>
-        <a routerLink="/masteriens" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-graduation-cap"></i> Mastères
-        </a>
-      </li>
-      <li>
-        <a routerLink="/evenements" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-calendar-days"></i> Événements
-        </a>
-      </li>
-      <li>
-        <a routerLink="/directeur" routerLinkActive="active" class="nav-link">
-          <i class="fas fa-user-tie"></i> Directeur
-        </a>
-      </li>
-    </ul>
+    <button type="button" class="burger" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-label="Menu">
+      {{ menuOpen ? '✕' : '☰' }}
+    </button>
 
-    <!-- Right Actions -->
-    <div class="nav-actions">
-      <!-- Non connecté -->
-      <ng-container *ngIf="!(currentUser$ | async)">
-        <a routerLink="/login" class="btn-nav-outline">
-          <i class="fas fa-right-to-bracket"></i> Connexion
-        </a>
-        <a routerLink="/register" class="btn-nav-filled">
-          <i class="fas fa-user-plus"></i> Inscription
-        </a>
-      </ng-container>
+    <nav class="menu" [class.open]="menuOpen" aria-label="Menu principal">
+      <a routerLink="/home" routerLinkActive="active" (click)="close()">{{ 'nav.accueil' | t }}</a>
 
-      <!-- Connecté -->
+      <div class="group">
+        <button type="button" (click)="toggle('labo', $event)" [attr.aria-expanded]="opened === 'labo'">
+          {{ 'nav.laboratoire' | t }} <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="panel" *ngIf="opened === 'labo'">
+          <a routerLink="/directeur" (click)="close()">{{ 'nav.directeur' | t }}</a>
+          <a routerLink="/chercheurs" (click)="close()">{{ 'nav.chercheurs' | t }}</a>
+          <a routerLink="/doctorants" (click)="close()">{{ 'nav.doctorants' | t }}</a>
+          <a routerLink="/masteriens" (click)="close()">{{ 'nav.masteriens' | t }}</a>
+          <a routerLink="/domaines" (click)="close()">{{ 'nav.axes' | t }}</a>
+        </div>
+      </div>
+
+      <a routerLink="/publications" routerLinkActive="active" (click)="close()">{{ 'nav.publications' | t }}</a>
+      <a routerLink="/projets" routerLinkActive="active" (click)="close()">{{ 'nav.projets' | t }}</a>
+      <a routerLink="/evenements" routerLinkActive="active" (click)="close()">{{ 'nav.evenements' | t }}</a>
+      <a routerLink="/contact" routerLinkActive="active" (click)="close()">{{ 'nav.contact' | t }}</a>
+      <a routerLink="/recherche" routerLinkActive="active" class="search" (click)="close()">
+        <i class="fas fa-magnifying-glass"></i> {{ 'nav.recherche' | t }}
+      </a>
+
+      <span class="spacer"></span>
+      <button type="button" class="lang" (click)="i18n.use(i18n.langue === 'fr' ? 'en' : 'fr')" [attr.lang]="i18n.langue === 'fr' ? 'en' : 'fr'">{{ 'nav.langue' | t }}</button>
+
+      <a *ngIf="!(currentUser$ | async)" routerLink="/login" class="cta" (click)="close()">{{ 'nav.connexion' | t }}</a>
+
       <ng-container *ngIf="currentUser$ | async as user">
-        <!-- Lien Admin -->
-        <a *ngIf="isAdmin" routerLink="/admin" class="nav-role-link admin">
-          <i class="fas fa-shield-halved"></i> Admin
-        </a>
-        <!-- Lien Modérateur -->
-        <a *ngIf="isModerator && !isAdmin" routerLink="/moderateur" class="nav-role-link mod">
-          <i class="fas fa-star"></i> Modérateur
-        </a>
-
-        <!-- Avatar Dropdown -->
-        <div class="nav-dropdown" [class.open]="dropdownOpen">
-          <div class="nav-avatar" (click)="toggleDropdown()">
-            {{ getInitials(user.username) }}
+        <div class="group" *ngIf="isAdmin">
+          <button type="button" class="cta" (click)="toggle('admin', $event)" [attr.aria-expanded]="opened === 'admin'">
+            Administration <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="panel right" *ngIf="opened === 'admin'">
+            <a routerLink="/admin/dashboard" (click)="close()">Tableau de bord</a>
+            <span class="title">Contenu du site</span>
+            <a routerLink="/admin/membres" (click)="close()">Membres</a>
+            <a *ngIf="isSuperAdmin" routerLink="/admin/users" (click)="close()">Comptes utilisateurs</a>
+            <a *ngIf="isSuperAdmin" routerLink="/admin/parametres" (click)="close()">Paramètres du site</a>
+            <a routerLink="/admin/journal" (click)="close()">Journal d'audit</a>
+            <a routerLink="/admin/chercheurs/nouveau" (click)="close()">Ajouter un chercheur</a>
+            <a routerLink="/admin/publications/nouveau" (click)="close()">Ajouter une publication</a>
+            <a routerLink="/moderateur/projets" (click)="close()">Projets</a>
+            <a routerLink="/admin/evenements/nouveau" (click)="close()">Ajouter un événement</a>
+            <a routerLink="/admin/import" (click)="close()">Importer des données</a>
+            <span class="title">Outils</span>
+            <a routerLink="/admin/documents" (click)="close()">Documents (PDF)</a>
+            <a routerLink="/admin/rapport" (click)="close()">Rapport d'activité</a>
           </div>
-          <div class="nav-dropdown-menu">
-            <div class="dropdown-header">
-              <div class="dropdown-avatar">{{ getInitials(user.username) }}</div>
-              <div>
-                <div class="dropdown-name">{{ user.username }}</div>
-                <div class="dropdown-role">{{ (user.roles && user.roles[0]) ? (user.roles[0] | titlecase) : 'Utilisateur' }}</div>
-              </div>
-            </div>
-            <div class="dropdown-divider"></div>
-            <a routerLink="/profile" class="dropdown-item" (click)="closeDropdown()">
-              <i class="fas fa-user"></i> Mon profil
-            </a>
-            <a *ngIf="isAdmin" routerLink="/admin" class="dropdown-item" (click)="closeDropdown()">
-              <i class="fas fa-gauge"></i> Dashboard Admin
-            </a>
-            <a *ngIf="isAdmin" routerLink="/admin/rapport" class="dropdown-item" (click)="closeDropdown()">
-              <i class="fas fa-file-word"></i> Rapport d'activité
-            </a>
-            <a *ngIf="isModerator" routerLink="/moderateur" class="dropdown-item" (click)="closeDropdown()">
-              <i class="fas fa-star"></i> Espace Modérateur
-            </a>
-            <div class="dropdown-divider"></div>
-            <button class="dropdown-item danger" (click)="logout()">
-              <i class="fas fa-right-from-bracket"></i> Déconnexion
-            </button>
+        </div>
+        <a *ngIf="isModerator && !isAdmin" routerLink="/moderateur" class="cta" (click)="close()">Modération</a>
+
+        <div class="group">
+          <button type="button" class="avatar" (click)="toggle('user', $event)" [attr.aria-expanded]="opened === 'user'" [attr.aria-label]="getInitials(user.username) + ' – mon compte'">
+            {{ getInitials(user.username) }}
+          </button>
+          <div class="panel right" *ngIf="opened === 'user'">
+            <span class="title">{{ user.username }}</span>
+            <a routerLink="/profile" (click)="close()">Mon profil</a>
+            <a *ngIf="isChercheur" routerLink="/espace-chercheur" (click)="close()">Mon espace chercheur</a>
+            <button type="button" (click)="logout()">Déconnexion</button>
           </div>
         </div>
       </ng-container>
-
-      <!-- Hamburger (Mobile) -->
-      <button class="hamburger" (click)="toggleMenu()" aria-label="Menu">
-        <span [class.active]="menuOpen"></span>
-        <span [class.active]="menuOpen"></span>
-        <span [class.active]="menuOpen"></span>
-      </button>
-    </div>
-
+    </nav>
   </div>
-</nav>
-
-<!-- Overlay mobile -->
-<div class="nav-overlay" [class.show]="menuOpen" (click)="closeMenu()"></div>
+</header>

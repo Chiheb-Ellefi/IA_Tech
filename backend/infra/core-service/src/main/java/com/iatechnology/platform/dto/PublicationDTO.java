@@ -16,10 +16,15 @@ public class PublicationDTO {
     private Long id;
     private String titre;
     private String resume;
+    private Boolean resumeGenere;
     private LocalDate datePublication;
     private TypePublication type;
+    /** BROUILLON, SOUMIS ou PUBLIE ; absent = inchangé (publié à la création). */
+    private String statut;
     private String doi;
+    private Integer citations;
     private String fichierUrl;
+    private Long documentId;
     private String motsCles;
 
     // ─── cahier des charges §3.7 / F7 ───

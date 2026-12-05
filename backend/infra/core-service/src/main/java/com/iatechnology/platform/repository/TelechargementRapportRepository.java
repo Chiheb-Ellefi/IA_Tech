@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface TelechargementRapportRepository extends JpaRepository<TelechargementRapport, Long> {
     List<TelechargementRapport> findByRapportGenereIdOrderByTelechargeLeDesc(Long rapportGenereId);
+
+    List<TelechargementRapport> findByRapportGenereCampagneAnneeOrderByTelechargeLeDesc(int annee);
 }

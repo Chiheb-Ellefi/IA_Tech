@@ -1,0 +1,17 @@
+[
+  {"terme": "réseau de neurones convolutif", "variantes": ["CNN", "convolutional neural network", "réseaux convolutifs"], "axe": "Intelligence artificielle"},
+  {"terme": "apprentissage profond", "variantes": ["deep learning"], "axe": "Intelligence artificielle"},
+  {"terme": "apprentissage automatique", "variantes": ["machine learning"], "axe": "Intelligence artificielle"},
+  {"terme": "réseau de neurones sur graphes", "variantes": ["GNN", "graph neural network"], "axe": "Intelligence artificielle"},
+  {"terme": "intelligence artificielle explicable", "variantes": ["XAI", "explainable artificial intelligence"], "axe": "Intelligence artificielle"},
+  {"terme": "internet des objets", "variantes": ["IoT", "internet of things", "objets connectés"], "axe": null},
+  {"terme": "tatouage", "variantes": ["watermarking"], "axe": null},
+  {"terme": "chiffrement", "variantes": ["encryption", "cryptage"], "axe": null},
+  {"terme": "recommandation", "variantes": ["recommendation", "recommender system"], "axe": "Intelligence artificielle"},
+  {"terme": "médicament", "variantes": ["medication", "drug"], "axe": null},
+  {"terme": "cancer du sein", "variantes": ["breast cancer"], "axe": null},
+  {"terme": "embryon", "variantes": ["embryo"], "axe": null},
+  {"terme": "gliome", "variantes": ["glioma"], "axe": null},
+  {"terme": "imagerie médicale", "variantes": ["medical imaging"], "axe": null},
+  {"terme": "indexation vidéo", "variantes": ["video indexing"], "axe": null}
+]

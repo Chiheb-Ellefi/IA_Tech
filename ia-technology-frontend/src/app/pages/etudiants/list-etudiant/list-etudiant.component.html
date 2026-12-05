@@ -11,20 +11,30 @@
   </div>
 
   <div class="filter-bar">
-    <div><label class="form-label">Recherche</label>
-      <input class="input-modern" [(ngModel)]="recherche" placeholder="Nom ou sujet…"></div>
-    <div><label class="form-label">{{ isDoctorant ? 'Directeur de thèse' : 'Encadrant' }}</label>
-      <select class="form-select" [(ngModel)]="filtreEncadrant">
+    <div><label class="form-label" for="list-etudiant-f1">Recherche</label>
+      <input id="list-etudiant-f1" class="input-modern" [(ngModel)]="recherche" placeholder="Nom ou sujet…"></div>
+    <div><label class="form-label" for="list-etudiant-f2">{{ isDoctorant ? 'Directeur de thèse' : 'Encadrant' }}</label>
+      <select id="list-etudiant-f2" class="form-select" [(ngModel)]="filtreEncadrant">
         <option value="">Tous</option>
         <option *ngFor="let c of listeEncadrants" [value]="c.id">{{ c.nom }} {{ c.prenom }}</option>
       </select></div>
     <div><label class="form-label">Statut</label>
-      <select class="form-select" [(ngModel)]="filtreStatut">
+      <select aria-label="Statut" class="form-select" [(ngModel)]="filtreStatut">
         <option value="">Tous</option>
         <option *ngFor="let s of statutsDisponibles" [value]="s">{{ statuts[s] }}</option>
       </select></div>
+    <div *ngIf="isDoctorant"><label class="form-label">Axe de recherche</label>
+      <select class="form-select" aria-label="Axe de recherche" [(ngModel)]="filtreAxe">
+        <option value="">Tous</option>
+        <option *ngFor="let a of axes" [value]="'' + a.id">{{ a.nom }}</option>
+      </select></div>
+    <div *ngIf="!isDoctorant"><label class="form-label">Promotion</label>
+      <select class="form-select" aria-label="Promotion" [(ngModel)]="filtrePromotion">
+        <option value="">Toutes</option>
+        <option *ngFor="let p of promotions" [value]="p">{{ p }}</option>
+      </select></div>
     <div><label class="form-label">Année d'inscription</label>
-      <select class="form-select" [(ngModel)]="filtreAnnee">
+      <select aria-label="Année d'inscription" class="form-select" [(ngModel)]="filtreAnnee">
         <option value="">Toutes</option>
         <option *ngFor="let a of annees" [value]="a">{{ a }}</option>
       </select></div>
@@ -49,7 +59,12 @@
               <div><strong>{{ e.nom }}</strong> {{ e.prenom }}<span class="cell-sub" *ngIf="e.etablissement">{{ e.etablissement.nom }}</span></div>
             </div>
           </td>
-          <td style="max-width: 360px">{{ sujet(e) || '—' }}</td>
+          <td style="max-width: 360px">{{ sujet(e) || '—' }}
+            <details *ngIf="isDoctorant && publicationsDe(e).length">
+              <summary>{{ publicationsDe(e).length }} publication(s)</summary>
+              <ul><li *ngFor="let p of publicationsDe(e)"><a [routerLink]="['/publications', p.id]">{{ p.titre }}</a> ({{ yearOf(p) || '—' }})</li></ul>
+            </details>
+          </td>
           <td>
             <span *ngFor="let c of encadrants(e); let last = last">
               <a [routerLink]="['/chercheurs', c.id]">{{ c.nom }} {{ c.prenom }}</a><span *ngIf="!last">, </span>

@@ -14,7 +14,7 @@
 
   <ng-container *ngIf="!isLoading">
     <ng-template #carte let-e>
-      <div class="ev-card" [routerLink]="['/evenements', e.id]">
+      <div class="ev-card" [routerLink]="['/evenements', e.id]" tabindex="0" role="link" (keydown.enter)="open(e.id, $event)">
         <div class="ev-date">
           <ng-container *ngIf="e.dateDebut; else anneeSeule">
             <span class="d">{{ e.dateDebut | date:'dd' }}</span><span class="m">{{ e.dateDebut | date:'MMM yyyy' }}</span>
@@ -37,6 +37,16 @@
         </div>
       </div>
     </ng-template>
+
+    <div class="filters">
+      <label>Titre, lieu, intervenant <input class="input-modern" type="search" [(ngModel)]="recherche"></label>
+      <label>Type
+        <select class="form-select" [(ngModel)]="filtreType">
+          <option value="">Tous</option>
+          <option *ngFor="let t of types | keyvalue" [value]="t.key">{{ t.value }}</option>
+        </select>
+      </label>
+    </div>
 
     <h2 class="section-title">À venir</h2>
     <div class="ev-list">

@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 mkdir -p logs
 
-PORTS="8082 8085 4200"
+PORTS="8082 8085 8086 4200"
 free_ports() {
   for p in $PORTS; do
     if command -v fuser >/dev/null 2>&1; then fuser -k -n tcp "$p" >/dev/null 2>&1
@@ -57,6 +57,25 @@ echo "⏳ [2/3] AI Service (FastAPI) -> logs/ai-service.log (first run downloads
   exec venv/bin/uvicorn main:app --host 0.0.0.0 --port 8085 > "$SCRIPT_DIR/logs/ai-service.log" 2>&1
 ) &
 
+# ── 2bis. Moteur de recherche documentaire (FastAPI + SQLite, local) ──
+echo "⏳ Search Service -> logs/search-service.log"
+(
+  cd backend/infra/search-service
+  [ -d venv ] || python3 -m venv venv
+  venv/bin/pip install -r requirements.txt > "$SCRIPT_DIR/logs/search-service-install.log" 2>&1
+  # RS-19/RS-20 : recherche sémantique et hybride si un modèle est choisi, par exemple
+  #   export SEMANTIC_MODEL=intfloat/multilingual-e5-small   (téléchargé au premier démarrage, ~470 Mo)
+  if [ -n "${SEMANTIC_MODEL:-}" ]; then
+    venv/bin/pip install sentence-transformers numpy >> "$SCRIPT_DIR/logs/search-service-install.log" 2>&1
+  fi
+  # RS-01 : antivirus au dépôt dès que ClamAV est installé (ANTIVIRUS_CMD reste prioritaire).
+  if [ -z "${ANTIVIRUS_CMD:-}" ] && command -v clamscan > /dev/null; then
+    export ANTIVIRUS_CMD="clamscan --no-summary"
+  fi
+  echo "Antivirus : ${ANTIVIRUS_CMD:-DÉSACTIVÉ (installer clamav)}" > "$SCRIPT_DIR/logs/antivirus.log"
+  exec venv/bin/uvicorn app.server:app --host 0.0.0.0 --port 8086 > "$SCRIPT_DIR/logs/search-service.log" 2>&1
+) &
+
 # ── 3. Frontend (Angular) ─────────────────────────────────────
 echo "⏳ [3/3] Angular Frontend -> logs/frontend.log"
 (
@@ -71,6 +90,7 @@ cat <<MSG
    Frontend : http://localhost:4200
    API docs : http://localhost:8082/swagger-ui.html
    AI docs  : http://localhost:8085/docs
+   Search   : http://localhost:8086/docs
 
    Default accounts (change in application.yml / env vars):
      admin       admin@iatech.com       / Admin123!

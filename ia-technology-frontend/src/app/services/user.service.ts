@@ -19,6 +19,10 @@ export class UserService {
     return this.http.put<User>(`${BASE}/user/profile`, data);
   }
 
+  changePassword(ancien: string, nouveau: string): Observable<{ message: string }> {
+    return this.http.put<{ message: string }>(`${BASE}/user/password`, { ancien, nouveau });
+  }
+
   // ─── Admin ──────────────────────────────────────────────────────────────
 
   getAllUsers(): Observable<User[]> {
@@ -27,6 +31,10 @@ export class UserService {
 
   updateUserRole(id: number, role: string): Observable<User> {
     return this.http.put<User>(`${BASE}/admin/users/${id}/role?role=${role}`, {});
+  }
+
+  setActif(id: number, valeur: boolean): Observable<User> {
+    return this.http.put<User>(`${BASE}/admin/users/${id}/actif`, null, { params: { valeur } });
   }
 
   deleteUser(id: number): Observable<void> {

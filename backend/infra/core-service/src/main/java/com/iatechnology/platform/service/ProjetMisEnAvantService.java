@@ -30,6 +30,7 @@ public class ProjetMisEnAvantService {
                 .titre(dto.getTitre())
                 .description(dto.getDescription())
                 .lienPublication(dto.getLienPublication())
+                .domaineId(dto.getDomaineId())
                 .imageUrl(dto.getImageUrl())
                 .ordre(dto.getOrdre() != null ? dto.getOrdre() : 0)
                 .actif(dto.getActif() != null ? dto.getActif() : true)
@@ -43,6 +44,7 @@ public class ProjetMisEnAvantService {
         p.setTitre(dto.getTitre());
         p.setDescription(dto.getDescription());
         p.setLienPublication(dto.getLienPublication());
+        p.setDomaineId(dto.getDomaineId());
         p.setImageUrl(dto.getImageUrl());
         if(dto.getOrdre() != null) p.setOrdre(dto.getOrdre());
         if(dto.getActif() != null) p.setActif(dto.getActif());
@@ -65,6 +67,7 @@ public class ProjetMisEnAvantService {
                 .titre(p.getTitre())
                 .description(p.getDescription())
                 .lienPublication(p.getLienPublication())
+                .domaineId(p.getDomaineId())
                 .imageUrl(p.getImageUrl())
                 .ordre(p.getOrdre())
                 .actif(p.getActif())

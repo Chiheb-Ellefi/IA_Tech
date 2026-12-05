@@ -35,6 +35,9 @@ public class SecurityConfig {
     private final JwtAuthFilter jwtAuthFilter;
     private final CustomUserDetailsService userDetailsService;
 
+    @org.springframework.beans.factory.annotation.Value("${app.cors-origins:http://localhost:4200,http://127.0.0.1:4200}")
+    private String corsOrigins;
+
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http
@@ -54,6 +57,8 @@ public class SecurityConfig {
                         // which cannot send an Authorization header, so downloads must be public.
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/files/download/**").permitAll()
                         .requestMatchers("/api/public/**").permitAll()
+                        // Le jeton signé contenu dans l'URL est vérifié par SignedReportController.
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/signed/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated()
                 )
@@ -81,7 +86,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:4200", "http://127.0.0.1:4200")); // Angular frontend
+        // Origines du frontend, séparées par des virgules (APP_CORS_ORIGINS en production).
+        configuration.setAllowedOrigins(java.util.Arrays.stream(corsOrigins.split(",")).map(String::trim)
+                .filter(o -> !o.isEmpty()).toList());
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);

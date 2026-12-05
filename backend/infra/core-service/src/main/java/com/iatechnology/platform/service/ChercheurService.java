@@ -65,6 +65,7 @@ public class ChercheurService {
         Chercheur chercheur = getChercheurById(id);
         // Détacher des publications pour éviter les contraintes FK
         chercheur.getPublications().forEach(p -> p.getChercheurs().remove(chercheur));
+        domaineRepository.findAll().forEach(d -> d.getResponsables().remove(chercheur));
         chercheurRepository.delete(chercheur);
     }
 
