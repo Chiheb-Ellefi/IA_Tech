@@ -2,7 +2,8 @@
 
 **Documentation (français)** : [guide d'administration](docs/guide_administration.md) ·
 [documentation technique et déploiement](docs/documentation_technique.md) · [conception (UML, données)](docs/conception.md) ·
-[rapport de tests](docs/rapport_tests.md) · [guide du rapport d'activité](docs/B_guide_utilisation.md)
+[rapport de tests](docs/rapport_tests.md) · [guide du rapport d'activité](docs/B_guide_utilisation.md) ·
+[journal du binôme D (interface, données de démonstration)](CHANGES_BINOME_D.md)
 
 ```
 Angular (4200) ──► Spring Boot core-service (8082) ──► PostgreSQL (5432)
@@ -27,7 +28,19 @@ Without Docker: create database `iatech_core` (user `postgres`, password `passwo
 
 ## Données de démonstration
 
-`python3 tools/seed_demo/seed_demo.py` remplit le site avec des données fictives (voir `tools/seed_demo/README.md`).
+Un script remplit le site avec un jeu de données **entièrement fictif** (18 chercheurs, 14 doctorants, 10 étudiants en
+mastère, 27 publications, 8 événements, actualités, projets, thèses et mastères soutenus, données du rapport d'activité).
+Ne pas les présenter comme les vraies données du laboratoire. Détails : [`tools/seed_demo/README.md`](tools/seed_demo/README.md).
+
+```bash
+./reset-db.sh                          # base vide (efface tout), une seule fois
+SEED_SAMPLE_DATA=false ./start.sh      # démarre sans les 3 chercheurs d'exemple intégrés
+# dans un autre terminal, une fois les services démarrés :
+python3 tools/seed_demo/seed_demo.py   # mot de passe admin demandé ; --no-photos pour éviter Pillow
+```
+
+Le script peut être relancé sans créer de doublons. Pour les vraies données, utiliser plutôt `tools/import_rapport`
+(rapport d'activité 2025) ; ne pas mélanger les deux sur une même base.
 
 ## Default accounts (created on first start)
 | Role | Email | Password |
@@ -47,6 +60,11 @@ Demo domains/researchers/publications are inserted only into empty tables (`SEED
 - **Existing database from the old version**: nothing to migrate; tables are updated automatically.
 - **Search returns nothing**: the AI service syncs publications from Spring at startup (retrying until Spring is up). Force it: `curl -X POST localhost:8085/ai/sync`.
 - **Port busy**: `./stop.sh`.
+- **`bad interpreter: .../venv/bin/python3.x: No such file or directory`** (`logs/search-service-install.log` ou
+  `logs/ai-service.log`) : le dossier `venv` a été créé à un autre emplacement (dossier du projet renommé ou déplacé).
+  Le supprimer et relancer : `./stop.sh && rm -rf backend/infra/search-service/venv backend/infra/ai-service/venv && ./start.sh`.
+- **Onglet « Documents » vide ou message « Impossible de joindre le serveur »** : le service de recherche (port 8086) n'est pas
+  démarré. Vérifier `curl http://localhost:8086/docs` puis `logs/search-service.log` et `logs/search-service-install.log`.
 
 ## Mot de passe oublié et workflow de publication
 
